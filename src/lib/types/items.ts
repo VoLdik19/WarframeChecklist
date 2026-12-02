@@ -74,6 +74,8 @@ export interface ModGroup {
   sections: ModSection[];
   /** Whether each section can be collapsed on its own (Nightmare). */
   collapsibleSections: boolean;
+  /** `columns`: sub-groups side by side; `stacked`: one under another, each a multi-column grid. */
+  sectionLayout: 'columns' | 'stacked';
   mods: ModEntry[];
 }
 

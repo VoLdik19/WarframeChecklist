@@ -151,3 +151,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   a stránka nestahuje ~200 obrázků.
 - `TrackableTile` má volitelný obrázek a variantu `compact`, Mastery/Prime/Helminth zůstávají s obrázky beze změny.
 - Šipky sbalování jsou větší (skupina 32 px, podskupina 24 px) s hover pozadím, aby se na ně dalo snadno trefit.
+
+## Úpravy 11. kolo – podskupiny ve sloupcích
+- Podskupiny (Skupina A/B/C, Warframe/Primary/…, Teralyst/…) jsou vedle sebe jako sloupce; v každém sloupci jsou mody
+  pod sebou. Počet sloupců podle počtu podskupin a šířky obrazovky (na mobilu 1 sloupec), třídy v `components/mods/grid.ts`.
+- **Primed** zůstává bez sloupců (`sectionLayout: 'stacked'` v `MOD_GROUPS`) – podskupiny pod sebou,
+  každá v mřížce až s 5 sloupci; u 66 modů by sloupce byly nevyvážené a úzké.
+- Kompaktní dlaždice názvy zalamují místo ořezání („Primed Bane Of Cor…“ se už neusekne).

@@ -29,7 +29,7 @@
 >
   {#if image !== undefined}<ItemImage {image} alt={name} dimmed={!checked} />{/if}
   <span class="min-w-0 flex-1">
-    <span class="block truncate font-medium {compact ? 'text-[13px] leading-tight' : 'text-sm'} {checked ? 'text-emerald-200' : 'text-slate-200'}"
+    <span class="block font-medium {compact ? 'text-[13px] leading-tight break-words' : 'truncate text-sm'} {checked ? 'text-emerald-200' : 'text-slate-200'}"
       >{name}</span
     >
     {@render subtitle?.()}

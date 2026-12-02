@@ -52,3 +52,6 @@
 
 ## 11. kolo
 - Mody bez obrázků v kompaktní mřížce (až 5 sloupců), větší šipky pro sbalování.
+
+## 12. kolo
+- Podskupiny modů ve sloupcích vedle sebe; Primed ponechány pod sebou v mřížce.

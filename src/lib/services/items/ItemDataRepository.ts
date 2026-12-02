@@ -37,6 +37,7 @@ function normalizeModGroups(groups: ModGroup[]): ModGroup[] {
     ...g,
     sections: g.sections ?? [],
     collapsibleSections: g.collapsibleSections ?? false,
+    sectionLayout: g.sectionLayout ?? 'columns',
     mods: g.mods.map((m) => ({ ...m, section: m.section ?? null }))
   }));
 }

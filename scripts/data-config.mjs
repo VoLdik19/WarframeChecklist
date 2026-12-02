@@ -183,7 +183,8 @@ const flat = (names) => ({ match: named(names), expected: names.length });
 
 /**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
- * Each group: id, label, description, collapsibleSections? + { match, sections?, sectionOf?, expected } from the helpers above.
+ * Each group: id, label, description, collapsibleSections?, sectionLayout? ('columns' default | 'stacked')
+ * + { match, sections?, sectionOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
 export const MOD_GROUPS = [
@@ -288,6 +289,8 @@ export const MOD_GROUPS = [
     id: 'primed',
     label: 'Primed mody',
     description: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.",
+    // Too many mods per type for columns – sub-groups are stacked, each in a multi-column grid.
+    sectionLayout: 'stacked',
     ...byType([
       'Primed Continuity', 'Primed Flow', 'Primed Redirection', 'Primed Sure Footed', 'Primed Vigor',
       'Primed Bane of Corpus', 'Primed Bane of Orokin', 'Primed Bane of Grineer', 'Primed Bane of Infested', 'Primed Bane of The Murmur',

@@ -6,7 +6,7 @@
   import type { ModEntry, ModGroup } from '#lib/types/items.ts';
   import { completion } from '#lib/utils/progress.ts';
   import ModSectionBlock from './ModSectionBlock.svelte';
-  import { MOD_GRID_COLUMNS } from './grid.ts';
+  import { MOD_GRID_COLUMNS, sectionColumns } from './grid.ts';
   import ModTile from './ModTile.svelte';
 
   interface Props {
@@ -20,6 +20,8 @@
   let { group, visible, searching = false }: Props = $props();
 
   const stats = $derived(completion(progress.countOf('mod', group.mods.map((m) => m.id)), group.mods.length));
+
+  const stacked = $derived(group.sectionLayout === 'stacked');
 
   /** Sections with their mods; sections emptied by the filter are hidden. */
   const sections = $derived(
@@ -55,7 +57,8 @@
         Žádné mody neodpovídají filtru.
       </p>
     {:else}
-      <div class="space-y-4">
+      <!-- columns: each sub-group is one column; stacked: sub-groups one under another. -->
+      <div class={stacked ? 'space-y-3' : `grid items-start gap-3 ${sectionColumns(sections.length)}`}>
         {#each sections as entry (entry.section.id)}
           <ModSectionBlock
             groupId={group.id}
@@ -63,6 +66,7 @@
             all={entry.all}
             visible={entry.visible}
             collapsible={group.collapsibleSections}
+            {stacked}
             {searching}
           />
         {/each}
