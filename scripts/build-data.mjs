@@ -97,6 +97,20 @@ function buildMastery(items) {
   return toTabs(entries);
 }
 
+/**
+ * Normalises a HELMINTH_ABILITIES entry to [{ name, description, source }].
+ * Abilities missing from WFItems (e.g. Orion's Astral Shell) are kept with an empty description.
+ */
+function resolveGrants(frameName, configured, abilities) {
+  if (!configured) return [];
+  const entries = typeof configured === 'string' ? [{ name: configured, source: null }] : configured;
+  return entries.map(({ name, source = null }) => {
+    const match = abilities.find((a) => a.name.toLowerCase() === name.toLowerCase());
+    if (!match) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, kept without description`);
+    return { name: match?.name ?? name, description: match?.description ?? '', source };
+  });
+}
+
 function buildHelminth(items) {
   const frames = items.filter(
     (i) =>
@@ -109,15 +123,12 @@ function buildHelminth(items) {
     .sort(byName)
     .map((frame) => {
       const abilities = (frame.abilities ?? []).map((a) => ({ name: a.name, description: cleanText(a.description) }));
-      const configured = HELMINTH_ABILITIES[frame.name] ?? null;
-      const ability = configured ? abilities.find((a) => a.name.toLowerCase() === configured.toLowerCase()) : null;
-      if (configured && !ability) console.warn(`[helminth] "${configured}" not found on ${frame.name}`);
       if (!(frame.name in HELMINTH_ABILITIES)) console.warn(`[helminth] no mapping for ${frame.name}`);
       return {
         id: slug(frame.name),
         name: frame.name,
         image: frame.imageName ?? null,
-        ability: ability?.name ?? null,
+        grants: resolveGrants(frame.name, HELMINTH_ABILITIES[frame.name], abilities),
         abilities
       };
     });

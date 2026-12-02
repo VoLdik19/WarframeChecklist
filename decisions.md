@@ -27,7 +27,7 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - **Mastery** = všechny položky s `masterable: true`, deduplikované podle jména.
 - **Helminth**: WFItems nemá pole „subsume ability“, proto je mapování ručně v `scripts/data-config.mjs`
   (`HELMINTH_ABILITIES`) a build ho validuje proti skutečným schopnostem warframu (varování v konzoli).
-  U novějších warframů, kde jsem si nebyl jistý (Follie, Koumei, Narin, Oraxia, Sirius & Orion, Temple, Uriel), je `null`
+  U novějších warframů, kde jsem si nebyl jistý, je `null`
   a uživatel si schopnost vybere z rozbalovacího seznamu (uloží se do `meta`). Excalibur Umbra a Helminth jsou vyřazeni.
 - **Skupiny speciálních modů** jsou deklarativní predikáty v `MOD_GROUPS` (Open/Closed – přidání skupiny = jeden záznam):
   Nightmare (drop „Nightmare Mode Rewards“), Orokin Vault/Corrupted („Derelict Vault“), Acolyte (ruční seznam – drop
@@ -105,3 +105,12 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   poskakování layoutu a `loading="lazy"`.
 - Výsledek: stránka s 66 viditelnými warframy stáhne ~127 kB místo ~6,6 MB.
 - Když proxy selže, komponenta spadne na originální obrázek a teprve pak na iniciály – web tedy na proxy nezávisí.
+
+## Úpravy 7. kolo – Helminth
+- Doplněny schopnosti od uživatele: Follie – Self Portrait, Koumei – Omamori, Oraxia – Webbed Embrace,
+  Temple – Pyrotechnics, Uriel – Remedium. Neověřený zůstává jen Narin (výběr v UI).
+- **Sirius & Orion dávají 2 schopnosti**: Jade Stars (Sirius) a Astral Shell (Orion). Datový model proto místo jedné
+  `ability` používá pole `grants: [{ name, description, source }]`; v kartě warframu jsou obě schopnosti se zdrojem,
+  v souhrnu „Dostupné Helminth schopnosti“ se počítají jako 2.
+- Astral Shell ve WFItems u Sirius & Orion chybí – build ji ponechá bez popisu a vypíše varování.
+- Lokálně uložený ruční výběr schopnosti u warframů, které jsou teď kurátorované, se ignoruje (platí kurátorovaná hodnota).

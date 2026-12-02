@@ -5,7 +5,7 @@
   import TrackerGrid from '#lib/components/tracker/TrackerGrid.svelte';
   import TrackerToolbar from '#lib/components/tracker/TrackerToolbar.svelte';
   import PageHeader from '#lib/components/ui/PageHeader.svelte';
-  import { grantedAbility, isSubsumed } from '#lib/domain/helminth.ts';
+  import { grantedAbilities, isSubsumed } from '#lib/domain/helminth.ts';
   import type { CompletionFilter } from '#lib/types/ui.ts';
   import { filterTracked, matchesQuery } from '#lib/utils/search.ts';
   import type { PageProps } from './$types';
@@ -14,15 +14,22 @@
   let query = $state('');
   let filter = $state<CompletionFilter>('all');
 
-  // Search matches the frame name or the ability it grants.
+  // Search matches the frame name or any ability it grants.
   const visible = $derived(
     filterTracked(data.frames, '', filter, isSubsumed).filter(
-      (f) => matchesQuery(f.name, query) || matchesQuery(grantedAbility(f) ?? '', query)
+      (f) => matchesQuery(f.name, query) || grantedAbilities(f).some((a) => matchesQuery(a.name, query))
     )
   );
   const subsumed = $derived(data.frames.filter(isSubsumed));
   const abilities = $derived(
-    subsumed.map((f) => ({ frame: f.name, ability: grantedAbility(f) ?? '?' })).sort((a, b) => a.ability.localeCompare(b.ability))
+    subsumed
+      .flatMap((f) => {
+        const granted = grantedAbilities(f);
+        return granted.length > 0
+          ? granted.map((a) => ({ key: `${f.id}:${a.name}`, ability: a.name, frame: a.source ?? f.name }))
+          : [{ key: f.id, ability: '?', frame: f.name }];
+      })
+      .sort((a, b) => a.ability.localeCompare(b.ability))
   );
 </script>
 

@@ -2,8 +2,9 @@
   import Badge from '#lib/components/ui/Badge.svelte';
   import CheckButton from '#lib/components/ui/CheckButton.svelte';
   import ItemImage from '#lib/components/ui/ItemImage.svelte';
-  import { grantedAbility, isSubsumed, setSubsumed } from '#lib/domain/helminth.ts';
+  import { grantedAbilities, isCurated, isSubsumed, setSubsumed } from '#lib/domain/helminth.ts';
   import type { HelminthFrame } from '#lib/types/items.ts';
+  import GrantedAbilityItem from './GrantedAbilityItem.svelte';
 
   interface Props {
     frame: HelminthFrame;
@@ -11,8 +12,7 @@
 
   let { frame }: Props = $props();
   const subsumed = $derived(isSubsumed(frame));
-  const ability = $derived(grantedAbility(frame));
-  const description = $derived(frame.abilities.find((a) => a.name === ability)?.description ?? '');
+  const granted = $derived(grantedAbilities(frame));
 </script>
 
 <div
@@ -22,18 +22,24 @@
 >
   <ItemImage image={frame.image} alt={frame.name} dimmed={!subsumed} />
   <div class="min-w-0 flex-1">
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <h3 class="font-semibold text-slate-100">{frame.name}</h3>
+      {#if granted.length > 1}<Badge tone="gold">{granted.length}× schopnost</Badge>{/if}
       {#if subsumed}<Badge tone="success">Subsumed</Badge>{/if}
     </div>
-    {#if frame.ability}
-      <p class="text-sm text-gold-300">{frame.ability}</p>
+
+    {#if isCurated(frame)}
+      <ul class="mt-1 space-y-1.5">
+        {#each granted as ability (ability.name)}
+          <GrantedAbilityItem {ability} />
+        {/each}
+      </ul>
     {:else}
       <label class="mt-1 block text-xs text-slate-400">
         Schopnost (neověřeno – vyber):
         <select
           class="mt-1 block w-full rounded-md border border-void-700 bg-void-800 px-2 py-1 text-sm text-slate-100"
-          value={ability ?? ''}
+          value={granted[0]?.name ?? ''}
           disabled={!subsumed}
           onchange={(e) => setSubsumed(frame, true, e.currentTarget.value)}
         >
@@ -43,8 +49,8 @@
           {/each}
         </select>
       </label>
+      {#if granted[0]?.description}<p class="mt-1 line-clamp-2 text-xs text-slate-500">{granted[0].description}</p>{/if}
     {/if}
-    {#if description}<p class="mt-1 line-clamp-2 text-xs text-slate-500">{description}</p>{/if}
   </div>
   <CheckButton checked={subsumed} label="{frame.name} subsumed" onToggle={() => setSubsumed(frame, !subsumed)} />
 </div>

@@ -35,12 +35,17 @@ export interface Ability {
   description: string;
 }
 
+export interface GrantedAbility extends Ability {
+  /** Which part of the frame grants it, e.g. "Sirius" / "Orion"; `null` for ordinary frames. */
+  source: string | null;
+}
+
 export interface HelminthFrame {
   id: string;
   name: string;
   image: string | null;
-  /** Ability granted by subsuming, `null` when not curated. */
-  ability: string | null;
+  /** Abilities granted by subsuming (usually one); empty when not curated yet. */
+  grants: GrantedAbility[];
   abilities: Ability[];
 }
 

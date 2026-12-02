@@ -39,7 +39,9 @@ export function resolveTab(item) {
 
 /**
  * Ability each warframe grants when subsumed into the Helminth.
- * `null` = not verified yet; the UI lets the user pick from the frame's abilities.
+ * - string: one ability
+ * - array of { name, source }: several abilities (Sirius & Orion grant one each)
+ * - `null`: not verified yet; the UI lets the user pick from the frame's abilities.
  */
 export const HELMINTH_ABILITIES = {
   Ash: 'Shuriken',
@@ -55,7 +57,7 @@ export const HELMINTH_ABILITIES = {
   Ember: 'Fire Blast',
   Equinox: 'Pacify & Provoke',
   Excalibur: 'Radial Blind',
-  Follie: null,
+  Follie: 'Self Portrait',
   Frost: 'Ice Wave',
   Gara: 'Spectrorage',
   Garuda: 'Blood Altar',
@@ -69,7 +71,7 @@ export const HELMINTH_ABILITIES = {
   Ivara: 'Quiver',
   Jade: 'Ophanim Eyes',
   Khora: 'Ensnare',
-  Koumei: null,
+  Koumei: 'Omamori',
   Kullervo: 'Wrathful Advance',
   Lavos: 'Vial Rush',
   Limbo: 'Banish',
@@ -86,19 +88,22 @@ export const HELMINTH_ABILITIES = {
   Nyx: 'Mind Control',
   Oberon: 'Smite',
   Octavia: 'Resonator',
-  Oraxia: null,
+  Oraxia: 'Webbed Embrace',
   Protea: 'Dispensary',
   Qorvex: 'Disometric Guard',
   Revenant: 'Reave',
   Rhino: 'Roar',
   Saryn: 'Molt',
   Sevagoth: 'Gloom',
-  'Sirius & Orion': null,
+  'Sirius & Orion': [
+    { name: 'Jade Stars', source: 'Sirius' },
+    { name: 'Astral Shell', source: 'Orion' }
+  ],
   Styanax: 'Tharros Strike',
-  Temple: null,
+  Temple: 'Pyrotechnics',
   Titania: 'Spellbind',
   Trinity: 'Energy Vampire',
-  Uriel: null,
+  Uriel: 'Remedium',
   Valkyr: 'Warcry',
   Vauban: 'Tesla Nervos',
   Volt: 'Shock',
