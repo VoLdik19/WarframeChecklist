@@ -149,21 +149,38 @@ function buildHelminth(items) {
     });
 }
 
+/** Display order of mod types inside a section. */
+const MOD_TYPE_ORDER = ['Warframe', 'Aura', 'Primary', 'Rifle', 'Shotgun', 'Bow', 'Sniper', 'Secondary', 'Pistol', 'Melee', 'Companion'];
+const typeRank = (type = '') => {
+  const i = MOD_TYPE_ORDER.findIndex((t) => type.startsWith(t));
+  return i === -1 ? MOD_TYPE_ORDER.length : i;
+};
+
 function buildMods() {
   const mods = uniqueByName(new Items({ category: ['Mods'] }).filter((m) => m.name && !/Riven/.test(m.type ?? '')));
-  return MOD_GROUPS.map(({ match, ...group }) => ({
-    ...group,
-    mods: mods
-      .filter(match)
-      .sort(byName)
-      .map((m) => ({
-        id: slug(m.name),
-        name: m.name,
-        image: m.imageName ?? null,
-        rarity: m.rarity ?? 'Common',
-        type: m.type ?? ''
-      }))
-  })).filter((g) => g.mods.length > 0);
+  return MOD_GROUPS.map(({ match, sections = [], sectionOf, expected, ...group }) => {
+    const sectionIndex = (id) => {
+      const i = sections.findIndex((s) => s.id === id);
+      return i === -1 ? sections.length : i;
+    };
+    const entries = mods.filter(match).map((m) => ({
+      id: slug(m.name),
+      name: m.name,
+      image: m.imageName ?? null,
+      rarity: m.rarity ?? 'Common',
+      type: m.type ?? '',
+      section: sectionOf ? sectionOf(m) : null
+    }));
+    for (const e of entries) if (sectionOf && !sections.some((s) => s.id === e.section)) console.warn(`[mods] ${group.id}: "${e.name}" has no section`);
+    entries.sort(
+      (a, b) => sectionIndex(a.section) - sectionIndex(b.section) || typeRank(a.type) - typeRank(b.type) || a.name.localeCompare(b.name)
+    );
+    if (expected !== undefined && entries.length !== expected)
+      console.warn(`[mods] ${group.id}: expected ${expected} mods from the wiki list, found ${entries.length} in WFItems`);
+    // Only keep sections that actually contain mods (e.g. no "Archwing" heading for Corrupted).
+    const usedSections = sections.filter((s) => entries.some((e) => e.section === s.id));
+    return { ...group, sections: usedSections, mods: entries };
+  }).filter((g) => g.mods.length > 0);
 }
 
 function write(name, data) {

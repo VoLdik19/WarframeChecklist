@@ -18,7 +18,7 @@
   const overall = $derived(modsCompletion(data.groups));
 </script>
 
-<PageHeader title="Speciální mody" description="Přehled vzácných skupin modů – Nightmare, Orokin Vault (Corrupted), Acolyte, Eidolon, Primed a další." />
+<PageHeader title="Speciální mody" description="Mody, které nepadají běžně – podle seznamů na Warframe wiki. Zaškrtni, co už máš." />
 <CompletionHeader label="Vlastněné speciální mody" done={overall.done} total={overall.total} />
 
 <nav aria-label="Skupiny modů" class="mb-4 flex flex-wrap gap-2 text-xs">

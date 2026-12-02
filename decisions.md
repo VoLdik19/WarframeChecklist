@@ -115,3 +115,20 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   V `HELMINTH_ABILITIES` to zapisuje pole `[{ name, source }]`, build z něj vytvoří samostatné záznamy.
 - Astral Shell ve WFItems u Sirius & Orion chybí – popis je proto doplněný ručně v `data-config.mjs` (vlastní shrnutí podle oficiální stránky warframe.com); build ho použije jen tam, kde WFItems popis nemá.
 - Případný dřívější lokální záznam „sirius-orion“ (nerozdělený) se už nezobrazuje; stačí znovu zaškrtnout.
+
+## Úpravy 8. kolo – speciální mody podle Warframe wiki
+- **Zdroj pravdy je wiki** (URL u každé skupiny v `scripts/data-config.mjs`); WFItems dodává jen obrázek, raritu a typ.
+  Build hlásí varování, když počet nalezených modů nesedí s wiki seznamem (teď sedí všechny).
+- Žádné další submenu – skupiny se dělí jen nadpisy uvnitř sekce:
+  - **podle zdroje**: Nightmare (Skupina A/B/C dle planety), Eidolon (Teralyst/Gantulyst/Hydrolyst),
+    Arbitration (odměny z misí / Arbitration Honors), Umbral & Sacrificial (set), Amalgam (Thermia Fractures / Ropalolyst),
+  - **podle druhu** (Warframe → Primary → Secondary → Melee → Companion → Archwing): Corrupted, Acolyte, Primed, Galvanized,
+  - Archon bez podnadpisů (všech 5 jsou Warframe mody).
+- Primary zahrnuje i shotgun/sniper mody (wiki je u Corrupted a Acolyte vede v primárních tabulkách); prázdné druhy se nezobrazují.
+- Rozdíly proti dřívějšímu automatickému výběru: Nightmare bez Fury (není na wiki), Acolyte nově 20 modů
+  (např. Guided Ordnance, Laser Sight, Focused Defense; bez Spring-Loaded Blade), Corrupted bez Fortitude/Rage,
+  Eidolon všech 21 modů, Arbitration 15 (bez Galvanized – mají vlastní skupinu), Primed 66 dle wiki
+  (bez Primed Chamber, Charged Chamber, Blunderbuss, Electrified Barrel, Fast Deflection, Streamline, které wiki do seznamu nepočítá).
+- Přiřazení Nightmare modů do skupin A/B/C odpovídá drop tabulkám WFItems; planety u skupin jsou podle wiki.
+- Odkazy na skupiny mají `scroll-margin`, aby po skoku nebyl nadpis schovaný pod sticky headerem.
+- Uložený progress modů zůstává (ID = slug názvu); mody, které ze skupin vypadly, se jen nezobrazují.

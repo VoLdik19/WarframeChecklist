@@ -55,12 +55,23 @@ export interface ModEntry {
   image: string | null;
   rarity: string;
   type: string;
+  /** Id of the ModSection it belongs to (null when the group has no sections). */
+  section: string | null;
+}
+
+export interface ModSection {
+  id: string;
+  label: string;
+  /** Short extra info shown next to the heading (e.g. which planets drop it). */
+  hint?: string;
 }
 
 export interface ModGroup {
   id: string;
   label: string;
   description: string;
+  /** Optional split into headed sub-lists; empty = one flat list. */
+  sections: ModSection[];
   mods: ModEntry[];
 }
 

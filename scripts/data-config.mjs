@@ -126,90 +126,230 @@ export const HELMINTH_ABILITIES = {
 /** Warframes that exist as items but cannot be subsumed. */
 export const HELMINTH_EXCLUDED = ['Excalibur Umbra', 'Helminth'];
 
-/** Acolyte drops are no longer listed in the drop tables, so they are curated by name. */
-const ACOLYTE_MODS = [
-  'Argon Scope',
-  'Bladed Rounds',
-  'Blood Rush',
-  'Body Count',
-  'Focus Energy',
-  'Maiming Strike',
-  'Repeater Clip',
-  'Sharpened Bullets',
-  'Shrapnel Shot',
-  'Spring-Loaded Blade',
-  'Targeting Subsystem',
-  'Weeping Wounds'
+/* ------------------------------------------------------------------------------------------------
+ * Special mod groups. Every list follows the Warframe wiki (source URL next to each group).
+ * The wiki is authoritative: WFItems only supplies images, rarity and mod type.
+ * ---------------------------------------------------------------------------------------------- */
+
+/** Case-insensitive name match (wiki writes "Bane of", WFItems "Bane Of"). */
+const named = (names) => {
+  const wanted = new Set(names.map((n) => n.toLowerCase()));
+  return (mod) => wanted.has(mod.name.toLowerCase());
+};
+
+/** Sections used when a group is ordered by mod type. Empty sections are dropped by the build. */
+const TYPE_SECTIONS = [
+  { id: 'warframe', label: 'Warframe' },
+  { id: 'primary', label: 'Primary' },
+  { id: 'secondary', label: 'Secondary' },
+  { id: 'melee', label: 'Melee' },
+  { id: 'companion', label: 'Companion' },
+  { id: 'archwing', label: 'Archwing' }
 ];
 
-const dropsFrom = (pattern) => (mod) => (mod.drops ?? []).some((d) => pattern.test(d.location));
-const onlyDropsFrom = (pattern) => (mod) =>
-  (mod.drops ?? []).length > 0 && mod.drops.every((d) => pattern.test(d.location));
-const nameStarts = (prefix) => (mod) => mod.name.startsWith(prefix);
+const TYPE_TO_SECTION = {
+  'Warframe Mod': 'warframe',
+  'Primary Mod': 'primary',
+  'Shotgun Mod': 'primary',
+  'Secondary Mod': 'secondary',
+  'Melee Mod': 'melee',
+  'Companion Mod': 'companion',
+  'Archwing Mod': 'archwing',
+  'Arch-Gun Mod': 'archwing',
+  'Arch-Melee Mod': 'archwing'
+};
+
+/** Group of named mods split by type (Warframe → Primary → Secondary → Melee → …). */
+const byType = (names) => ({
+  match: named(names),
+  sections: TYPE_SECTIONS,
+  sectionOf: (mod) => TYPE_TO_SECTION[mod.type] ?? null,
+  expected: names.length
+});
+
+/** Group split by where the mods come from; each section lists its mods explicitly. */
+const bySource = (sections) => {
+  const sectionByName = new Map(sections.flatMap((s) => s.mods.map((n) => [n.toLowerCase(), s.id])));
+  return {
+    match: (mod) => sectionByName.has(mod.name.toLowerCase()),
+    sections: sections.map(({ mods: _mods, ...section }) => section),
+    sectionOf: (mod) => sectionByName.get(mod.name.toLowerCase()) ?? null,
+    expected: sectionByName.size
+  };
+};
+
+/** Flat group without sub-headings. */
+const flat = (names) => ({ match: named(names), expected: names.length });
 
 /**
- * "Special" mod groups shown in the Mods overview.
- * Each group is a predicate over a WFItems mod – Open/Closed: add a group, no code changes elsewhere.
+ * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
+ * Each group: id, label, description + { match, sections?, sectionOf?, expected } from the helpers above.
+ * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
 export const MOD_GROUPS = [
   {
+    // https://wiki.warframe.com/w/Nightmare_Mode_Mods – "List of Nightmare Mods" / Drop Locations
     id: 'nightmare',
-    label: 'Nightmare mods',
-    description: 'Odměny z Nightmare misí.',
-    match: dropsFrom(/^Nightmare Mode Rewards/)
+    label: 'Nightmare mody',
+    description: 'Odměny za Nightmare mise. Do které skupiny mod patří, určuje planeta mise.',
+    ...bySource([
+      {
+        id: 'a',
+        label: 'Skupina A',
+        hint: 'Merkur, Venuše, Země, Mars',
+        mods: ['Hammer Shot', 'Wildfire', 'Accelerated Blast', 'Blaze', 'Chilling Reload', 'Ice Storm', 'Stunning Speed']
+      },
+      {
+        id: 'b',
+        label: 'Skupina B',
+        hint: 'Phobos, Ceres, Jupiter, Europa, Void, Lua, Kuva Fortress, Deimos, Saturn',
+        mods: ['Armored Agility', 'Fortitude', 'Shred', 'Seeking Fury', 'Drifting Contact', 'Rending Strike']
+      },
+      {
+        id: 'c',
+        label: 'Skupina C',
+        hint: 'Uran, Neptun, Pluto, Eris, Sedna',
+        mods: ['Constitution', 'Streamlined Form', 'Vigor', 'Lethal Torrent', 'Focus Energy', 'Animal Instinct']
+      }
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Corrupted_Mods – "List of Corrupted Mods"
     id: 'corrupted',
-    label: 'Orokin Vault (Corrupted)',
-    description: 'Corrupted mody z Orokin vaultů v Derelictu.',
-    match: dropsFrom(/^Derelict Vault/)
+    label: 'Corrupted mody',
+    description: 'Mody z Orokin Vaultů v Orokin Derelictu (vault otevřeš s Dragon Key).',
+    ...byType([
+      'Blind Rage', 'Catalyzing Shields', 'Fleeting Expertise', 'Narrow Minded', 'Overextended', 'Transient Fortitude',
+      'Tainted Mag', 'Critical Delay', 'Heavy Caliber', 'Vile Precision', 'Vile Acceleration', 'Depleted Reload',
+      'Burdened Magazine', 'Vicious Spread', 'Tainted Shell', 'Frail Momentum', 'Critical Deceleration',
+      'Anemic Agility', 'Creeping Bullseye', 'Hollow Point', 'Magnum Force', 'Tainted Clip',
+      'Spoiled Strike', 'Corrupt Charge'
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Acolyte_Mods – "List of Acolyte Mods"
     id: 'acolyte',
-    label: 'Acolyte mods',
-    description: 'Mody z Acolytů (Angst, Malice, Mania, Misery, Torment, Violence).',
-    match: (mod) => ACOLYTE_MODS.includes(mod.name)
+    label: 'Acolyte mody',
+    description: 'Padají z Acolytů Stalkera (Angst, Malice, Mania, Misery, Torment, Violence).',
+    ...byType([
+      'Argon Scope', 'Guided Ordnance', 'Spring-Loaded Chamber', 'Bladed Rounds', 'Catalyzer Link',
+      'Laser Sight', 'Nano-Applicator', 'Narrow Barrel', 'Repeater Clip', 'Shrapnel Shot',
+      'Embedded Catalyzer', 'Hydraulic Crosshairs', 'Pressurized Magazine', 'Sharpened Bullets', 'Targeting Subsystem',
+      'Blood Rush', 'Body Count', 'Focused Defense', 'Maiming Strike', 'Weeping Wounds'
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Eidolon_Teralyst, _Gantulyst, _Hydrolyst – "Mod Drops"
     id: 'eidolon',
-    label: 'Eidolon mods',
-    description: 'Mody, které padají výhradně z Eidolonů.',
-    match: onlyDropsFrom(/^Eidolon/)
+    label: 'Eidolon mody',
+    description: 'Padají z Eidolonů na Plains of Eidolon (jen v noci).',
+    ...bySource([
+      {
+        id: 'teralyst',
+        label: 'Teralyst',
+        mods: ['Lethal Momentum', 'Fatal Acceleration', 'Terminal Velocity', 'Collision Force', 'Pummel', 'Crash Course', 'Full Contact']
+      },
+      {
+        id: 'gantulyst',
+        label: 'Gantulyst',
+        mods: ['Perpetual Agony', 'Lingering Torment', 'Continuous Misery', 'Auger Strike', 'Bore', 'Piercing Caliber', 'Breach Loader']
+      },
+      {
+        id: 'hydrolyst',
+        label: 'Hydrolyst',
+        mods: ['Shotgun Barrage', 'Gunslinger', 'Speed Trigger', 'Buzz Kill', 'Maim', 'Fanged Fusillade', 'Sweeping Serration']
+      }
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Arbitrations – mission rewards + Arbitration Honors (Galvanized mods have their own group)
     id: 'arbitration',
-    label: 'Arbitration mods',
-    description: 'Odměny z Arbitrations.',
-    match: dropsFrom(/^Arbitrations/)
+    label: 'Arbitration mody',
+    description: 'Mody z Arbitrations. Galvanized mody z Arbitration Honors jsou ve vlastní skupině.',
+    ...bySource([
+      {
+        id: 'rewards',
+        label: 'Odměny z misí',
+        hint: 'lze koupit i v Arbitration Honors',
+        mods: ['Adaptation', 'Combat Discipline', 'Aerodynamic', 'Shepherd', 'Melee Guidance', 'Swift Momentum']
+      },
+      {
+        id: 'honors',
+        label: 'Arbitration Honors',
+        hint: 'za Vitus Essence',
+        mods: ['Sharpshooter', 'Cautious Shot', 'Power Donation', 'Vigorous Swap', 'Rolling Guard', 'Preparation', 'Aerial Ace', 'Mending Shot', 'Energizing Shot']
+      }
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Primed_Mods
     id: 'primed',
-    label: 'Primed mods',
-    description: "Primed mody (Baro Ki'Teer).",
-    match: nameStarts('Primed ')
+    label: 'Primed mody',
+    description: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.",
+    ...byType([
+      'Primed Continuity', 'Primed Flow', 'Primed Redirection', 'Primed Sure Footed', 'Primed Vigor',
+      'Primed Bane of Corpus', 'Primed Bane of Orokin', 'Primed Bane of Grineer', 'Primed Bane of Infested', 'Primed Bane of The Murmur',
+      'Primed Cryo Rounds', 'Primed Fast Hands', 'Primed Firestorm', 'Primed Magazine Warp', 'Primed Rifle Ammo Mutation',
+      'Primed Shred', 'Primed Stabilizer', 'Primed Sniper Ammo Mutation',
+      'Primed Ammo Stock', 'Primed Charged Shell', 'Primed Chilling Grasp', 'Primed Cleanse Corpus', 'Primed Cleanse Orokin',
+      'Primed Cleanse Grineer', 'Primed Cleanse Infested', 'Primed Cleanse The Murmur', 'Primed Counterbalance',
+      'Primed Point Blank', 'Primed Ravage', 'Primed Shotgun Ammo Mutation', 'Primed Tactical Pump',
+      'Primed Fever Strike', 'Primed Fury', 'Primed Heavy Trauma', 'Primed Pressure Point', 'Primed Reach',
+      'Primed Smite Corpus', 'Primed Smite Orokin', 'Primed Smite Grineer', 'Primed Smite Infested', 'Primed Smite The Murmur',
+      'Primed Convulsion', 'Primed Expel Corpus', 'Primed Expel Orokin', 'Primed Expel Grineer', 'Primed Expel Infested',
+      'Primed Expel The Murmur', 'Primed Fulmination', 'Primed Heated Charge', 'Primed Pistol Ammo Mutation',
+      'Primed Pistol Gambit', 'Primed Quickdraw', 'Primed Slip Magazine', 'Primed Steady Hands', 'Primed Target Cracker',
+      'Primed Morphic Transformer', 'Primed Ammo Chain', 'Primed Combustion Rounds', 'Primed Deadly Efficiency',
+      'Primed Dual Rounds', 'Primed Polar Magazine', 'Primed Rubedo-Lined Barrel', 'Primed Venomous Clip',
+      'Primed Regen', 'Primed Animal Instinct', 'Primed Pack Leader'
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Galvanized_Mods
     id: 'galvanized',
-    label: 'Galvanized mods',
-    description: 'Galvanized mody (Steel Path / Arbitrations).',
-    match: nameStarts('Galvanized ')
+    label: 'Galvanized mody',
+    description: 'Kupují se v Arbitration Honors za Vitus Essence.',
+    ...byType([
+      'Galvanized Chamber', 'Galvanized Aptitude', 'Galvanized Scope', 'Galvanized Hell', 'Galvanized Savvy',
+      'Galvanized Acceleration', 'Galvanized Diffusion', 'Galvanized Shot', 'Galvanized Crosshairs',
+      'Galvanized Elementalist', 'Galvanized Reflex', 'Galvanized Steel'
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Archon_Mods
     id: 'archon',
-    label: 'Archon mods',
-    description: 'Archon mody (Kahl / Archon Hunt).',
-    match: nameStarts('Archon ')
+    label: 'Archon mody',
+    description: "Warframe mody za Stock v Kahl's Garrison.",
+    ...flat(['Archon Continuity', 'Archon Flow', 'Archon Intensify', 'Archon Stretch', 'Archon Vitality'])
   },
   {
+    // https://wiki.warframe.com/w/Umbra_Mods + https://wiki.warframe.com/w/Mod_Sets
     id: 'umbral',
     label: 'Umbral & Sacrificial',
-    description: 'Umbral a Sacrificial set mody.',
-    match: (mod) => /^(Umbral|Sacrificial) /.test(mod.name)
+    description: 'Setové mody spojené s Excaliburem Umbra a questem The Sacrifice.',
+    ...bySource([
+      { id: 'umbral', label: 'Umbral set', hint: 'Warframe', mods: ['Umbral Fiber', 'Umbral Intensify', 'Umbral Vitality'] },
+      { id: 'sacrificial', label: 'Sacrificial set', hint: 'Melee', mods: ['Sacrificial Pressure', 'Sacrificial Steel'] }
+    ])
   },
   {
+    // https://wiki.warframe.com/w/Amalgam_Mods
     id: 'amalgam',
-    label: 'Amalgam mods',
-    description: 'Amalgam mody (Deimos / Necramechs).',
-    match: nameStarts('Amalgam ')
+    label: 'Amalgam mody',
+    description: 'Odměny z Thermia Fractures a za poražení Ropalolysta.',
+    ...bySource([
+      {
+        id: 'thermia',
+        label: 'Thermia Fractures',
+        hint: 'Orb Vallis',
+        mods: ['Amalgam Barrel Diffusion', 'Amalgam Organ Shatter', 'Amalgam Shotgun Barrage', 'Amalgam Serration']
+      },
+      {
+        id: 'ropalolyst',
+        label: 'Ropalolyst',
+        hint: 'Jupiter',
+        mods: ['Amalgam Argonak Metal Auger', 'Amalgam Daikyu Target Acquired', 'Amalgam Furax Body Count', 'Amalgam Javlok Magazine Warp', 'Amalgam Ripkas True Steel']
+      }
+    ])
   }
 ];

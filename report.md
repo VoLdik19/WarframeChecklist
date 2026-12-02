@@ -40,3 +40,8 @@
 ## 8. kolo
 - Nové README pro GitHub: odkaz na živou aplikaci, badge stavu nasazení, přehled funkcí, rychlý start, konfigurace, architektura a poděkování.
 - `npm run dev` si teď před startem sám vygeneruje data (`predev`), takže čistý klon funguje hned.
+
+## 9. kolo – mody podle wiki
+- Všechny skupiny speciálních modů sladěny se seznamy na Warframe wiki (Nightmare 19, Corrupted 24, Acolyte 20, Eidolon 21, Arbitration 15, Primed 66, Galvanized 12, Archon 5, Umbral & Sacrificial 5, Amalgam 9).
+- Uvnitř skupin podnadpisy bez submenu: Nightmare podle skupin A/B/C, Eidolon/Arbitration/Amalgam/Umbral podle zdroje, Corrupted/Acolyte/Primed/Galvanized podle druhu.
+- Skok z odkazu na skupinu už neschová nadpis pod hlavičkou; upravené texty popisů.
