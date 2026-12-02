@@ -40,7 +40,8 @@ export function resolveTab(item) {
 /**
  * Ability each warframe grants when subsumed into the Helminth.
  * - string: one ability
- * - array of { name, source }: the frame is listed once per entry as "<frame> (<source>)",
+ * - array of { name, source, description? }: the frame is listed once per entry as "<frame> (<source>)",
+ *   `description` is used when WFItems has none for that ability;
  *   each subsumed separately (Sirius & Orion → Sirius gives Jade Stars, Orion gives Astral Shell)
  * - `null`: not verified yet; the UI lets the user pick from the frame's abilities.
  */
@@ -98,7 +99,13 @@ export const HELMINTH_ABILITIES = {
   Sevagoth: 'Gloom',
   'Sirius & Orion': [
     { name: 'Jade Stars', source: 'Sirius' },
-    { name: 'Astral Shell', source: 'Orion' }
+    {
+      name: 'Astral Shell',
+      source: 'Orion',
+      // Missing from WFItems; summarised from warframe.com (Sirius & Orion page).
+      description:
+        'Envelops Orion in an Astral Shell. When it takes damage, the shell turns into a decoy that draws enemy fire until it is destroyed.'
+    }
   ],
   Styanax: 'Tharros Strike',
   Temple: 'Pyrotechnics',

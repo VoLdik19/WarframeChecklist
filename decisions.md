@@ -113,5 +113,5 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - **Sirius & Orion jsou rozděleni na 2 samostatné položky**: „Sirius & Orion (Sirius)“ – Jade Stars a
   „Sirius & Orion (Orion)“ – Astral Shell; každá se subsumuje zvlášť, celkem je tedy 67 položek.
   V `HELMINTH_ABILITIES` to zapisuje pole `[{ name, source }]`, build z něj vytvoří samostatné záznamy.
-- Astral Shell ve WFItems u Sirius & Orion chybí – build ji ponechá bez popisu a vypíše varování.
+- Astral Shell ve WFItems u Sirius & Orion chybí – popis je proto doplněný ručně v `data-config.mjs` (vlastní shrnutí podle oficiální stránky warframe.com); build ho použije jen tam, kde WFItems popis nemá.
 - Případný dřívější lokální záznam „sirius-orion“ (nerozdělený) se už nezobrazuje; stačí znovu zaškrtnout.

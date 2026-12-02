@@ -35,3 +35,4 @@
 
 ## 7. kolo
 - Helminth: doplněny schopnosti Follie, Koumei, Oraxia, Temple, Uriel a Narin (Neote); Sirius & Orion rozděleni na dvě samostatné položky – (Sirius) Jade Stars a (Orion) Astral Shell.
+- Doplněn popis schopnosti Astral Shell (ve WFItems chyběl).

@@ -98,13 +98,13 @@ function buildMastery(items) {
 }
 
 /**
- * Looks up a configured ability on the frame. Abilities missing from WFItems
- * (e.g. Orion's Astral Shell) are kept with an empty description.
+ * Looks up a configured ability on the frame. For abilities missing from WFItems
+ * (e.g. Orion's Astral Shell) the curated `fallbackDescription` from data-config is used.
  */
-function resolveAbility(frameName, name, abilities) {
+function resolveAbility(frameName, name, abilities, fallbackDescription = '') {
   const match = abilities.find((a) => a.name.toLowerCase() === name.toLowerCase());
-  if (!match) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, kept without description`);
-  return { name: match?.name ?? name, description: match?.description ?? '', source: null };
+  if (!match && !fallbackDescription) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, no description`);
+  return { name: match?.name ?? name, description: match?.description || fallbackDescription, source: null };
 }
 
 /**
@@ -115,11 +115,11 @@ function helminthEntries(frame, abilities) {
   const configured = HELMINTH_ABILITIES[frame.name];
   const base = { image: frame.imageName ?? null, abilities };
   if (Array.isArray(configured)) {
-    return configured.map(({ name, source }) => ({
+    return configured.map(({ name, source, description }) => ({
       ...base,
       id: slug(`${frame.name} ${source}`),
       name: `${frame.name} (${source})`,
-      grants: [resolveAbility(frame.name, name, abilities)]
+      grants: [resolveAbility(frame.name, name, abilities, description)]
     }));
   }
   return [
