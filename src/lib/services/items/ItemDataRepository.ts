@@ -13,7 +13,9 @@ class ItemDataRepository {
 
   private load<T>(name: string, fetchFn: Fetch): Promise<T> {
     if (!this.cache.has(name)) {
-      const request = fetchFn(asset(`data/${name}.json` as AssetPath)).then((r) => {
+      // ?v=<content hash> – a new deploy never reuses JSON cached for the previous one.
+      const url = `${asset(`data/${name}.json` as AssetPath)}?v=${__DATA_VERSION__}`;
+      const request = fetchFn(url).then((r) => {
         if (!r.ok) throw new Error(`Nepodařilo se načíst data "${name}" (${r.status})`);
         return r.json();
       });
@@ -25,8 +27,30 @@ class ItemDataRepository {
 
   primes = (fetchFn: Fetch) => this.load<PrimeTab[]>('primes', fetchFn);
   mastery = (fetchFn: Fetch) => this.load<MasteryTab[]>('mastery', fetchFn);
-  helminth = (fetchFn: Fetch) => this.load<HelminthFrame[]>('helminth', fetchFn);
-  mods = (fetchFn: Fetch) => this.load<ModGroup[]>('mods', fetchFn);
+  helminth = (fetchFn: Fetch) => this.load<HelminthFrame[]>('helminth', fetchFn).then(normalizeHelminth);
+  mods = (fetchFn: Fetch) => this.load<ModGroup[]>('mods', fetchFn).then(normalizeModGroups);
+}
+
+/** Tolerates older bundles without sections, so a stale cache can never crash the Mods page. */
+function normalizeModGroups(groups: ModGroup[]): ModGroup[] {
+  return groups.map((g) => ({
+    ...g,
+    sections: g.sections ?? [],
+    collapsibleSections: g.collapsibleSections ?? false,
+    mods: g.mods.map((m) => ({ ...m, section: m.section ?? null }))
+  }));
+}
+
+/** Older bundles had a single `ability` string instead of `grants`. */
+function normalizeHelminth(frames: (HelminthFrame & { ability?: string | null })[]): HelminthFrame[] {
+  return frames.map(({ ability, ...frame }) => ({
+    ...frame,
+    grants:
+      frame.grants ??
+      (ability
+        ? [{ name: ability, description: frame.abilities.find((a) => a.name === ability)?.description ?? '', source: null }]
+        : [])
+  }));
 }
 
 export const itemData = new ItemDataRepository();

@@ -45,3 +45,7 @@
 - Všechny skupiny speciálních modů sladěny se seznamy na Warframe wiki (Nightmare 19, Corrupted 24, Acolyte 20, Eidolon 21, Arbitration 15, Primed 66, Galvanized 12, Archon 5, Umbral & Sacrificial 5, Amalgam 9).
 - Uvnitř skupin podnadpisy bez submenu: Nightmare podle skupin A/B/C, Eidolon/Arbitration/Amalgam/Umbral podle zdroje, Corrupted/Acolyte/Primed/Galvanized podle druhu.
 - Skok z odkazu na skupinu už neschová nadpis pod hlavičkou; upravené texty popisů.
+
+## 10. kolo
+- Opravena chyba 500 na stránce Mody po nasazení (stará data v cache prohlížeče): verze dat v URL + tolerance starého formátu.
+- Skupiny modů lze sbalit; u Nightmare i jednotlivé Skupiny A/B/C. Stav se pamatuje, při hledání se vše rozbalí.

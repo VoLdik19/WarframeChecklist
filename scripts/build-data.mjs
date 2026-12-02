@@ -158,7 +158,7 @@ const typeRank = (type = '') => {
 
 function buildMods() {
   const mods = uniqueByName(new Items({ category: ['Mods'] }).filter((m) => m.name && !/Riven/.test(m.type ?? '')));
-  return MOD_GROUPS.map(({ match, sections = [], sectionOf, expected, ...group }) => {
+  return MOD_GROUPS.map(({ match, sections = [], sectionOf, expected, collapsibleSections = false, ...group }) => {
     const sectionIndex = (id) => {
       const i = sections.findIndex((s) => s.id === id);
       return i === -1 ? sections.length : i;
@@ -179,7 +179,7 @@ function buildMods() {
       console.warn(`[mods] ${group.id}: expected ${expected} mods from the wiki list, found ${entries.length} in WFItems`);
     // Only keep sections that actually contain mods (e.g. no "Archwing" heading for Corrupted).
     const usedSections = sections.filter((s) => entries.some((e) => e.section === s.id));
-    return { ...group, sections: usedSections, mods: entries };
+    return { ...group, collapsibleSections, sections: usedSections, mods: entries };
   }).filter((g) => g.mods.length > 0);
 }
 

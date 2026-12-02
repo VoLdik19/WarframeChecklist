@@ -132,3 +132,15 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Přiřazení Nightmare modů do skupin A/B/C odpovídá drop tabulkám WFItems; planety u skupin jsou podle wiki.
 - Odkazy na skupiny mají `scroll-margin`, aby po skoku nebyl nadpis schovaný pod sticky headerem.
 - Uložený progress modů zůstává (ID = slug názvu); mody, které ze skupin vypadly, se jen nezobrazují.
+
+## Úpravy 9. kolo – chyba 500 a sbalování
+- **Chyba 500 na produkci (stránka Mody)**: GitHub Pages posílá soubory s `Cache-Control: max-age=600`, takže prohlížeč po
+  nasazení spojil nový kód se starým `mods.json` (bez `sections`) a vykreslení spadlo. Oprava:
+  - URL dat má `?v=<hash obsahu static/data>` (počítá `vite.config.ts` při buildu) → nový deploy = nová URL, žádná stará cache;
+  - `ItemDataRepository` normalizuje starší formát (mody bez sekcí, Helminth s `ability` místo `grants`), takže ani případná
+    stará data stránku neshodí.
+- **Sbalování**: každá skupina modů jde sbalit kliknutím na nadpis; u Nightmare navíc jednotlivé Skupiny A/B/C.
+  Které skupiny mají sbalovací podsekce, určuje příznak `collapsibleSections` v `MOD_GROUPS` (teď jen Nightmare).
+- Stav sbalení se pamatuje v `localStorage` (per prohlížeč, nesynchronizuje se do Supabase – je to jen UI preference).
+- Při hledání se vše dočasně rozbalí, aby výsledky nebyly schované ve sbalené skupině.
+- Znovupoužitelný atom `ui/Collapsible.svelte` + store `stores/collapsed.svelte.ts`.

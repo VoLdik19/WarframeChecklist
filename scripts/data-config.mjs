@@ -183,7 +183,7 @@ const flat = (names) => ({ match: named(names), expected: names.length });
 
 /**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
- * Each group: id, label, description + { match, sections?, sectionOf?, expected } from the helpers above.
+ * Each group: id, label, description, collapsibleSections? + { match, sections?, sectionOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
 export const MOD_GROUPS = [
@@ -192,6 +192,8 @@ export const MOD_GROUPS = [
     id: 'nightmare',
     label: 'Nightmare mody',
     description: 'Odměny za Nightmare mise. Do které skupiny mod patří, určuje planeta mise.',
+    // Skupiny A/B/C can be collapsed individually (only Nightmare has this).
+    collapsibleSections: true,
     ...bySource([
       {
         id: 'a',

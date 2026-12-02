@@ -29,5 +29,5 @@
 
 <TrackerToolbar bind:query bind:filter placeholder="Hledat mod…" />
 {#each data.groups as group (group.id)}
-  <ModGroupSection {group} visible={filterTracked(group.mods, query, filter, owns)} />
+  <ModGroupSection {group} visible={filterTracked(group.mods, query, filter, owns)} searching={query.trim() !== ''} />
 {/each}

@@ -72,6 +72,8 @@ export interface ModGroup {
   description: string;
   /** Optional split into headed sub-lists; empty = one flat list. */
   sections: ModSection[];
+  /** Whether each section can be collapsed on its own (Nightmare). */
+  collapsibleSections: boolean;
   mods: ModEntry[];
 }
 
