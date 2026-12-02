@@ -36,3 +36,7 @@
 ## 7. kolo
 - Helminth: doplněny schopnosti Follie, Koumei, Oraxia, Temple, Uriel a Narin (Neote); Sirius & Orion rozděleni na dvě samostatné položky – (Sirius) Jade Stars a (Orion) Astral Shell.
 - Doplněn popis schopnosti Astral Shell (ve WFItems chyběl).
+
+## 8. kolo
+- Nové README pro GitHub: odkaz na živou aplikaci, badge stavu nasazení, přehled funkcí, rychlý start, konfigurace, architektura a poděkování.
+- `npm run dev` si teď před startem sám vygeneruje data (`predev`), takže čistý klon funguje hned.
