@@ -29,3 +29,6 @@
 - Přidáno přihlášení přes Discord (Supabase OAuth) vedle magic linku; v hlavičce a na stránce Účet se ukazuje Discord jméno a avatar.
 - Ověřeno: `svelte-check` 0 chyb, tlačítko přes Supabase správně přesměruje na Discord login. Celé přihlášení až do konce testovat nemohu (vyžaduje tvůj Discord účet).
 - Návod k nastavení Discord provideru doplněn v `DEPLOY.md`.
+
+## 6. kolo
+- Obrázky se stahují zmenšené podle zobrazené velikosti a hustoty pixelů displeje (`srcset` 1×/2×/3×, WebP přes resize proxy wsrv.nl) místo plného rozlišení; ~2 kB místo ~100 kB na ikonu. Při výpadku proxy se načte originál.

@@ -94,3 +94,14 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   = jeden záznam). Magic link zůstává jako alternativa pod tlačítkem.
 - V hlavičce a na stránce Účet se zobrazuje Discord jméno (`global_name`) a avatar; u e-mailu část adresy před `@`.
 - Lokální progress se po přihlášení Discordem nahraje do účtu stejně jako u e-mailu.
+
+## Úpravy 6. kolo – velikost obrázků
+- WFCD CDN (`cdn.warframestat.us/img`) obrázky nezmenšuje – přesměruje na plné PNG v repozitáři warframe-items
+  (~100 kB/kus, 512 px) a parametry velikosti ignoruje.
+- Proto se obrázky načítají přes **wsrv.nl** (open-source resize proxy na Cloudflare, zdarma, bez registrace):
+  zmenšení na přesnou velikost políčka, převod do WebP, bez zvětšování malých obrázků.
+- `srcset` s variantami 1×/2×/3× podle hustoty pixelů displeje (běžný monitor stáhne 48 px, retina/mobil 96–144 px).
+  Velikost je daná velikostí komponenty `ItemImage` (sm 32 / md 48 / lg 80 CSS px), plus `width`/`height` proti
+  poskakování layoutu a `loading="lazy"`.
+- Výsledek: stránka s 66 viditelnými warframy stáhne ~127 kB místo ~6,6 MB.
+- Když proxy selže, komponenta spadne na originální obrázek a teprve pak na iniciály – web tedy na proxy nezávisí.
