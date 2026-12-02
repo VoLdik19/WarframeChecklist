@@ -1,0 +1,52 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import { resolve } from '$app/paths';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import { NAV_LINKS } from '#lib/config/navigation.ts';
+  import { isPathActive } from '#lib/utils/nav.ts';
+
+  interface Props {
+    /** `top` = desktop header links, `bottom` = mobile tab bar. */
+    variant: 'top' | 'bottom';
+  }
+
+  let { variant }: Props = $props();
+</script>
+
+{#if variant === 'top'}
+  <nav aria-label="Hlavní navigace" class="flex h-full items-stretch gap-1">
+    {#each NAV_LINKS as link (link.href)}
+      {@const active = isPathActive(page.url.pathname, link.href)}
+      <a
+        href={resolve(link.href as '/')}
+        aria-current={active ? 'page' : undefined}
+        class="relative flex items-center gap-2 px-3 text-sm font-medium transition {active
+          ? 'text-gold-300'
+          : 'text-slate-400 hover:text-slate-100'}"
+      >
+        <Icon name={link.icon} class="size-4" />
+        {link.label}
+        <span
+          class="absolute inset-x-2 -bottom-px h-0.5 rounded-full transition {active ? 'bg-gold-500' : 'bg-transparent'}"
+        ></span>
+      </a>
+    {/each}
+  </nav>
+{:else}
+  <nav
+    aria-label="Hlavní navigace"
+    class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-void-700 bg-void-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+  >
+    {#each NAV_LINKS as link (link.href)}
+      {@const active = isPathActive(page.url.pathname, link.href)}
+      <a
+        href={resolve(link.href as '/')}
+        aria-current={active ? 'page' : undefined}
+        class="flex flex-col items-center gap-1 py-2 text-[11px] font-medium {active ? 'text-gold-300' : 'text-slate-500'}"
+      >
+        <Icon name={link.icon} class="size-5" />
+        {link.label}
+      </a>
+    {/each}
+  </nav>
+{/if}

@@ -1,0 +1,26 @@
+# Report – TL;DR
+
+- Založena statická aplikace **SvelteKit 3 + Svelte 5 + TypeScript + Tailwind 4** (adapter-static, prerender všech stránek).
+- **Lokální build dat z `@wfcd/items`** (`scripts/build-data.mjs` + `scripts/data-config.mjs`): jen potřebná pole → `static/data/*.json` (~240 kB).
+- **Přehled (dashboard)** z Warframe Status API: den/noc a další cykly (Cetus, Vallis, Cambion, Earth, Zariman, Duviri) s živými odpočty, Baro Ki'Teer (kdy přiletí / inventář), Varzia, Sortie, Archon Hunt, Void Fissures, Nightwave, eventy + Steel Path odměna; auto-refresh 60 s.
+- **Slevy v obchodě**: Darvo deal + aktivní slevy z Marketu (`flashSales` s `discount`).
+- **Prime parts**: hlavní tab s přehledem + taby Warframes / Primary / Secondary / Melee / Archwing / Companions; každý díl zaškrtávací, vícenásobné díly s počítadlem, tlačítko „Vše“, vaulted badge, ducaty, hledání a filtr Vše/Chybí/Hotovo.
+- **Mastery**: všechny masterovatelné položky codexu v tabech (vč. Necramechs a Modular), hledání, filtry, procenta.
+- **Helminth**: subsumnuté warframy + schopnost, kterou dávají (kurátorované mapování validované proti datům, u neověřených výběr), souhrn dostupných schopností.
+- **Speciální mody**: Nightmare, Orokin Vault (Corrupted), Acolyte, Eidolon, Arbitration, Primed, Galvanized, Archon, Umbral/Sacrificial, Amalgam – s progress barem pro každou skupinu.
+- **Supabase**: tabulka `user_progress` s RLS (migrace v `supabase/`), přihlášení magic linkem, optimistické ukládání, automatický import lokálního progressu po přihlášení; bez konfigurace běží lokálně (localStorage). SDK se načítá líně.
+- **Architektura**: vrstvy types → services (repozitáře za rozhraními) → stores (runes) → domain → atomické komponenty (`ui/`, `tracker/`, doménové složky) → routes.
+- **Ověřeno**: `svelte-check` 0 chyb / 0 varování, `npm run build` projde, ručně otestováno v prohlížeči (dashboard, prime parts vč. počítadla a persistence po reloadu, mastery, helminth vč. výběru schopnosti, mody, účet).
+- Vlastní rozhodnutí sepsána v `decisions.md`, návod ke spuštění v `README.md`.
+
+## 2. kolo
+- Přepracovaný header: jednořádková navigace s ikonami a podtržením aktivní sekce, samostatné tlačítko účtu se stavem synchronizace; na mobilu spodní tab bar.
+- Přidán `DEPLOY.md` (Supabase, GitHub, GitHub Pages / Cloudflare / Netlify) a workflow `.github/workflows/deploy.yml` pro automatický deploy na GitHub Pages.
+- Ověřeno: `svelte-check` 0 chyb, build projde i s `BASE_PATH` (podsložka GitHub Pages), header otestován na desktopu i mobilu.
+
+## 3. kolo
+- Oprava chyby Supabase `permission denied for table user_progress`: nová migrace `supabase/migrations/0002_grants.sql` s právy pro přihlášené uživatele, návod doplněn v `DEPLOY.md`.
+
+## 4. kolo
+- Sub-menu Prime parts / Mastery přestylováno na podtržené záložky jako hlavní header, s počtem `hotovo/celkem` u každé kategorie; na mobilu se aktivní záložka sama posune do viditelné části.
+- Projekt založen jako git repozitář a nahrán na GitHub.

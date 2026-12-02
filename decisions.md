@@ -1,0 +1,88 @@
+# Rozhodnutí (decisions)
+
+Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně v zadání.
+
+## Stack a build
+- **SvelteKit 3 + Svelte 5 (runes) + Vite 8 + Tailwind 4** – nejnovější verze z npm. SvelteKit 3 už nepoužívá `svelte.config.js`
+  (konfigurace je v `vite.config.ts` v `sveltekit({...})`) a nahradil alias `$lib` za Node subpath import `#lib/*`
+  (`package.json → imports`). Importy proto mají explicitní příponu (`#lib/stores/progress.svelte.ts`).
+- **Statický web**: `@sveltejs/adapter-static`, všechny stránky jsou prerenderované jako SPA shell (`ssr = false`,
+  `prerender = true`, `trailingSlash = 'always'`) → funguje na GitHub Pages / Netlify / Cloudflare Pages bez serveru.
+  `404.html` slouží jako SPA fallback. Pro hosting v podsložce nastav `BASE_PATH=/nazev`.
+- **Env proměnné** se čtou přes `import.meta.env` (`envPrefix: ['VITE_', 'PUBLIC_']`), aby chybějící Supabase klíče
+  nerozbily build – aplikace pak běží v lokálním režimu.
+
+## Data (WFItems)
+- **Lokální datový build**: `scripts/build-data.mjs` používá oficiální API balíčku `@wfcd/items`
+  (`new Items({ category: [...] })` včetně `resolveComponents`) a zapíše jen potřebná pole do `static/data/*.json`
+  (~240 kB místo desítek MB celého balíčku). `@wfcd/items` je jen devDependency – do prohlížeče se nedostane.
+  Spouští se automaticky v `npm run build`; `static/data` je v `.gitignore` (generovaný artefakt).
+- **Prime součástka** = komponenta receptu s `primeSellingPrice` (ducaty). Tím se vyřadí Orokin Cell apod.
+  Díly potřebné vícekrát (např. Kronen Prime Blade ×2) mají počítadlo 0…N.
+- **Prime itemy bez dílů** (Excalibur/Lato/Skana Prime – founders) se v Prime parts nezobrazují; nejsou to díly k farmení.
+- **Akimbo zbraně** vyžadující celou zbraň (např. Aklex Prime → 2× Lex Prime) ukazují jen vlastní ducatové díly.
+- **Taby** (`src/lib/config/item-tabs.js`): Warframes, Primary, Secondary, Melee, Archwing (vč. Arch-gun/Arch-melee),
+  Companions (sentinely, peti, companion zbraně), Necramechs, Modular (Zaw/Kitgun/K-Drive). Prázdné taby se nezobrazují.
+  Soubor je čisté JS, aby ho sdílel Node build skript i aplikace.
+- **Mastery** = všechny položky s `masterable: true`, deduplikované podle jména.
+- **Helminth**: WFItems nemá pole „subsume ability“, proto je mapování ručně v `scripts/data-config.mjs`
+  (`HELMINTH_ABILITIES`) a build ho validuje proti skutečným schopnostem warframu (varování v konzoli).
+  U novějších warframů, kde jsem si nebyl jistý (Follie, Koumei, Narin, Oraxia, Sirius & Orion, Temple, Uriel), je `null`
+  a uživatel si schopnost vybere z rozbalovacího seznamu (uloží se do `meta`). Excalibur Umbra a Helminth jsou vyřazeni.
+- **Skupiny speciálních modů** jsou deklarativní predikáty v `MOD_GROUPS` (Open/Closed – přidání skupiny = jeden záznam):
+  Nightmare (drop „Nightmare Mode Rewards“), Orokin Vault/Corrupted („Derelict Vault“), Acolyte (ruční seznam – drop
+  tabulky Acolytů už v datech nejsou), Eidolon (jen mody padající *výhradně* z Eidolonů), Arbitration, Primed,
+  Galvanized, Archon, Umbral & Sacrificial, Amalgam. Mod ve více skupinách (např. Focus Energy) sdílí jeden stav.
+- **ID položek** jsou čitelné slugy (`rhino-prime/chassis`, `heavy-caliber`) – stabilní napříč buildy a čitelné v DB.
+- **Obrázky** z oficiálního WFCD CDN (`cdn.warframestat.us/img/<imageName>`), lazy loading, fallback na iniciály.
+
+## Worldstate
+- Zdroj: `https://api.warframestat.us/{platform}/?language=en` (CORS povolen), obnova každých 60 s, odpočty tikají
+  z jednoho sdíleného 1s časovače (`clock`).
+- Dashboard: cykly (Cetus, Vallis, Cambion, Earth, Zariman, Duviri), Baro Ki'Teer, Varzia (Prime Resurgence),
+  eventy + Teshin Steel Path odměna, Sortie, Archon Hunt, Void Fissures (normal / Steel Path / Void Storm), Nightwave.
+- **Slevy z obchodu jsou možné**: API vrací Darvo deal (`dailyDeals`) a `flashSales`. Zobrazuji jen položky s
+  `discount > 0`, které právě platí – ostatní záznamy ve `flashSales` jsou trvalé cenové přepisy, ne slevy.
+- Platforma je konfigurovatelná `PUBLIC_WF_PLATFORM` (výchozí `pc`).
+- Názvy typu „M P V Sevagoth…“ z API se zobrazují spojené („MPV Sevagoth…“).
+
+## Supabase a ukládání
+- **Jedna generická tabulka** `user_progress (user_id, kind, item_key, value, meta)` s RLS (každý vidí jen svoje).
+  Nový typ trackingu nevyžaduje migraci. SQL: `supabase/migrations/0001_user_progress.sql`.
+- **Přihlášení magic linkem** (e-mail OTP) – nepotřebuje server ani heslo, funguje na statickém hostingu.
+- **Local-first**: bez přihlášení/konfigurace se ukládá do `localStorage`. Po prvním přihlášení se lokální záznamy
+  nahrají do účtu (jen ty, které v účtu ještě nejsou) a lokální kopie se smaže.
+- **Optimistické ukládání** s rollbackem při chybě; stav synchronizace je vidět v hlavičce.
+- **Supabase SDK se načítá dynamicky** (`import()`), takže v lokálním režimu se ~220 kB vůbec nestahuje.
+- Hodnota 0 = řádek se maže (v DB je jen to, co uživatel má).
+
+## Architektura (SOLID)
+- `types/` (doménové typy) → `services/` (I/O: API, data, Supabase, repozitáře) → `stores/` (reaktivní stav, runes)
+  → `domain/` (pravidla: kompletnost prime setu, helminth schopnost, souhrny) → `components/` → `routes/`.
+- `ProgressRepository` rozhraní s implementacemi `LocalProgressRepository` a `SupabaseProgressRepository`
+  (Dependency Inversion – store neví, kam se ukládá). `WorldStateSource` rozhraní pro API.
+- Komponenty: `ui/` atomy bez znalosti domény (Card, Badge, ProgressBar, Countdown, Stepper, CheckButton, TabNav, …),
+  `tracker/` znovupoužitelné bloky trackerů (toolbar, grid, tile, completion header), doménové složky
+  `worldstate/`, `primes/`, `helminth/`, `mods/`, `layout/`, `account/`.
+- UI je v češtině, názvy z hry zůstávají anglicky (tak jak jsou ve hře).
+
+## Úpravy 2. kolo
+- **Header**: na desktopu jeden řádek (logo · hlavní navigace s ikonami a zlatým podtržením aktivní sekce · tlačítko
+  účtu se stavem synchronizace). „Účet“ už není mezi záložkami, je to samostatné tlačítko vpravo.
+  Na mobilu je nahoře jen logo a účet, navigace je spodní tab bar (lépe dosažitelná palcem, nic se nezalamuje).
+- Ikony jsou vlastní inline SVG v `components/ui/icons.ts` (žádná další závislost); logika aktivního odkazu je
+  sdílená v `utils/nav.ts` pro hlavní navigaci i pod-taby.
+- **Nasazení**: zvolen GitHub Pages přes GitHub Actions (zdarma, automatický deploy po pushi + týdenní rebuild kvůli novým
+  datům WFItems). `BASE_PATH` se bere z názvu repozitáře, Supabase klíče z GitHub Secrets. Alternativy popsány v `DEPLOY.md`.
+- `static/.nojekyll`, aby GitHub Pages nikdy neignoroval složku `_app`.
+
+## Úpravy 3. kolo
+- Novější Supabase projekty nedávají API rolím automaticky práva k nové tabulce (chyba `permission denied for table
+  user_progress`). Přidán explicitní `GRANT` pro roli `authenticated` (`0002_grants.sql`, doplněno i do `0001`);
+  roli `anon` jsou práva odebrána, protože nepřihlášený uživatel ukládá jen lokálně. Řádky dál chrání RLS.
+
+## Úpravy 4. kolo
+- **Sub-menu** (kategorie v Prime parts a Mastery) má stejný styl jako hlavní header: podtržené záložky na celé šířce
+  místo „pilulek“ s rámečkem, které se v posuvném řádku ořezávaly. Každá kategorie ukazuje živý stav `hotovo/celkem`.
+- Na mobilu se řádek posouvá vodorovně, aktivní záložka se automaticky posune do středu a okraje mají jemný přechod,
+  aby bylo vidět, že řádek pokračuje.

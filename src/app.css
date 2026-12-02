@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void-950: #070a12;
+  --color-void-900: #0c111d;
+  --color-void-800: #141b2b;
+  --color-void-700: #1e2740;
+  --color-gold-300: #f0d98a;
+  --color-gold-400: #e2c15d;
+  --color-gold-500: #d4af37;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+@layer base {
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-void-950);
+  }
+}

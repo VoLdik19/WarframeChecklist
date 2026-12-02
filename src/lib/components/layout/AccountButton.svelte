@@ -1,0 +1,48 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import { resolve } from '$app/paths';
+  import Icon from '#lib/components/ui/Icon.svelte';
+  import { auth } from '#lib/stores/auth.svelte.ts';
+  import { progress } from '#lib/stores/progress.svelte.ts';
+  import { isPathActive } from '#lib/utils/nav.ts';
+
+  const active = $derived(isPathActive(page.url.pathname, '/account'));
+  const dot = $derived(
+    progress.status === 'error'
+      ? 'bg-rose-500'
+      : progress.status !== 'idle'
+        ? 'animate-pulse bg-gold-500'
+        : auth.user
+          ? 'bg-emerald-400'
+          : 'bg-slate-500'
+  );
+  const status = $derived(
+    progress.status === 'error'
+      ? 'Chyba ukládání'
+      : progress.status === 'loading'
+        ? 'Načítám…'
+        : progress.status === 'saving'
+          ? 'Ukládám…'
+          : auth.user
+            ? 'Synchronizováno'
+            : 'Lokální režim'
+  );
+</script>
+
+<a
+  href={resolve('/account')}
+  aria-current={active ? 'page' : undefined}
+  title={progress.error ?? progress.storageLabel}
+  class="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs transition {active
+    ? 'border-gold-500/60 bg-gold-500/10 text-gold-300'
+    : 'border-void-700 bg-void-900 text-slate-300 hover:border-gold-500/50'}"
+>
+  <span class="relative grid size-7 place-items-center rounded-full bg-void-800">
+    <Icon name="user" class="size-4" />
+    <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-void-900 {dot}"></span>
+  </span>
+  <span class="leading-tight">
+    <span class="block font-medium">{auth.user?.email?.split('@')[0] ?? 'Účet'}</span>
+    <span class="block text-[10px] text-slate-500">{status}</span>
+  </span>
+</a>
