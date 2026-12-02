@@ -40,7 +40,8 @@ export function resolveTab(item) {
 /**
  * Ability each warframe grants when subsumed into the Helminth.
  * - string: one ability
- * - array of { name, source }: several abilities (Sirius & Orion grant one each)
+ * - array of { name, source }: the frame is listed once per entry as "<frame> (<source>)",
+ *   each subsumed separately (Sirius & Orion → Sirius gives Jade Stars, Orion gives Astral Shell)
  * - `null`: not verified yet; the UI lets the user pick from the frame's abilities.
  */
 export const HELMINTH_ABILITIES = {
@@ -79,7 +80,7 @@ export const HELMINTH_ABILITIES = {
   Mag: 'Pull',
   Mesa: 'Shooting Gallery',
   Mirage: 'Eclipse',
-  Narin: null,
+  Narin: 'Neote',
   Nekros: 'Terrify',
   Nezha: 'Fire Walker',
   Nidus: 'Larva',

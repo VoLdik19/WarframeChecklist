@@ -15,7 +15,7 @@
     <ul class="flex flex-wrap gap-2">
       {#each abilities as entry (entry.key)}
         <li class="rounded-full bg-void-800 px-3 py-1 text-xs text-slate-200">
-          {entry.ability} <span class="text-slate-500">({entry.frame})</span>
+          {entry.ability} <span class="text-slate-500">· {entry.frame}</span>
         </li>
       {/each}
     </ul>

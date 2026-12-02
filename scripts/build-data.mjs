@@ -98,17 +98,38 @@ function buildMastery(items) {
 }
 
 /**
- * Normalises a HELMINTH_ABILITIES entry to [{ name, description, source }].
- * Abilities missing from WFItems (e.g. Orion's Astral Shell) are kept with an empty description.
+ * Looks up a configured ability on the frame. Abilities missing from WFItems
+ * (e.g. Orion's Astral Shell) are kept with an empty description.
  */
-function resolveGrants(frameName, configured, abilities) {
-  if (!configured) return [];
-  const entries = typeof configured === 'string' ? [{ name: configured, source: null }] : configured;
-  return entries.map(({ name, source = null }) => {
-    const match = abilities.find((a) => a.name.toLowerCase() === name.toLowerCase());
-    if (!match) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, kept without description`);
-    return { name: match?.name ?? name, description: match?.description ?? '', source };
-  });
+function resolveAbility(frameName, name, abilities) {
+  const match = abilities.find((a) => a.name.toLowerCase() === name.toLowerCase());
+  if (!match) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, kept without description`);
+  return { name: match?.name ?? name, description: match?.description ?? '', source: null };
+}
+
+/**
+ * Expands one warframe into Helminth entries: normally one, but an array in HELMINTH_ABILITIES
+ * splits it into separately subsumable entries ("Sirius & Orion (Sirius)", "Sirius & Orion (Orion)").
+ */
+function helminthEntries(frame, abilities) {
+  const configured = HELMINTH_ABILITIES[frame.name];
+  const base = { image: frame.imageName ?? null, abilities };
+  if (Array.isArray(configured)) {
+    return configured.map(({ name, source }) => ({
+      ...base,
+      id: slug(`${frame.name} ${source}`),
+      name: `${frame.name} (${source})`,
+      grants: [resolveAbility(frame.name, name, abilities)]
+    }));
+  }
+  return [
+    {
+      ...base,
+      id: slug(frame.name),
+      name: frame.name,
+      grants: configured ? [resolveAbility(frame.name, configured, abilities)] : []
+    }
+  ];
 }
 
 function buildHelminth(items) {
@@ -121,16 +142,10 @@ function buildHelminth(items) {
   );
   return uniqueByName(frames)
     .sort(byName)
-    .map((frame) => {
+    .flatMap((frame) => {
       const abilities = (frame.abilities ?? []).map((a) => ({ name: a.name, description: cleanText(a.description) }));
       if (!(frame.name in HELMINTH_ABILITIES)) console.warn(`[helminth] no mapping for ${frame.name}`);
-      return {
-        id: slug(frame.name),
-        name: frame.name,
-        image: frame.imageName ?? null,
-        grants: resolveGrants(frame.name, HELMINTH_ABILITIES[frame.name], abilities),
-        abilities
-      };
+      return helminthEntries(frame, abilities);
     });
 }
 

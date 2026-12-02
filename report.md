@@ -34,4 +34,4 @@
 - Obrázky se stahují zmenšené podle zobrazené velikosti a hustoty pixelů displeje (`srcset` 1×/2×/3×, WebP přes resize proxy wsrv.nl) místo plného rozlišení; ~2 kB místo ~100 kB na ikonu. Při výpadku proxy se načte originál.
 
 ## 7. kolo
-- Helminth: doplněny schopnosti Follie, Koumei, Oraxia, Temple, Uriel; Sirius & Orion dávají 2 schopnosti (Jade Stars – Sirius, Astral Shell – Orion), zobrazené v kartě i v souhrnu jako dvě.
+- Helminth: doplněny schopnosti Follie, Koumei, Oraxia, Temple, Uriel a Narin (Neote); Sirius & Orion rozděleni na dvě samostatné položky – (Sirius) Jade Stars a (Orion) Astral Shell.

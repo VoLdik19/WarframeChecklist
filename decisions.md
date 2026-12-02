@@ -108,9 +108,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 
 ## Úpravy 7. kolo – Helminth
 - Doplněny schopnosti od uživatele: Follie – Self Portrait, Koumei – Omamori, Oraxia – Webbed Embrace,
-  Temple – Pyrotechnics, Uriel – Remedium. Neověřený zůstává jen Narin (výběr v UI).
-- **Sirius & Orion dávají 2 schopnosti**: Jade Stars (Sirius) a Astral Shell (Orion). Datový model proto místo jedné
-  `ability` používá pole `grants: [{ name, description, source }]`; v kartě warframu jsou obě schopnosti se zdrojem,
-  v souhrnu „Dostupné Helminth schopnosti“ se počítají jako 2.
+  Temple – Pyrotechnics, Uriel – Remedium, Narin – Neote. Žádný warframe už není neověřený
+  (ruční výběr schopnosti v UI zůstává jako záloha pro budoucí nové warframy).
+- **Sirius & Orion jsou rozděleni na 2 samostatné položky**: „Sirius & Orion (Sirius)“ – Jade Stars a
+  „Sirius & Orion (Orion)“ – Astral Shell; každá se subsumuje zvlášť, celkem je tedy 67 položek.
+  V `HELMINTH_ABILITIES` to zapisuje pole `[{ name, source }]`, build z něj vytvoří samostatné záznamy.
 - Astral Shell ve WFItems u Sirius & Orion chybí – build ji ponechá bez popisu a vypíše varování.
-- Lokálně uložený ruční výběr schopnosti u warframů, které jsou teď kurátorované, se ignoruje (platí kurátorovaná hodnota).
+- Případný dřívější lokální záznam „sirius-orion“ (nerozdělený) se už nezobrazuje; stačí znovu zaškrtnout.
