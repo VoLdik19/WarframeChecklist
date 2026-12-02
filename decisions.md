@@ -86,3 +86,11 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   místo „pilulek“ s rámečkem, které se v posuvném řádku ořezávaly. Každá kategorie ukazuje živý stav `hotovo/celkem`.
 - Na mobilu se řádek posouvá vodorovně, aktivní záložka se automaticky posune do středu a okraje mají jemný přechod,
   aby bylo vidět, že řádek pokračuje.
+
+## Úpravy 5. kolo – Discord přihlášení
+- Discord přes Supabase OAuth (`signInWithOAuth`), Client ID/Secret žije jen v Supabase, do frontendu nic tajného nejde.
+  Po přihlášení se Discord vrací na `/account/` (stejná Redirect URL jako u magic linku).
+- Poskytovatelé jsou deklarativní seznam `OAUTH_PROVIDERS` v `src/lib/config/auth.ts` (Open/Closed – další provider
+  = jeden záznam). Magic link zůstává jako alternativa pod tlačítkem.
+- V hlavičce a na stránce Účet se zobrazuje Discord jméno (`global_name`) a avatar; u e-mailu část adresy před `@`.
+- Lokální progress se po přihlášení Discordem nahraje do účtu stejně jako u e-mailu.

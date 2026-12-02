@@ -1,4 +1,4 @@
-import type { Session } from '@supabase/supabase-js';
+import type { Provider, Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured } from '#lib/config/env.ts';
 import { AuthService } from '#lib/services/auth/AuthService.ts';
 import { getSupabase } from '#lib/services/supabase/client.ts';
@@ -45,6 +45,10 @@ class AuthStore {
 
   sendMagicLink(email: string, redirectTo: string) {
     return this.requireService().sendMagicLink(email, redirectTo);
+  }
+
+  signInWithOAuth(provider: Provider, redirectTo: string) {
+    return this.requireService().signInWithOAuth(provider, redirectTo);
   }
 
   signOut() {

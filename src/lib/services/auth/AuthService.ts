@@ -1,6 +1,6 @@
-import type { Session, SupabaseClient } from '@supabase/supabase-js';
+import type { Provider, Session, SupabaseClient } from '@supabase/supabase-js';
 
-/** Thin wrapper around Supabase Auth (passwordless e-mail magic link – works on a static site). */
+/** Thin wrapper around Supabase Auth: e-mail magic link and OAuth providers (both work on a static site). */
 export class AuthService {
   constructor(private readonly client: SupabaseClient) {}
 
@@ -16,6 +16,12 @@ export class AuthService {
 
   async sendMagicLink(email: string, redirectTo: string) {
     const { error } = await this.client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
+    if (error) throw error;
+  }
+
+  /** Redirects the browser to the provider (e.g. Discord); Supabase brings the user back to `redirectTo`. */
+  async signInWithOAuth(provider: Provider, redirectTo: string) {
+    const { error } = await this.client.auth.signInWithOAuth({ provider, options: { redirectTo } });
     if (error) throw error;
   }
 

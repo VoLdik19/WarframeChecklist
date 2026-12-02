@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
   import { auth } from '#lib/stores/auth.svelte.ts';
+  import { accountRedirectUrl } from '#lib/utils/auth.ts';
 
   let email = $state('');
   let status = $state<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -10,7 +10,7 @@
     event.preventDefault();
     status = 'sending';
     try {
-      await auth.sendMagicLink(email, new URL(resolve('/account'), window.location.origin).href);
+      await auth.sendMagicLink(email, accountRedirectUrl());
       status = 'sent';
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);

@@ -24,3 +24,8 @@
 ## 4. kolo
 - Sub-menu Prime parts / Mastery přestylováno na podtržené záložky jako hlavní header, s počtem `hotovo/celkem` u každé kategorie; na mobilu se aktivní záložka sama posune do viditelné části.
 - Projekt založen jako git repozitář a nahrán na GitHub.
+
+## 5. kolo
+- Přidáno přihlášení přes Discord (Supabase OAuth) vedle magic linku; v hlavičce a na stránce Účet se ukazuje Discord jméno a avatar.
+- Ověřeno: `svelte-check` 0 chyb, tlačítko přes Supabase správně přesměruje na Discord login. Celé přihlášení až do konce testovat nemohu (vyžaduje tvůj Discord účet).
+- Návod k nastavení Discord provideru doplněn v `DEPLOY.md`.

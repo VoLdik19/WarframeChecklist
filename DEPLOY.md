@@ -29,7 +29,14 @@ Postup ve třech krocích. Supabase je volitelné – bez něj aplikace funguje,
    Přihlášení e-mailem (magic link) je zapnuté ve výchozím stavu (**Authentication → Providers → Email**).
    Vestavěný e-mailový server Supabase pošle jen pár e-mailů za hodinu. Pro osobní použití to stačí; jinak nastav
    vlastní SMTP v **Authentication → Emails → SMTP Settings**.
-5. Lokální test: zkopíruj `.env.example` jako `.env`, doplň obě hodnoty a spusť `npm run dev`.
+5. **Přihlášení přes Discord** (volitelné):
+   - V [Discord Developer Portal](https://discord.com/developers/applications) → tvoje aplikace → **OAuth2**
+     zkopíruj **Client ID** a **Client Secret** a do **Redirects** přidej
+     `https://<tvuj-projekt>.supabase.co/auth/v1/callback` (přesnou adresu ukazuje Supabase u Discord provideru).
+   - V Supabase **Authentication → Providers → Discord** zapni provider a vlož Client ID a Client Secret.
+   - Návrat zpět do aplikace řídí Redirect URLs z kroku 4 (`.../account/`), nic dalšího se nastavovat nemusí.
+   - Další poskytovatele (Google, GitHub…) přidáš jedním záznamem v `src/lib/config/auth.ts`.
+6. Lokální test: zkopíruj `.env.example` jako `.env`, doplň obě hodnoty a spusť `npm run dev`.
    Na stránce **Účet** zadej e-mail, klikni na odkaz v e-mailu a v hlavičce by se mělo objevit „Synchronizováno“.
 
 ---

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import MagicLinkForm from '#lib/components/account/MagicLinkForm.svelte';
+  import LoginOptions from '#lib/components/account/LoginOptions.svelte';
+  import UserSummary from '#lib/components/account/UserSummary.svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import PageHeader from '#lib/components/ui/PageHeader.svelte';
   import { auth } from '#lib/stores/auth.svelte.ts';
@@ -23,12 +24,9 @@
     {:else if !auth.ready}
       <p class="text-sm text-slate-400">Načítám…</p>
     {:else if auth.user}
-      <p class="text-sm text-slate-200">Přihlášen jako <span class="text-gold-300">{auth.user.email}</span></p>
-      <button type="button" onclick={() => auth.signOut()} class="mt-3 rounded-lg border border-void-700 px-4 py-2 text-sm text-slate-300 hover:border-rose-400 hover:text-rose-300">
-        Odhlásit
-      </button>
+      <UserSummary user={auth.user} />
     {:else}
-      <MagicLinkForm />
+      <LoginOptions />
     {/if}
   </Card>
 </div>

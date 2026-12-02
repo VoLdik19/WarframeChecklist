@@ -1,7 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
-  import Icon from '#lib/components/ui/Icon.svelte';
+  import UserAvatar from '#lib/components/account/UserAvatar.svelte';
+  import { displayName } from '#lib/domain/user.ts';
   import { auth } from '#lib/stores/auth.svelte.ts';
   import { progress } from '#lib/stores/progress.svelte.ts';
   import { isPathActive } from '#lib/utils/nav.ts';
@@ -37,12 +38,12 @@
     ? 'border-gold-500/60 bg-gold-500/10 text-gold-300'
     : 'border-void-700 bg-void-900 text-slate-300 hover:border-gold-500/50'}"
 >
-  <span class="relative grid size-7 place-items-center rounded-full bg-void-800">
-    <Icon name="user" class="size-4" />
+  <span class="relative">
+    <UserAvatar user={auth.user} />
     <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-void-900 {dot}"></span>
   </span>
   <span class="leading-tight">
-    <span class="block font-medium">{auth.user?.email?.split('@')[0] ?? 'Účet'}</span>
+    <span class="block font-medium">{auth.user ? displayName(auth.user) : 'Účet'}</span>
     <span class="block text-[10px] text-slate-500">{status}</span>
   </span>
 </a>
