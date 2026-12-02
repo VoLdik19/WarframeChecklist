@@ -37,6 +37,6 @@
 <CompletionHeader label="Subsumnuté warframy" done={subsumed.length} total={data.frames.length} />
 <AbilityChips {abilities} />
 <TrackerToolbar bind:query bind:filter placeholder="Hledat warframe nebo schopnost…" />
-<TrackerGrid items={visible} columns="sm:grid-cols-2 xl:grid-cols-3">
+<TrackerGrid items={visible} columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
   {#snippet item(frame)}<HelminthRow {frame} />{/snippet}
 </TrackerGrid>

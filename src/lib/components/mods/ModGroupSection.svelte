@@ -6,6 +6,7 @@
   import type { ModEntry, ModGroup } from '#lib/types/items.ts';
   import { completion } from '#lib/utils/progress.ts';
   import ModSectionBlock from './ModSectionBlock.svelte';
+  import { MOD_GRID_COLUMNS } from './grid.ts';
   import ModTile from './ModTile.svelte';
 
   interface Props {
@@ -33,8 +34,8 @@
 </script>
 
 <!-- scroll-mt keeps the heading below the sticky header when jumping via the group links. -->
-<section class="mb-10 scroll-mt-24" id={group.id}>
-  <Collapsible id="mods:{group.id}" forceOpen={searching} class="mb-4 border-b border-void-700 pb-3">
+<section class="mb-8 scroll-mt-24" id={group.id}>
+  <Collapsible id="mods:{group.id}" forceOpen={searching} size="lg" class="mb-3 border-b border-void-700 pb-3">
     {#snippet header()}
       <h2 class="text-lg font-semibold text-slate-100">{group.label}</h2>
       <p class="text-xs text-slate-400">{group.description}</p>
@@ -46,7 +47,7 @@
     {/snippet}
 
     {#if group.sections.length === 0}
-      <TrackerGrid items={visible} emptyText="Žádné mody neodpovídají filtru.">
+      <TrackerGrid items={visible} emptyText="Žádné mody neodpovídají filtru." columns={MOD_GRID_COLUMNS} dense>
         {#snippet item(mod)}<ModTile {mod} />{/snippet}
       </TrackerGrid>
     {:else if sections.length === 0}
@@ -54,7 +55,7 @@
         Žádné mody neodpovídají filtru.
       </p>
     {:else}
-      <div class="space-y-5">
+      <div class="space-y-4">
         {#each sections as entry (entry.section.id)}
           <ModSectionBlock
             groupId={group.id}

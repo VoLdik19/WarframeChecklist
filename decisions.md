@@ -144,3 +144,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Stav sbalení se pamatuje v `localStorage` (per prohlížeč, nesynchronizuje se do Supabase – je to jen UI preference).
 - Při hledání se vše dočasně rozbalí, aby výsledky nebyly schované ve sbalené skupině.
 - Znovupoužitelný atom `ui/Collapsible.svelte` + store `stores/collapsed.svelte.ts`.
+
+## Úpravy 10. kolo – kompaktní mody
+- Dlaždice modů jsou jen textové (bez obrázků): název + rarita · druh (bez slova „Mod“). Menší padding a mezery,
+  mřížka 2 / 3 / 4 / 5 sloupců podle šířky (`components/mods/grid.ts`) → na obrazovku se vejde zhruba 2–3× víc modů
+  a stránka nestahuje ~200 obrázků.
+- `TrackableTile` má volitelný obrázek a variantu `compact`, Mastery/Prime/Helminth zůstávají s obrázky beze změny.
+- Šipky sbalování jsou větší (skupina 32 px, podskupina 24 px) s hover pozadím, aby se na ně dalo snadno trefit.

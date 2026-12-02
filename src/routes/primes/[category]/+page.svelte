@@ -22,7 +22,7 @@
 {:else}
   <CompletionHeader label="{data.tab.label}: získané součástky" {...totals} />
   <TrackerToolbar bind:query bind:filter placeholder="Hledat prime item…" />
-  <TrackerGrid items={visible} emptyText="Nic neodpovídá filtru." columns="sm:grid-cols-2 xl:grid-cols-3">
+  <TrackerGrid items={visible} emptyText="Nic neodpovídá filtru." columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
     {#snippet item(prime)}<PrimeItemCard item={prime} />{/snippet}
   </TrackerGrid>
 {/if}

@@ -12,12 +12,16 @@
     aside?: Snippet;
     /** Keep the body visible regardless of the saved state (e.g. while searching). */
     forceOpen?: boolean;
+    /** Chevron size: `lg` for page-level groups, `md` for nested sections. */
+    size?: 'md' | 'lg';
     /** Header row classes. */
     class?: string;
     children: Snippet;
   }
 
-  let { id, header, aside, forceOpen = false, class: className = '', children }: Props = $props();
+  let { id, header, aside, forceOpen = false, size = 'md', class: className = '', children }: Props = $props();
+
+  const CHEVRON = { md: 'size-6', lg: 'size-8' };
 
   const open = $derived(forceOpen || !collapsed.isCollapsed(id));
   const bodyId = $derived(`${id}-body`);
@@ -30,11 +34,11 @@
     aria-controls={bodyId}
     disabled={forceOpen}
     onclick={() => collapsed.toggle(id)}
-    class="group flex min-w-0 items-start gap-2 text-left disabled:cursor-default"
+    class="group flex min-w-0 items-center gap-2 text-left disabled:cursor-default"
   >
     <Icon
       name="chevron"
-      class="mt-0.5 size-5 shrink-0 text-slate-500 transition-transform group-hover:text-gold-300 {open ? '' : '-rotate-90'}"
+      class="{CHEVRON[size]} shrink-0 rounded-md text-slate-400 transition group-hover:bg-void-800 group-hover:text-gold-300 {open ? '' : '-rotate-90'}"
     />
     <span class="min-w-0">{@render header()}</span>
   </button>

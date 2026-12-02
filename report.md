@@ -49,3 +49,6 @@
 ## 10. kolo
 - Opravena chyba 500 na stránce Mody po nasazení (stará data v cache prohlížeče): verze dat v URL + tolerance starého formátu.
 - Skupiny modů lze sbalit; u Nightmare i jednotlivé Skupiny A/B/C. Stav se pamatuje, při hledání se vše rozbalí.
+
+## 11. kolo
+- Mody bez obrázků v kompaktní mřížce (až 5 sloupců), větší šipky pro sbalování.
