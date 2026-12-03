@@ -184,3 +184,7 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Klíče v `localStorage` (`wfcomp.*`) a tabulka v Supabase zůstaly beze změny – přejmenování by uživatelům
   bez přihlášení smazalo uložený progress a nastavení; uživatel je nevidí.
 - GitHub repozitář (`WarframeCompanion`) a tím i adresa webu zůstaly; přejmenování repozitáře je ruční krok na GitHubu.
+
+## Úpravy 14. kolo – wiki odkazy jen u prime itemů
+- Ikonka „i“ je u Prime parts jen u celého itemu (Warframe/zbraň), u součástek ne – vedla na stejnou stránku jako odkaz nad nimi.
+- Logo pro Discord aplikaci: `branding/logo-512.png` (+ SVG), generuje `node scripts/render-logo.mjs` bez dalších závislostí.
