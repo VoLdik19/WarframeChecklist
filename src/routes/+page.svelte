@@ -34,6 +34,9 @@
 {:else if !ws}
   <StatusMessage kind="loading" message={t('dash.loading')} />
 {:else}
+  {#if worldState.error}
+    <div class="mb-4"><StatusMessage kind="warning" message={t('dash.stale', { error: worldState.error })} /></div>
+  {/if}
   <div class="space-y-6">
     <CycleGrid worldState={ws} />
 

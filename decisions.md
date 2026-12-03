@@ -195,3 +195,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   snapshotu dopočítají dopředu (`domain/cycles.ts`): délky stavů jsou v `config/cycles.ts` (Cetus/Cambion 100+50 min,
   Orb Vallis 6:40+20 min, Earth 4+4 h, Zariman 2,5+2,5 h, Duviri 5 nálad po 2 h, pořadí podle hry).
 - Karta Duviri teď ukazuje i další náladu.
+
+## Úpravy 16. kolo – výpadky Warframe Status API
+- API posílá i chybové odpovědi (404) s `Cache-Control: max-age=120`, takže krátký výpadek zůstal v cache prohlížeče
+  ještě 2 minuty po obnovení API. Při chybě se požadavek jednou zopakuje s `cache: 'reload'` (mimo cache prohlížeče).
+- Po chybě se další pokus dělá za 15 s místo 60 s.
+- Poslední úspěšný worldstate se ukládá do `localStorage` (`wfcomp.worldstate.v1`, ~170 kB); při výpadku se zobrazí
+  s upozorněním a cykly se dál dopočítávají. Chyba přes celou stránku jen když nejsou žádná data.

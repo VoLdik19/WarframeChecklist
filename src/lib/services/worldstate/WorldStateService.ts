@@ -16,7 +16,11 @@ export class WarframeStatusApi implements WorldStateSource {
   ) {}
 
   async fetch(signal?: AbortSignal): Promise<WorldState> {
-    const response = await fetch(`${API_ROOT}/${this.platform}/?language=${this.language}`, { signal });
+    const url = `${API_ROOT}/${this.platform}/?language=${this.language}`;
+    let response = await fetch(url, { signal });
+    // The API sends errors with `Cache-Control: max-age=120`, so a short outage would stay stuck in the browser
+    // cache for two minutes. Retry once past the browser cache (this also replaces the cached error).
+    if (!response.ok) response = await fetch(url, { signal, cache: 'reload' });
     if (!response.ok) throw new Error(t('error.worldstate', { status: response.status }));
     return (await response.json()) as WorldState;
   }
