@@ -24,7 +24,7 @@ export default defineConfig({
     sveltekit({
       // Static output; 404.html doubles as SPA fallback for hosts like GitHub Pages / Netlify.
       adapter: adapter({ fallback: '404.html' }),
-      // Set BASE_PATH (e.g. "/wfcomp") when hosting in a sub-folder.
+      // Set BASE_PATH (e.g. "/WarframeChecklist") when hosting in a sub-folder.
       paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` }
     })
   ],

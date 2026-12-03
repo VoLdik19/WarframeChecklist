@@ -21,10 +21,10 @@ Postup ve třech krocích. Supabase je volitelné – bez něj aplikace funguje,
    Tenhle klíč je veřejný a patří do frontendu. Data chrání Row Level Security (každý uživatel vidí jen svoje řádky).
    **Nikdy** nepoužívej `service_role` / secret klíč.
 4. Nastav přihlašování: **Authentication → URL Configuration**
-   - **Site URL**: adresa, kde web poběží, např. `https://<github-uzivatel>.github.io/WFComp/`
+   - **Site URL**: adresa, kde web poběží, např. `https://<github-uzivatel>.github.io/WarframeChecklist/`
    - **Redirect URLs**: přidej
      - `http://localhost:5173/account/` (lokální vývoj)
-     - `https://<github-uzivatel>.github.io/WFComp/account/` (produkce)
+     - `https://<github-uzivatel>.github.io/WarframeChecklist/account/` (produkce)
    
    Přihlášení e-mailem (magic link) je zapnuté ve výchozím stavu (**Authentication → Providers → Email**).
    Vestavěný e-mailový server Supabase pošle jen pár e-mailů za hodinu. Pro osobní použití to stačí; jinak nastav
@@ -43,7 +43,7 @@ Postup ve třech krocích. Supabase je volitelné – bez něj aplikace funguje,
 
 ## 2. GitHub (uložení kódu)
 
-1. Na <https://github.com/new> vytvoř **prázdný** repozitář (např. `WFComp`, bez README a .gitignore).
+1. Na <https://github.com/new> vytvoř **prázdný** repozitář (např. `WarframeChecklist`, bez README a .gitignore).
    Může být public i private (GitHub Pages zdarma je jen pro public repozitáře, pokud nemáš placený plán).
 2. V PowerShellu ve složce projektu:
 
@@ -60,7 +60,7 @@ git commit -m "Initial commit"
 ```
 
 ```powershell
-git remote add origin https://github.com/<github-uzivatel>/WFComp.git
+git remote add origin https://github.com/<github-uzivatel>/WarframeChecklist.git
 ```
 
 ```powershell
@@ -83,7 +83,7 @@ do `main` (a jednou týdně kvůli novým datům z WFItems) web sestaví a nasad
    
    (Volitelně v záložce **Variables** `PUBLIC_WF_PLATFORM` = `pc` / `ps4` / `xb1` / `swi`.)
 3. **Actions → Deploy to GitHub Pages → Run workflow** (nebo stačí další push).
-4. Za 1–2 minuty běží web na `https://<github-uzivatel>.github.io/WFComp/`. Tuto adresu musíš mít v Supabase
+4. Za 1–2 minuty běží web na `https://<github-uzivatel>.github.io/WarframeChecklist/`. Tuto adresu musíš mít v Supabase
    (krok 1.4).
 
 Workflow nastaví `BASE_PATH` na název repozitáře automaticky. Pokud repozitář přejmenuješ, uprav i Redirect URLs v Supabase.
@@ -96,7 +96,7 @@ Workflow nastaví `BASE_PATH` na název repozitáře automaticky. Pokud repozit�
 - Environment variables: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` (a **nenastavuj** `BASE_PATH`)
 - Node verze 22 nebo novější
 
-Web pak běží na kořeni domény (např. `wfcomp.pages.dev`). Tu adresu (`.../account/`) přidej do Redirect URLs v Supabase.
+Web pak běží na kořeni domény (např. `warframe-checklist.pages.dev`). Tu adresu (`.../account/`) přidej do Redirect URLs v Supabase.
 
 **Nejrychlejší test bez GitHubu**: spusť `npm run build` a složku `build` přetáhni na <https://app.netlify.com/drop>.
 Supabase klíče se v tom případě vezmou z tvého lokálního `.env`.

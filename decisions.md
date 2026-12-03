@@ -177,3 +177,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   proto vedou na stránku itemu (tam jsou relicy pro každý díl).
 - Dlaždice s odkazem: přepínací tlačítko pokrývá celou dlaždici a obsah je nad ním, takže odkaz není vnořený
   v tlačítku (validní HTML) a vzhled zůstal stejný.
+
+## Úpravy 13. kolo – nový název
+- Aplikace se jmenuje **Warframe Checklist** (dřív WFComp / „Warframe companion“), aby se nepletla s oficiální
+  aplikací Warframe Companion. Změněno: titulek stránky, logo v hlavičce, README, název balíčku, dokumentace.
+- Klíče v `localStorage` (`wfcomp.*`) a tabulka v Supabase zůstaly beze změny – přejmenování by uživatelům
+  bez přihlášení smazalo uložený progress a nastavení; uživatel je nevidí.
+- GitHub repozitář (`WarframeCompanion`) a tím i adresa webu zůstaly; přejmenování repozitáře je ruční krok na GitHubu.

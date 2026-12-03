@@ -59,3 +59,6 @@
 ## 13. kolo
 - Přepínání češtiny a angličtiny a světlého/tmavého režimu v nastavení účtu; celá aplikace přeložena.
 - Ikonka „i“ u prime itemů, součástek, Mastery a modů otevře stránku na Warframe wiki (u Helminthu ne).
+
+## 14. kolo
+- Aplikace přejmenována na **Warframe Checklist** (titulek, logo, README, dokumentace); uložený progress zůstává.

@@ -1,6 +1,6 @@
 <div align="center">
 
-# WFComp · Warframe Companion
+# Warframe Checklist
 
 **Živý přehled Origin systému a tracker tvého progressu ve Warframe – v jedné rychlé statické aplikaci.**
 

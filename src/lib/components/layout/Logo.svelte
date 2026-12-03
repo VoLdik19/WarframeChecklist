@@ -7,5 +7,5 @@
     <path d="M16 2 28 9v14L16 30 4 23V9z" fill="none" stroke="currentColor" stroke-width="2" />
     <circle cx="16" cy="16" r="5" fill="currentColor" />
   </svg>
-  <span class="text-lg">WF<span class="text-slate-100">Comp</span></span>
+  <span class="text-lg whitespace-nowrap">Warframe <span class="text-slate-100">Checklist</span></span>
 </a>
