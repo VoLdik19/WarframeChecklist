@@ -2,7 +2,7 @@
 
 # Warframe Checklist
 
-**Živý přehled Origin systému a tracker tvého progressu ve Warframe – v jedné rychlé statické aplikaci.**
+**A live overview of the Origin System and a tracker for your Warframe progress – in one fast static app.**
 
 [![Deploy](https://github.com/VoLdik19/WarframeCompanion/actions/workflows/deploy.yml/badge.svg)](https://github.com/VoLdik19/WarframeCompanion/actions/workflows/deploy.yml)
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-3-FF3E00?logo=svelte&logoColor=white)
@@ -10,88 +10,89 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-auth%20%2B%20sync-3FCF8E?logo=supabase&logoColor=white)
 
-[**▶ Otevřít aplikaci**](https://voldik19.github.io/WarframeCompanion/) · [Nasazení](DEPLOY.md) · [Rozhodnutí](decisions.md)
+[**▶ Open the app**](https://voldik19.github.io/WarframeCompanion/) · [Deployment](DEPLOY.md) · [Decisions](decisions.md)
 
 </div>
 
 ---
 
-## ✨ Co umí
+## ✨ Features
 
 | | |
 |---|---|
-| 🌍 **Přehled světa** | Den/noc a cykly (Cetus, Vallis, Cambion, Earth, Zariman, Duviri) s živým odpočtem, Baro Ki'Teer, Varzia, Sortie, Archon Hunt, Void Fissures, Nightwave, Steel Path |
-| 🏷️ **Slevy** | Darvo deal a aktivní slevy v Marketu |
-| 🔱 **Prime parts** | Každá prime součástka zvlášť, taby Warframes / Primary / Secondary / Melee / Archwing / Companions, počítadla pro díly ×2, ducaty, vaulted |
-| 🎖️ **Mastery** | Všechny masterovatelné položky codexu po kategoriích |
-| 🧬 **Helminth** | Subsumnuté warframy a schopnosti, které tím získáváš |
-| 💎 **Speciální mody** | Nightmare, Orokin Vault (Corrupted), Acolyte, Eidolon, Arbitration, Primed, Galvanized, Archon, Umbral, Amalgam |
-| ☁️ **Synchronizace** | Přihlášení přes **Discord** nebo e-mail; bez účtu se vše ukládá lokálně v prohlížeči |
-| 🌗 **Nastavení** | Čeština / English, světlý / tmavý režim (nebo podle systému) |
-| ℹ️ **Wiki** | U každé položky a modu odkaz na její stránku na Warframe wiki |
+| 🌍 **World overview** | Day/night and other cycles (Cetus, Vallis, Cambion, Earth, Zariman, Duviri) with live countdowns, Baro Ki'Teer, Varzia, Sortie, Archon Hunt, Void Fissures, Nightwave, Steel Path |
+| 🏷️ **Sales** | Darvo's deal and active Market sales |
+| 🔱 **Prime parts** | Every prime part tracked separately, tabs Warframes / Primary / Secondary / Melee / Archwing / Companions, counters for parts needed ×2, ducats, vaulted status |
+| 🎖️ **Mastery** | Every masterable Codex item, by category |
+| 🧬 **Helminth** | Subsumed Warframes and the abilities they give you |
+| 💎 **Special mods** | Nightmare, Orokin Vault (Corrupted), Acolyte, Eidolon, Arbitration, Primed, Galvanized, Archon, Umbral, Amalgam |
+| ☁️ **Sync** | Sign in with **Discord** or e-mail; without an account everything is stored locally in the browser |
+| 🌗 **Settings** | Czech / English, light / dark theme (or follow the system) |
+| ℹ️ **Wiki** | Every item and mod links to its page on the Warframe wiki |
 
-Hledání a filtr *Vše / Chybí / Hotovo* všude, plně responzivní (na mobilu spodní navigace).
+Search and an *All / Missing / Done* filter everywhere, fully responsive (bottom navigation on mobile).
 
-## ⚡ Rychlý start
+## ⚡ Quick start
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (data z @wfcd/items se vygenerují samy)
+npm run dev        # http://localhost:5173 (data from @wfcd/items is generated automatically)
 ```
 
-| Příkaz | |
+| Command | |
 |---|---|
-| `npm run dev` | vývojový server |
-| `npm run build` | data + statický web do `build/` |
-| `npm run data` | jen přegeneruje `static/data/*.json` |
-| `npm run check` | typová kontrola (`svelte-check`) |
+| `npm run dev` | development server |
+| `npm run build` | data + static site into `build/` |
+| `npm run data` | regenerate `static/data/*.json` only |
+| `npm run check` | type check (`svelte-check`) |
 
-### Konfigurace (`.env`, volitelné)
+### Configuration (`.env`, optional)
 
-| Proměnná | Popis |
+| Variable | Description |
 |---|---|
-| `PUBLIC_SUPABASE_URL` | URL Supabase projektu |
-| `PUBLIC_SUPABASE_ANON_KEY` | veřejný anon / publishable klíč |
-| `PUBLIC_WF_PLATFORM` | `pc` (výchozí), `ps4`, `xb1`, `swi` |
+| `PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `PUBLIC_SUPABASE_ANON_KEY` | public anon / publishable key |
+| `PUBLIC_WF_PLATFORM` | `pc` (default), `ps4`, `xb1`, `swi` |
 
-Bez Supabase běží aplikace v lokálním režimu. Nastavení databáze, Discord loginu a nasazení krok za krokem → **[DEPLOY.md](DEPLOY.md)**.
+Without Supabase the app runs in local mode. Step-by-step database, Discord login and deployment setup → **[DEPLOY.md](DEPLOY.md)** (in Czech).
 
-## 🧱 Jak to funguje
+## 🧱 How it works
 
 ```
-Warframe Status API ──► worldstate (živě, každou minutu)
-@wfcd/items ──► scripts/build-data.mjs ──► static/data/*.json (~240 kB, jen potřebná pole)
-Supabase ◄──► progress (RLS, každý vidí jen svoje)   |   localStorage bez přihlášení
+Warframe Status API ──► worldstate (live, every minute)
+@wfcd/items ──► scripts/build-data.mjs ──► static/data/*.json (~240 kB, only the fields that are used)
+Supabase ◄──► progress (RLS, everyone sees only their own)   |   localStorage when signed out
 ```
 
-- **Statický web** – SvelteKit `adapter-static`, žádný server; hostuje se na GitHub Pages (auto-deploy z `main` + týdenní rebuild kvůli novým datům).
-- **Lokální build dat** – oficiální balíček `@wfcd/items` se do prohlížeče nedostane, z build skriptu jde jen to, co aplikace zobrazuje.
-- **Lehké obrázky** – ikony se stahují zmenšené podle velikosti a hustoty pixelů displeje (WebP, `srcset`), ne v plném rozlišení.
-- **Supabase SDK se načítá líně** – v lokálním režimu se vůbec nestahuje.
+- **Static site** – SvelteKit `adapter-static`, no server; hosted on GitHub Pages (auto-deploy from `main` + a weekly rebuild for new game data).
+- **Data built locally** – the official `@wfcd/items` package never reaches the browser; the build script keeps only what the app displays.
+- **Light images** – icons are downloaded resized to the display size and pixel density (WebP, `srcset`), not at full resolution.
+- **Lazy Supabase SDK** – not downloaded at all in local mode.
 
 <details>
-<summary><b>Struktura projektu</b></summary>
+<summary><b>Project structure</b></summary>
 
 ```
-scripts/            build dat z @wfcd/items + kurátorovaná konfigurace (Helminth, skupiny modů)
-supabase/           SQL migrace (tabulka user_progress + RLS)
+scripts/            data build from @wfcd/items + curated config (Helminth, mod groups)
+supabase/           SQL migrations (user_progress table + RLS)
 src/lib/
-  types/            doménové typy
-  services/         I/O – Warframe API, data, Supabase, repozitáře progressu
-  stores/           reaktivní stav (Svelte 5 runes)
-  domain/           pravidla – kompletnost prime setů, Helminth, souhrny
+  types/            domain types
+  services/         I/O – Warframe API, data, Supabase, progress repositories
+  stores/           reactive state (Svelte 5 runes)
+  domain/           rules – prime set completion, Helminth, summaries
+  i18n/             Czech and English dictionaries
   components/
-    ui/             atomické komponenty bez znalosti domény
-    tracker/        znovupoužitelné bloky trackerů
+    ui/             atomic, domain-agnostic components
+    tracker/        reusable tracker building blocks
     worldstate/ primes/ helminth/ mods/ account/ layout/
-src/routes/         stránky (/, /primes, /mastery, /helminth, /mods, /account)
+src/routes/         pages (/, /primes, /mastery, /helminth, /mods, /account)
 ```
 
 </details>
 
-## 🙏 Data a poděkování
+## 🙏 Data and credits
 
-- [Warframe Status API](https://docs.warframestat.us) a [@wfcd/items](https://github.com/WFCD/warframe-items) od komunity **WFCD**
-- Obrázky z WFCD CDN, zmenšované přes [wsrv.nl](https://wsrv.nl)
+- [Warframe Status API](https://docs.warframestat.us) and [@wfcd/items](https://github.com/WFCD/warframe-items) by the **WFCD** community
+- Images from the WFCD CDN, resized via [wsrv.nl](https://wsrv.nl)
 
-<sub>Neoficiální fanouškovský projekt. Warframe a související obsah © Digital Extremes Ltd.; projekt s nimi nijak nesouvisí.</sub>
+<sub>Unofficial fan project. Warframe and related content © Digital Extremes Ltd.; this project is not affiliated with them.</sub>
