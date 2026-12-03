@@ -1,3 +1,5 @@
+import type { MessageKey } from '#lib/i18n/index.svelte.ts';
+
 export type BadgeTone = 'neutral' | 'gold' | 'success' | 'danger' | 'info' | 'warm' | 'cold' | 'night';
 
 export interface TabLink {
@@ -10,10 +12,10 @@ export interface TabLink {
 
 export type CompletionFilter = 'all' | 'missing' | 'done';
 
-export const COMPLETION_FILTERS: { value: CompletionFilter; label: string }[] = [
-  { value: 'all', label: 'Vše' },
-  { value: 'missing', label: 'Chybí' },
-  { value: 'done', label: 'Hotovo' }
+export const COMPLETION_FILTERS: { value: CompletionFilter; label: MessageKey }[] = [
+  { value: 'all', label: 'common.all' },
+  { value: 'missing', label: 'common.missing' },
+  { value: 'done', label: 'common.done' }
 ];
 
 export function passesFilter(filter: CompletionFilter, done: boolean): boolean {

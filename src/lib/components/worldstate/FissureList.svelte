@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
@@ -30,10 +31,10 @@
 
 <Card title="Void Fissures">
   {#snippet actions()}
-    <SegmentedControl options={modes} bind:value={mode} label="Typ fisur" />
+    <SegmentedControl options={modes} bind:value={mode} label={t('fissures.typeLabel')} />
   {/snippet}
   {#if visible.length === 0}
-    <p class="text-sm text-slate-500">Žádné aktivní fisury.</p>
+    <p class="text-sm text-slate-500">{t('fissures.none')}</p>
   {:else}
     <ul class="divide-y divide-void-700 text-sm">
       {#each visible as fissure (fissure.id)}

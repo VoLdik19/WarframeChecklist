@@ -1,5 +1,6 @@
 import type { Provider, Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured } from '#lib/config/env.ts';
+import { t } from '#lib/i18n/index.svelte.ts';
 import { AuthService } from '#lib/services/auth/AuthService.ts';
 import { getSupabase } from '#lib/services/supabase/client.ts';
 
@@ -39,7 +40,7 @@ class AuthStore {
   }
 
   private requireService(): AuthService {
-    if (!this.service) throw new Error('Supabase není nakonfigurováno nebo ještě není připravené.');
+    if (!this.service) throw new Error(t('error.supabaseMissing'));
     return this.service;
   }
 

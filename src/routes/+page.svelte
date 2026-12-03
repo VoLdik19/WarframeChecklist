@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { i18n, t } from '#lib/i18n/index.svelte.ts';
   import ProgressOverview from '#lib/components/layout/ProgressOverview.svelte';
   import PageHeader from '#lib/components/ui/PageHeader.svelte';
   import StatusMessage from '#lib/components/ui/StatusMessage.svelte';
@@ -18,9 +19,9 @@
   const ws = $derived(worldState.data);
 </script>
 
-<PageHeader title="Přehled" description="Živý stav Origin systému – cykly open world map, Baro Ki'Teer, sortie, fisury a slevy.">
+<PageHeader title={t('dash.title')} description={t('dash.description')}>
   {#if worldState.updatedAt}
-    <p class="text-xs text-slate-500">Aktualizováno {new Date(worldState.updatedAt).toLocaleTimeString('cs-CZ')}</p>
+    <p class="text-xs text-slate-500">{t('dash.updated', { time: new Date(worldState.updatedAt).toLocaleTimeString(i18n.intl) })}</p>
   {/if}
 </PageHeader>
 
@@ -29,9 +30,9 @@
 </section>
 
 {#if worldState.error && !ws}
-  <StatusMessage kind="error" message="Nepodařilo se načíst worldstate: {worldState.error}" />
+  <StatusMessage kind="error" message={t('dash.error', { error: worldState.error })} />
 {:else if !ws}
-  <StatusMessage kind="loading" message="Načítám worldstate…" />
+  <StatusMessage kind="loading" message={t('dash.loading')} />
 {:else}
   <div class="space-y-6">
     <CycleGrid worldState={ws} />

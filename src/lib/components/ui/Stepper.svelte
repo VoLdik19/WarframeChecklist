@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   interface Props {
     value: number;
     max: number;
@@ -11,9 +12,9 @@
 </script>
 
 <div class="inline-flex items-center gap-1" role="group" aria-label={label}>
-  <button type="button" class={btn} disabled={value <= 0} onclick={() => onChange(value - 1)} aria-label="Ubrat">−</button>
+  <button type="button" class={btn} disabled={value <= 0} onclick={() => onChange(value - 1)} aria-label={t('common.remove')}>−</button>
   <span class="w-10 text-center font-mono text-xs tabular-nums {value >= max ? 'text-emerald-300' : 'text-slate-300'}">
     {value}/{max}
   </span>
-  <button type="button" class={btn} disabled={value >= max} onclick={() => onChange(value + 1)} aria-label="Přidat">+</button>
+  <button type="button" class={btn} disabled={value >= max} onclick={() => onChange(value + 1)} aria-label={t('common.add')}>+</button>
 </div>

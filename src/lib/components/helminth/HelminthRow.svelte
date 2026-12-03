@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import Badge from '#lib/components/ui/Badge.svelte';
   import CheckButton from '#lib/components/ui/CheckButton.svelte';
   import ItemImage from '#lib/components/ui/ItemImage.svelte';
@@ -24,8 +25,8 @@
   <div class="min-w-0 flex-1">
     <div class="flex flex-wrap items-center gap-2">
       <h3 class="font-semibold text-slate-100">{frame.name}</h3>
-      {#if granted.length > 1}<Badge tone="gold">{granted.length}× schopnost</Badge>{/if}
-      {#if subsumed}<Badge tone="success">Subsumed</Badge>{/if}
+      {#if granted.length > 1}<Badge tone="gold">{t('helminth.abilityCount', { count: granted.length })}</Badge>{/if}
+      {#if subsumed}<Badge tone="success">{t('common.subsumed')}</Badge>{/if}
     </div>
 
     {#if isCurated(frame)}
@@ -36,7 +37,7 @@
       </ul>
     {:else}
       <label class="mt-1 block text-xs text-slate-400">
-        Schopnost (neověřeno – vyber):
+        {t('helminth.pickAbility')}
         <select
           class="mt-1 block w-full rounded-md border border-void-700 bg-void-800 px-2 py-1 text-sm text-slate-100"
           value={granted[0]?.name ?? ''}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tr } from '#lib/i18n/index.svelte.ts';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
   import type { CycleDefinition } from '#lib/config/cycles.ts';
@@ -25,12 +26,12 @@
   <div class="flex items-start justify-between gap-2">
     <div>
       <h3 class="font-semibold text-slate-100">{definition.label}</h3>
-      <p class="text-xs text-slate-500">{definition.location}</p>
+      <p class="text-xs text-slate-500">{tr(definition.location)}</p>
     </div>
-    <Badge tone={toneMap[current.tone]}>{current.label}</Badge>
+    <Badge tone={toneMap[current.tone]}>{tr(current.label)}</Badge>
   </div>
   <p class="mt-3 text-sm text-slate-400">
-    {next ? `${next.label} za` : 'Změna za'}
+    {next ? t('cycle.nextIn', { state: tr(next.label) }) : t('cycle.changeIn')}
     <span class="text-slate-100"><Countdown to={cycle.expiry} /></span>
   </p>
 </article>

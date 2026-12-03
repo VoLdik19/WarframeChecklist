@@ -1,4 +1,5 @@
 import { asset } from '$app/paths';
+import { t } from '#lib/i18n/index.svelte.ts';
 import type { HelminthFrame, MasteryTab, ModGroup, PrimeTab } from '#lib/types/items.ts';
 
 type Fetch = typeof fetch;
@@ -16,7 +17,7 @@ class ItemDataRepository {
       // ?v=<content hash> – a new deploy never reuses JSON cached for the previous one.
       const url = `${asset(`data/${name}.json` as AssetPath)}?v=${__DATA_VERSION__}`;
       const request = fetchFn(url).then((r) => {
-        if (!r.ok) throw new Error(`Nepodařilo se načíst data "${name}" (${r.status})`);
+        if (!r.ok) throw new Error(t('error.dataLoad', { name, status: r.status }));
         return r.json();
       });
       request.catch(() => this.cache.delete(name));

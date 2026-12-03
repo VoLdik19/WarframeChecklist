@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import SearchInput from '#lib/components/ui/SearchInput.svelte';
   import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
   import { COMPLETION_FILTERS, type CompletionFilter } from '#lib/types/ui.ts';
@@ -10,9 +11,10 @@
   }
 
   let { query = $bindable(), filter = $bindable(), placeholder }: Props = $props();
+  const filters = $derived(COMPLETION_FILTERS.map((f) => ({ value: f.value, label: t(f.label) })));
 </script>
 
 <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
   <SearchInput bind:value={query} {placeholder} />
-  <SegmentedControl options={COMPLETION_FILTERS} bind:value={filter} label="Filtr stavu" />
+  <SegmentedControl options={filters} bind:value={filter} label={t('common.statusFilter')} />
 </div>

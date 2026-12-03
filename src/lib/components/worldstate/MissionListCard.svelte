@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
   import type { MissionRow } from '#lib/types/ui.ts';
@@ -15,7 +16,7 @@
 
 <Card {title} {subtitle}>
   {#snippet actions()}
-    <span class="text-xs text-slate-400">Reset <Countdown to={expiry} /></span>
+    <span class="text-xs text-slate-400">{t('mission.reset')} <Countdown to={expiry} /></span>
   {/snippet}
   <ol class="space-y-2">
     {#each missions as mission, i (i)}

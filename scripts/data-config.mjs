@@ -183,7 +183,7 @@ const flat = (names) => ({ match: named(names), expected: names.length });
 
 /**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
- * Each group: id, label, description, collapsibleSections?, sectionLayout? ('columns' default | 'stacked')
+ * Each group: id, label, description (texts as { cs, en }, or a plain string for game terms), collapsibleSections?, sectionLayout? ('columns' default | 'stacked')
  * + { match, sections?, sectionOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
@@ -191,27 +191,27 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Nightmare_Mode_Mods – "List of Nightmare Mods" / Drop Locations
     id: 'nightmare',
-    label: 'Nightmare mody',
-    description: 'Odměny za Nightmare mise. Do které skupiny mod patří, určuje planeta mise.',
+    label: { cs: 'Nightmare mody', en: 'Nightmare mods' },
+    description: { cs: 'Odměny za Nightmare mise. Do které skupiny mod patří, určuje planeta mise.', en: "Nightmare mission rewards. The mission's planet decides which group a mod drops in." },
     // Skupiny A/B/C can be collapsed individually (only Nightmare has this).
     collapsibleSections: true,
     ...bySource([
       {
         id: 'a',
-        label: 'Skupina A',
-        hint: 'Merkur, Venuše, Země, Mars',
+        label: { cs: 'Skupina A', en: 'Group A' },
+        hint: { cs: 'Merkur, Venuše, Země, Mars', en: 'Mercury, Venus, Earth, Mars' },
         mods: ['Hammer Shot', 'Wildfire', 'Accelerated Blast', 'Blaze', 'Chilling Reload', 'Ice Storm', 'Stunning Speed']
       },
       {
         id: 'b',
-        label: 'Skupina B',
-        hint: 'Phobos, Ceres, Jupiter, Europa, Void, Lua, Kuva Fortress, Deimos, Saturn',
+        label: { cs: 'Skupina B', en: 'Group B' },
+        hint: { cs: 'Phobos, Ceres, Jupiter, Europa, Void, Lua, Kuva Fortress, Deimos, Saturn', en: 'Phobos, Ceres, Jupiter, Europa, Void, Lua, Kuva Fortress, Deimos, Saturn' },
         mods: ['Armored Agility', 'Fortitude', 'Shred', 'Seeking Fury', 'Drifting Contact', 'Rending Strike']
       },
       {
         id: 'c',
-        label: 'Skupina C',
-        hint: 'Uran, Neptun, Pluto, Eris, Sedna',
+        label: { cs: 'Skupina C', en: 'Group C' },
+        hint: { cs: 'Uran, Neptun, Pluto, Eris, Sedna', en: 'Uranus, Neptune, Pluto, Eris, Sedna' },
         mods: ['Constitution', 'Streamlined Form', 'Vigor', 'Lethal Torrent', 'Focus Energy', 'Animal Instinct']
       }
     ])
@@ -219,8 +219,8 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Corrupted_Mods – "List of Corrupted Mods"
     id: 'corrupted',
-    label: 'Corrupted mody',
-    description: 'Mody z Orokin Vaultů v Orokin Derelictu (vault otevřeš s Dragon Key).',
+    label: { cs: 'Corrupted mody', en: 'Corrupted mods' },
+    description: { cs: 'Mody z Orokin Vaultů v Orokin Derelictu (vault otevřeš s Dragon Key).', en: 'Mods from Orokin Vaults in the Orokin Derelict (opened with a Dragon Key).' },
     ...byType([
       'Blind Rage', 'Catalyzing Shields', 'Fleeting Expertise', 'Narrow Minded', 'Overextended', 'Transient Fortitude',
       'Tainted Mag', 'Critical Delay', 'Heavy Caliber', 'Vile Precision', 'Vile Acceleration', 'Depleted Reload',
@@ -232,8 +232,8 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Acolyte_Mods – "List of Acolyte Mods"
     id: 'acolyte',
-    label: 'Acolyte mody',
-    description: 'Padají z Acolytů Stalkera (Angst, Malice, Mania, Misery, Torment, Violence).',
+    label: { cs: 'Acolyte mody', en: 'Acolyte mods' },
+    description: { cs: 'Padají z Acolytů Stalkera (Angst, Malice, Mania, Misery, Torment, Violence).', en: "Dropped by the Stalker's Acolytes (Angst, Malice, Mania, Misery, Torment, Violence)." },
     ...byType([
       'Argon Scope', 'Guided Ordnance', 'Spring-Loaded Chamber', 'Bladed Rounds', 'Catalyzer Link',
       'Laser Sight', 'Nano-Applicator', 'Narrow Barrel', 'Repeater Clip', 'Shrapnel Shot',
@@ -244,8 +244,8 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Eidolon_Teralyst, _Gantulyst, _Hydrolyst – "Mod Drops"
     id: 'eidolon',
-    label: 'Eidolon mody',
-    description: 'Padají z Eidolonů na Plains of Eidolon (jen v noci).',
+    label: { cs: 'Eidolon mody', en: 'Eidolon mods' },
+    description: { cs: 'Padají z Eidolonů na Plains of Eidolon (jen v noci).', en: 'Dropped by Eidolons on the Plains of Eidolon (night only).' },
     ...bySource([
       {
         id: 'teralyst',
@@ -267,19 +267,19 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Arbitrations – mission rewards + Arbitration Honors (Galvanized mods have their own group)
     id: 'arbitration',
-    label: 'Arbitration mody',
-    description: 'Mody z Arbitrations. Galvanized mody z Arbitration Honors jsou ve vlastní skupině.',
+    label: { cs: 'Arbitration mody', en: 'Arbitration mods' },
+    description: { cs: 'Mody z Arbitrations. Galvanized mody z Arbitration Honors jsou ve vlastní skupině.', en: 'Mods from Arbitrations. Galvanized mods from Arbitration Honors have their own group.' },
     ...bySource([
       {
         id: 'rewards',
-        label: 'Odměny z misí',
-        hint: 'lze koupit i v Arbitration Honors',
+        label: { cs: 'Odměny z misí', en: 'Mission rewards' },
+        hint: { cs: 'lze koupit i v Arbitration Honors', en: 'also sold in Arbitration Honors' },
         mods: ['Adaptation', 'Combat Discipline', 'Aerodynamic', 'Shepherd', 'Melee Guidance', 'Swift Momentum']
       },
       {
         id: 'honors',
         label: 'Arbitration Honors',
-        hint: 'za Vitus Essence',
+        hint: { cs: 'za Vitus Essence', en: 'for Vitus Essence' },
         mods: ['Sharpshooter', 'Cautious Shot', 'Power Donation', 'Vigorous Swap', 'Rolling Guard', 'Preparation', 'Aerial Ace', 'Mending Shot', 'Energizing Shot']
       }
     ])
@@ -287,8 +287,8 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Primed_Mods
     id: 'primed',
-    label: 'Primed mody',
-    description: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.",
+    label: { cs: 'Primed mody', en: 'Primed mods' },
+    description: { cs: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.", en: "Upgraded versions of common mods, mostly from Baro Ki'Teer." },
     // Too many mods per type for columns – sub-groups are stacked, each in a multi-column grid.
     sectionLayout: 'stacked',
     ...byType([
@@ -312,8 +312,8 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Galvanized_Mods
     id: 'galvanized',
-    label: 'Galvanized mody',
-    description: 'Kupují se v Arbitration Honors za Vitus Essence.',
+    label: { cs: 'Galvanized mody', en: 'Galvanized mods' },
+    description: { cs: 'Kupují se v Arbitration Honors za Vitus Essence.', en: 'Bought in Arbitration Honors for Vitus Essence.' },
     ...byType([
       'Galvanized Chamber', 'Galvanized Aptitude', 'Galvanized Scope', 'Galvanized Hell', 'Galvanized Savvy',
       'Galvanized Acceleration', 'Galvanized Diffusion', 'Galvanized Shot', 'Galvanized Crosshairs',
@@ -323,15 +323,15 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Archon_Mods
     id: 'archon',
-    label: 'Archon mody',
-    description: "Warframe mody za Stock v Kahl's Garrison.",
+    label: { cs: 'Archon mody', en: 'Archon mods' },
+    description: { cs: "Warframe mody za Stock v Kahl's Garrison.", en: "Warframe mods bought with Stock in Kahl's Garrison." },
     ...flat(['Archon Continuity', 'Archon Flow', 'Archon Intensify', 'Archon Stretch', 'Archon Vitality'])
   },
   {
     // https://wiki.warframe.com/w/Umbra_Mods + https://wiki.warframe.com/w/Mod_Sets
     id: 'umbral',
     label: 'Umbral & Sacrificial',
-    description: 'Setové mody spojené s Excaliburem Umbra a questem The Sacrifice.',
+    description: { cs: 'Setové mody spojené s Excaliburem Umbra a questem The Sacrifice.', en: 'Set mods tied to Excalibur Umbra and The Sacrifice quest.' },
     ...bySource([
       { id: 'umbral', label: 'Umbral set', hint: 'Warframe', mods: ['Umbral Fiber', 'Umbral Intensify', 'Umbral Vitality'] },
       { id: 'sacrificial', label: 'Sacrificial set', hint: 'Melee', mods: ['Sacrificial Pressure', 'Sacrificial Steel'] }
@@ -340,8 +340,8 @@ export const MOD_GROUPS = [
   {
     // https://wiki.warframe.com/w/Amalgam_Mods
     id: 'amalgam',
-    label: 'Amalgam mody',
-    description: 'Odměny z Thermia Fractures a za poražení Ropalolysta.',
+    label: { cs: 'Amalgam mody', en: 'Amalgam mods' },
+    description: { cs: 'Odměny z Thermia Fractures a za poražení Ropalolysta.', en: 'Rewards from Thermia Fractures and for defeating the Ropalolyst.' },
     ...bySource([
       {
         id: 'thermia',

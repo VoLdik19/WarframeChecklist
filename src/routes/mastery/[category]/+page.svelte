@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import CompletionHeader from '#lib/components/tracker/CompletionHeader.svelte';
   import TrackableTile from '#lib/components/tracker/TrackableTile.svelte';
   import TrackerGrid from '#lib/components/tracker/TrackerGrid.svelte';
@@ -20,13 +21,13 @@
 </script>
 
 {#if !data.tab}
-  <StatusMessage kind="empty" message="V této kategorii nejsou žádné položky." />
+  <StatusMessage kind="empty" message={t('mastery.emptyCategory')} />
 {:else}
-  <CompletionHeader label="{data.tab.label}: masterováno" {done} total={data.tab.items.length} />
-  <TrackerToolbar bind:query bind:filter placeholder="Hledat v codexu…" />
-  <TrackerGrid items={visible} emptyText="Nic neodpovídá filtru.">
+  <CompletionHeader label={t('mastery.mastered', { label: data.tab.label })} {done} total={data.tab.items.length} />
+  <TrackerToolbar bind:query bind:filter placeholder={t('mastery.search')} />
+  <TrackerGrid items={visible} emptyText={t('common.noMatch')}>
     {#snippet item(entry)}
-      <TrackableTile name={entry.name} image={entry.image} checked={isMastered(entry)} onToggle={() => progress.toggle('mastered', entry.id)} />
+      <TrackableTile name={entry.name} image={entry.image} wikiName={entry.name} checked={isMastered(entry)} onToggle={() => progress.toggle('mastered', entry.id)} />
     {/snippet}
   </TrackerGrid>
 {/if}

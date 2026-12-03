@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import { auth } from '#lib/stores/auth.svelte.ts';
   import { accountRedirectUrl } from '#lib/utils/auth.ts';
 
@@ -21,7 +22,7 @@
 
 <form onsubmit={submit} class="space-y-3">
   <label class="block text-sm text-slate-300">
-    E-mail
+    {t('account.email')}
     <input
       type="email"
       required
@@ -33,12 +34,12 @@
   <button
     type="submit"
     disabled={status === 'sending'}
-    class="rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-void-950 hover:bg-gold-400 disabled:opacity-50"
+    class="rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-ink hover:bg-gold-400 disabled:opacity-50"
   >
-    {status === 'sending' ? 'Odesílám…' : 'Poslat přihlašovací odkaz'}
+    {status === 'sending' ? t('account.sending') : t('account.sendLink')}
   </button>
   {#if status === 'sent'}
-    <p class="text-sm text-emerald-300" role="status">Odkaz byl odeslán – zkontroluj e-mail.</p>
+    <p class="text-sm text-emerald-300" role="status">{t('account.linkSent')}</p>
   {:else if status === 'error'}
     <p class="text-sm text-rose-300" role="alert">{error}</p>
   {/if}

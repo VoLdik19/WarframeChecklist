@@ -16,7 +16,7 @@
       aria-checked={value === option.value}
       onclick={() => (value = option.value)}
       class="rounded-md px-3 py-1.5 text-xs font-medium transition {value === option.value
-        ? 'bg-gold-500 text-void-950'
+        ? 'bg-gold-500 text-ink'
         : 'text-slate-400 hover:text-slate-100'}"
     >
       {option.label}

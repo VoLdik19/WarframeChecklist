@@ -14,7 +14,7 @@ interface ProgressRow {
 
 /** Stores progress in Supabase (table `user_progress`, protected by RLS per user). */
 export class SupabaseProgressRepository implements ProgressRepository {
-  readonly label = 'Supabase (synchronizováno)';
+  readonly label = 'storage.supabase' as const;
 
   constructor(
     private readonly client: SupabaseClient,

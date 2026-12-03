@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import { resolve } from '$app/paths';
   import StatTile from '#lib/components/ui/StatTile.svelte';
   import {
@@ -20,10 +21,10 @@
   let { primes, mastery, helminth, mods }: Props = $props();
 
   const tiles = $derived([
-    { label: 'Kompletní prime sety', href: resolve('/primes'), ...sumCompletion(primes.map(primeTabCompletion)) },
-    { label: 'Masterováno', href: resolve('/mastery'), ...sumCompletion(mastery.map(masteryTabCompletion)) },
-    { label: 'Subsumnuto (Helminth)', href: resolve('/helminth'), ...helminthCompletion(helminth) },
-    { label: 'Speciální mody', href: resolve('/mods'), ...modsCompletion(mods) }
+    { label: t('overview.primeSets'), href: resolve('/primes'), ...sumCompletion(primes.map(primeTabCompletion)) },
+    { label: t('overview.mastered'), href: resolve('/mastery'), ...sumCompletion(mastery.map(masteryTabCompletion)) },
+    { label: t('overview.subsumed'), href: resolve('/helminth'), ...helminthCompletion(helminth) },
+    { label: t('overview.mods'), href: resolve('/mods'), ...modsCompletion(mods) }
   ]);
 </script>
 

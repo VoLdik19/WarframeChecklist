@@ -1,3 +1,5 @@
+import type { LocalizedText } from '#lib/i18n/index.svelte.ts';
+
 /** Shapes of the slim JSON bundle produced by scripts/build-data.mjs. */
 
 export interface TabDefinition<T> {
@@ -61,15 +63,15 @@ export interface ModEntry {
 
 export interface ModSection {
   id: string;
-  label: string;
+  label: LocalizedText | string;
   /** Short extra info shown next to the heading (e.g. which planets drop it). */
-  hint?: string;
+  hint?: LocalizedText | string;
 }
 
 export interface ModGroup {
   id: string;
-  label: string;
-  description: string;
+  label: LocalizedText | string;
+  description: LocalizedText | string;
   /** Optional split into headed sub-lists; empty = one flat list. */
   sections: ModSection[];
   /** Whether each section can be collapsed on its own (Nightmare). */

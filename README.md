@@ -27,6 +27,8 @@
 | 🧬 **Helminth** | Subsumnuté warframy a schopnosti, které tím získáváš |
 | 💎 **Speciální mody** | Nightmare, Orokin Vault (Corrupted), Acolyte, Eidolon, Arbitration, Primed, Galvanized, Archon, Umbral, Amalgam |
 | ☁️ **Synchronizace** | Přihlášení přes **Discord** nebo e-mail; bez účtu se vše ukládá lokálně v prohlížeči |
+| 🌗 **Nastavení** | Čeština / English, světlý / tmavý režim (nebo podle systému) |
+| ℹ️ **Wiki** | U každé položky a modu odkaz na její stránku na Warframe wiki |
 
 Hledání a filtr *Vše / Chybí / Hotovo* všude, plně responzivní (na mobilu spodní navigace).
 

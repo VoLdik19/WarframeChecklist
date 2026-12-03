@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tr } from '#lib/i18n/index.svelte.ts';
   import TrackerGrid from '#lib/components/tracker/TrackerGrid.svelte';
   import Collapsible from '#lib/components/ui/Collapsible.svelte';
   import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
@@ -39,22 +40,22 @@
 <section class="mb-8 scroll-mt-24" id={group.id}>
   <Collapsible id="mods:{group.id}" forceOpen={searching} size="lg" class="mb-3 border-b border-void-700 pb-3">
     {#snippet header()}
-      <h2 class="text-lg font-semibold text-slate-100">{group.label}</h2>
-      <p class="text-xs text-slate-400">{group.description}</p>
+      <h2 class="text-lg font-semibold text-slate-100">{tr(group.label)}</h2>
+      <p class="text-xs text-slate-400">{tr(group.description)}</p>
     {/snippet}
     {#snippet aside()}
       <div class="w-full sm:w-56">
-        <ProgressBar percent={stats.percent} label="{stats.done}/{stats.total} vlastním" />
+        <ProgressBar percent={stats.percent} label={t('common.owned', { done: stats.done, total: stats.total })} />
       </div>
     {/snippet}
 
     {#if group.sections.length === 0}
-      <TrackerGrid items={visible} emptyText="Žádné mody neodpovídají filtru." columns={MOD_GRID_COLUMNS} dense>
+      <TrackerGrid items={visible} emptyText={t('mods.noMatch')} columns={MOD_GRID_COLUMNS} dense>
         {#snippet item(mod)}<ModTile {mod} />{/snippet}
       </TrackerGrid>
     {:else if sections.length === 0}
       <p class="rounded-lg border border-dashed border-void-700 p-6 text-center text-sm text-slate-500">
-        Žádné mody neodpovídají filtru.
+        {t('mods.noMatch')}
       </p>
     {:else}
       <!-- columns: each sub-group is one column; stacked: sub-groups one under another. -->

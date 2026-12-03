@@ -20,7 +20,7 @@
 </script>
 
 <!-- Text-only compact tile: mods are recognised by name, images only cost space and bandwidth. -->
-<TrackableTile compact name={mod.name} checked={progress.has('mod', mod.id)} onToggle={() => progress.toggle('mod', mod.id)}>
+<TrackableTile compact name={mod.name} wikiName={mod.name} checked={progress.has('mod', mod.id)} onToggle={() => progress.toggle('mod', mod.id)}>
   {#snippet subtitle()}
     <span class="block truncate text-[11px] leading-tight {RARITY_COLOR[mod.rarity] ?? 'text-slate-400'}">
       {mod.rarity} · <span class="text-slate-500">{typeLabel}</span>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   interface Props {
     /** One entry per ability – a frame granting two abilities appears twice. */
     abilities: { key: string; ability: string; frame: string }[];
@@ -10,7 +11,7 @@
 {#if abilities.length > 0}
   <div class="mb-4 rounded-xl border border-void-700 bg-void-900/80 p-4">
     <h2 class="mb-2 text-sm font-semibold tracking-wider text-gold-400 uppercase">
-      Dostupné Helminth schopnosti <span class="text-slate-500">({abilities.length})</span>
+      {t('helminth.availableAbilities')} <span class="text-slate-500">({abilities.length})</span>
     </h2>
     <ul class="flex flex-wrap gap-2">
       {#each abilities as entry (entry.key)}

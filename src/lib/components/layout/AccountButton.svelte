@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import UserAvatar from '#lib/components/account/UserAvatar.svelte';
@@ -19,21 +20,21 @@
   );
   const status = $derived(
     progress.status === 'error'
-      ? 'Chyba ukládání'
+      ? t('sync.error')
       : progress.status === 'loading'
-        ? 'Načítám…'
+        ? t('sync.loading')
         : progress.status === 'saving'
-          ? 'Ukládám…'
+          ? t('sync.saving')
           : auth.user
-            ? 'Synchronizováno'
-            : 'Lokální režim'
+            ? t('sync.synced')
+            : t('sync.local')
   );
 </script>
 
 <a
   href={resolve('/account')}
   aria-current={active ? 'page' : undefined}
-  title={progress.error ?? progress.storageLabel}
+  title={progress.error ?? t(progress.storageLabel)}
   class="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs transition {active
     ? 'border-gold-500/60 bg-gold-500/10 text-gold-300'
     : 'border-void-700 bg-void-900 text-slate-300 hover:border-gold-500/50'}"
@@ -43,7 +44,7 @@
     <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-void-900 {dot}"></span>
   </span>
   <span class="leading-tight">
-    <span class="block font-medium">{auth.user ? displayName(auth.user) : 'Účet'}</span>
+    <span class="block font-medium">{auth.user ? displayName(auth.user) || t('nav.account') : t('nav.account')}</span>
     <span class="block text-[10px] text-slate-500">{status}</span>
   </span>
 </a>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tr } from '#lib/i18n/index.svelte.ts';
   import ModGroupSection from '#lib/components/mods/ModGroupSection.svelte';
   import TrackerToolbar from '#lib/components/tracker/TrackerToolbar.svelte';
   import PageHeader from '#lib/components/ui/PageHeader.svelte';
@@ -18,16 +19,16 @@
   const overall = $derived(modsCompletion(data.groups));
 </script>
 
-<PageHeader title="Speciální mody" description="Mody, které nepadají běžně – podle seznamů na Warframe wiki. Zaškrtni, co už máš." />
-<CompletionHeader label="Vlastněné speciální mody" done={overall.done} total={overall.total} />
+<PageHeader title={t('mods.title')} description={t('mods.description')} />
+<CompletionHeader label={t('mods.owned')} done={overall.done} total={overall.total} />
 
-<nav aria-label="Skupiny modů" class="mb-4 flex flex-wrap gap-2 text-xs">
+<nav aria-label={t('mods.groupsLabel')} class="mb-4 flex flex-wrap gap-2 text-xs">
   {#each data.groups as group (group.id)}
-    <a href="#{group.id}" class="rounded-full bg-void-800 px-3 py-1 text-slate-300 hover:text-gold-300">{group.label}</a>
+    <a href="#{group.id}" class="rounded-full bg-void-800 px-3 py-1 text-slate-300 hover:text-gold-300">{tr(group.label)}</a>
   {/each}
 </nav>
 
-<TrackerToolbar bind:query bind:filter placeholder="Hledat mod…" />
+<TrackerToolbar bind:query bind:filter placeholder={t('mods.search')} />
 {#each data.groups as group (group.id)}
   <ModGroupSection {group} visible={filterTracked(group.mods, query, filter, owns)} searching={query.trim() !== ''} />
 {/each}

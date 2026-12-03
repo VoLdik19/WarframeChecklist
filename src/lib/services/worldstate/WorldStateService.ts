@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.svelte.ts';
 import type { WorldState } from '#lib/types/worldstate.ts';
 
 /** Abstraction over the worldstate source (Dependency Inversion – the store does not know about HTTP). */
@@ -16,7 +17,7 @@ export class WarframeStatusApi implements WorldStateSource {
 
   async fetch(signal?: AbortSignal): Promise<WorldState> {
     const response = await fetch(`${API_ROOT}/${this.platform}/?language=${this.language}`, { signal });
-    if (!response.ok) throw new Error(`Warframe Status API odpověděla ${response.status}`);
+    if (!response.ok) throw new Error(t('error.worldstate', { status: response.status }));
     return (await response.json()) as WorldState;
   }
 }

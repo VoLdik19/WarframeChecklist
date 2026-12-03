@@ -55,3 +55,7 @@
 
 ## 12. kolo
 - Podskupiny modů ve sloupcích vedle sebe; Primed ponechány pod sebou v mřížce.
+
+## 13. kolo
+- Přepínání češtiny a angličtiny a světlého/tmavého režimu v nastavení účtu; celá aplikace přeložena.
+- Ikonka „i“ u prime itemů, součástek, Mastery a modů otevře stránku na Warframe wiki (u Helminthu ne).

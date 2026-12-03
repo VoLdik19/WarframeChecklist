@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatNumber, t } from '#lib/i18n/index.svelte.ts';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
@@ -23,11 +24,11 @@
 
 <Card {title} subtitle={trader.location}>
   {#snippet actions()}
-    <Badge tone={active ? 'success' : 'neutral'}>{active ? 'Právě tady' : 'Na cestě'}</Badge>
+    <Badge tone={active ? 'success' : 'neutral'}>{active ? t('trader.here') : t('trader.onTheWay')}</Badge>
   {/snippet}
 
   <p class="text-sm text-slate-400">
-    {active ? 'Odlétá za' : 'Přiletí za'}
+    {active ? t('trader.leavesIn') : t('trader.arrivesIn')}
     <span class="text-lg text-slate-100"><Countdown to={active ? trader.expiry : trader.activation} /></span>
   </p>
   <p class="text-xs text-slate-500">{formatDateTime(active ? trader.expiry : trader.activation)}</p>
@@ -39,14 +40,14 @@
           <span class="text-slate-200">{prettyItemName(entry.item)}</span>
           <span class="shrink-0 font-mono text-xs text-slate-400">
             {#if entry.ducats}<span class="text-gold-300">{entry.ducats} d</span>{/if}
-            {#if entry.credits}{entry.credits.toLocaleString('cs-CZ')} cr{/if}
+            {#if entry.credits}{formatNumber(entry.credits)} cr{/if}
           </span>
         </li>
       {/each}
     </ul>
     {#if trader.inventory.length > previewCount}
       <button type="button" class="mt-2 text-xs text-gold-400 hover:underline" onclick={() => (expanded = !expanded)}>
-        {expanded ? 'Zobrazit méně' : `Zobrazit vše (${trader.inventory.length})`}
+        {expanded ? t('trader.showLess') : t('trader.showAll', { count: trader.inventory.length })}
       </button>
     {/if}
   {/if}

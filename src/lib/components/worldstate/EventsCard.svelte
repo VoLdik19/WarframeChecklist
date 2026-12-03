@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
   import type { SteelPath, WorldEvent } from '#lib/types/worldstate.ts';
@@ -11,7 +12,7 @@
   let { events, steelPath }: Props = $props();
 </script>
 
-<Card title="Eventy & rotace">
+<Card title={t('events.title')}>
   <ul class="space-y-2 text-sm">
     {#each events as event (event.id ?? event.description)}
       <li class="flex items-center justify-between gap-2">
@@ -19,7 +20,7 @@
         <span class="shrink-0 text-xs text-slate-400"><Countdown to={event.expiry} /></span>
       </li>
     {:else}
-      <li class="text-slate-500">Žádný aktivní event.</li>
+      <li class="text-slate-500">{t('events.none')}</li>
     {/each}
     {#if steelPath?.currentReward}
       <li class="flex items-center justify-between gap-2 border-t border-void-700 pt-2">

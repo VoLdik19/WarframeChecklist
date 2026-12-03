@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import PrimeItemCard from '#lib/components/primes/PrimeItemCard.svelte';
   import CompletionHeader from '#lib/components/tracker/CompletionHeader.svelte';
   import TrackerGrid from '#lib/components/tracker/TrackerGrid.svelte';
@@ -18,11 +19,11 @@
 </script>
 
 {#if !data.tab}
-  <StatusMessage kind="empty" message="V této kategorii nejsou žádné prime itemy." />
+  <StatusMessage kind="empty" message={t('primes.emptyCategory')} />
 {:else}
-  <CompletionHeader label="{data.tab.label}: získané součástky" {...totals} />
-  <TrackerToolbar bind:query bind:filter placeholder="Hledat prime item…" />
-  <TrackerGrid items={visible} emptyText="Nic neodpovídá filtru." columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+  <CompletionHeader label={t('primes.collected', { label: data.tab.label })} {...totals} />
+  <TrackerToolbar bind:query bind:filter placeholder={t('primes.search')} />
+  <TrackerGrid items={visible} emptyText={t('common.noMatch')} columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
     {#snippet item(prime)}<PrimeItemCard item={prime} />{/snippet}
   </TrackerGrid>
 {/if}

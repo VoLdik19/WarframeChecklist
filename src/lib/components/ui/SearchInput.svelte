@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   interface Props {
     value: string;
     placeholder?: string;
   }
 
-  let { value = $bindable(), placeholder = 'Hledat…' }: Props = $props();
+  let { value = $bindable(), placeholder = t('common.search') }: Props = $props();
 </script>
 
 <label class="relative block w-full sm:max-w-xs">

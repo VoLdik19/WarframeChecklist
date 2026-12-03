@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from '#lib/i18n/index.svelte.ts';
   import TrackerGrid from '#lib/components/tracker/TrackerGrid.svelte';
   import Collapsible from '#lib/components/ui/Collapsible.svelte';
   import { progress } from '#lib/stores/progress.svelte.ts';
@@ -27,10 +28,10 @@
 {#snippet heading()}
   <div>
     <h3 class="flex items-baseline gap-2 text-sm font-semibold text-gold-300">
-      {section.label}
+      {tr(section.label)}
       <span class="font-mono text-xs font-normal text-slate-500">{owned}/{all.length}</span>
     </h3>
-    {#if section.hint}<p class="text-[11px] leading-snug text-slate-500">{section.hint}</p>{/if}
+    {#if section.hint}<p class="text-[11px] leading-snug text-slate-500">{tr(section.hint)}</p>{/if}
   </div>
 {/snippet}
 

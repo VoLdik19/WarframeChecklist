@@ -15,7 +15,7 @@
   aria-label={label}
   onclick={onToggle}
   class="grid size-6 shrink-0 place-items-center rounded-md border transition {checked
-    ? 'border-emerald-400 bg-emerald-500 text-void-950'
+    ? 'border-emerald-400 bg-emerald-500 text-ink'
     : 'border-void-700 bg-void-800 text-transparent hover:border-gold-500'}"
 >
   <svg viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">

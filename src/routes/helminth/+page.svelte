@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import AbilityChips from '#lib/components/helminth/AbilityChips.svelte';
   import HelminthRow from '#lib/components/helminth/HelminthRow.svelte';
   import CompletionHeader from '#lib/components/tracker/CompletionHeader.svelte';
@@ -33,10 +34,10 @@
   );
 </script>
 
-<PageHeader title="Helminth" description="Warframy, které jsi subsumnul Helminthovi, a schopnosti, které tím získáváš." />
-<CompletionHeader label="Subsumnuté warframy" done={subsumed.length} total={data.frames.length} />
+<PageHeader title="Helminth" description={t('helminth.description')} />
+<CompletionHeader label={t('helminth.subsumedFrames')} done={subsumed.length} total={data.frames.length} />
 <AbilityChips {abilities} />
-<TrackerToolbar bind:query bind:filter placeholder="Hledat warframe nebo schopnost…" />
+<TrackerToolbar bind:query bind:filter placeholder={t('helminth.search')} />
 <TrackerGrid items={visible} columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
   {#snippet item(frame)}<HelminthRow {frame} />{/snippet}
 </TrackerGrid>

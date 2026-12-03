@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import { clock } from '#lib/stores/clock.svelte.ts';
   import { formatDuration, msUntil } from '#lib/utils/time.ts';
 
@@ -8,7 +9,7 @@
     expiredText?: string;
   }
 
-  let { to, expiredText = 'probíhá aktualizace…' }: Props = $props();
+  let { to, expiredText = t('common.updating') }: Props = $props();
   const remaining = $derived(msUntil(to, clock.now));
 </script>
 

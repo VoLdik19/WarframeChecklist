@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import type { OAuthProviderConfig } from '#lib/config/auth.ts';
   import { auth } from '#lib/stores/auth.svelte.ts';
   import { accountRedirectUrl } from '#lib/utils/auth.ts';
@@ -31,6 +32,6 @@
   class="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-60 {provider.className}"
 >
   <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d={provider.logo} /></svg>
-  {pending ? 'Přesměrovávám…' : provider.label}
+  {pending ? t('account.redirecting') : t(provider.label)}
 </button>
 {#if error}<p class="mt-2 text-sm text-rose-300" role="alert">{error}</p>{/if}

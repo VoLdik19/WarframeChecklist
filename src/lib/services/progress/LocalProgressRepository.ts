@@ -5,7 +5,7 @@ const STORAGE_KEY = 'wfcomp.progress.v1';
 
 /** Stores progress in the browser (used when logged out or Supabase is not configured). */
 export class LocalProgressRepository implements ProgressRepository {
-  readonly label = 'Lokálně (tento prohlížeč)';
+  readonly label = 'storage.local' as const;
 
   private read(): Record<string, ProgressEntry> {
     try {

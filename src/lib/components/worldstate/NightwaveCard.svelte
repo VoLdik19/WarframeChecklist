@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatNumber, t } from '#lib/i18n/index.svelte.ts';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
@@ -14,9 +15,9 @@
   );
 </script>
 
-<Card title="Nightwave" subtitle="Sezóna {nightwave.season}">
+<Card title="Nightwave" subtitle={t('nightwave.season', { season: nightwave.season })}>
   {#snippet actions()}
-    <span class="text-xs text-slate-400">Konec <Countdown to={nightwave.expiry} /></span>
+    <span class="text-xs text-slate-400">{t('nightwave.ends')} <Countdown to={nightwave.expiry} /></span>
   {/snippet}
   <ul class="max-h-80 space-y-2 overflow-y-auto pr-1 text-sm">
     {#each challenges as challenge (challenge.id)}
@@ -24,7 +25,7 @@
         <div class="flex items-center justify-between gap-2">
           <span class="font-medium text-slate-100">{challenge.title}</span>
           <Badge tone={challenge.isElite ? 'danger' : challenge.isDaily ? 'info' : 'neutral'}>
-            {challenge.isElite ? 'Elite' : challenge.isDaily ? 'Denní' : 'Týdenní'} · {challenge.reputation.toLocaleString('cs-CZ')}
+            {challenge.isElite ? 'Elite' : challenge.isDaily ? t('nightwave.daily') : t('nightwave.weekly')} · {formatNumber(challenge.reputation)}
           </Badge>
         </div>
         <p class="text-xs text-slate-400">{challenge.desc}</p>

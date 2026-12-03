@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InfoLink from '#lib/components/ui/InfoLink.svelte';
   import CheckButton from '#lib/components/ui/CheckButton.svelte';
   import ItemImage from '#lib/components/ui/ItemImage.svelte';
   import Stepper from '#lib/components/ui/Stepper.svelte';
@@ -22,6 +23,8 @@
     {part.name}
     {#if part.required > 1}<span class="text-xs text-slate-500">×{part.required}</span>{/if}
   </span>
+  <!-- Parts have no wiki page of their own; relic drops for each part are on the item page. -->
+  <InfoLink name={itemName} />
   <span class="text-xs text-gold-300/70" title="Ducats">{part.ducats}d</span>
   {#if part.required > 1}
     <Stepper value={owned} max={part.required} {label} onChange={(v) => setPartCount(part, v)} />

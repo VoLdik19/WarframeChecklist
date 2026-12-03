@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import Badge from '#lib/components/ui/Badge.svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
@@ -22,7 +23,7 @@
   );
 </script>
 
-<Card title="Slevy v obchodě" subtitle="Darvo + aktivní slevy v Marketu">
+<Card title={t('market.title')} subtitle={t('market.subtitle')}>
   {#each dailyDeals as deal (deal.id)}
     <div class="mb-3 rounded-lg border border-gold-500/30 bg-gold-500/5 p-3">
       <div class="flex items-center justify-between gap-2">
@@ -32,13 +33,13 @@
       <p class="mt-1 text-sm text-slate-400">
         <span class="text-slate-500 line-through">{deal.originalPrice}p</span>
         <span class="font-semibold text-gold-300">{deal.salePrice}p</span>
-        · prodáno {deal.sold}/{deal.total} · končí <Countdown to={deal.expiry} />
+        · {t('market.sold', { sold: deal.sold, total: deal.total })} · {t('market.ends')} <Countdown to={deal.expiry} />
       </p>
     </div>
   {/each}
 
   {#if sales.length === 0}
-    <p class="text-sm text-slate-500">Momentálně žádné slevy v Marketu.</p>
+    <p class="text-sm text-slate-500">{t('market.none')}</p>
   {:else}
     <ul class="divide-y divide-void-700 text-sm">
       {#each sales as sale (sale.id)}

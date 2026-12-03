@@ -1,3 +1,5 @@
+import { i18n } from '#lib/i18n/index.svelte.ts';
+
 /** Milliseconds remaining until `iso` (never negative). */
 export function msUntil(iso: string, now: number): number {
   return Math.max(0, new Date(iso).getTime() - now);
@@ -17,7 +19,7 @@ export function formatDuration(ms: number): string {
 }
 
 export function formatDateTime(iso: string): string {
-  return new Intl.DateTimeFormat('cs-CZ', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+  return new Intl.DateTimeFormat(i18n.intl, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
 }
 
 export const isActive = (activation: string, expiry: string, now: number) =>

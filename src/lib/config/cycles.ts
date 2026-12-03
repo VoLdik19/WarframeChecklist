@@ -1,11 +1,12 @@
+import type { LocalizedText } from '#lib/i18n/index.svelte.ts';
 import type { WorldState } from '#lib/types/worldstate.ts';
 
 export interface CycleDefinition {
   key: keyof WorldState;
   label: string;
-  location: string;
-  /** Human-friendly label + accent per API state value. */
-  states: Record<string, { label: string; tone: StateTone }>;
+  location: LocalizedText | string;
+  /** Human-friendly label (translated where it is not a game term) + accent per API state value. */
+  states: Record<string, { label: LocalizedText | string; tone: StateTone }>;
 }
 
 export type StateTone = 'day' | 'night' | 'warm' | 'cold' | 'neutral';
@@ -16,13 +17,13 @@ export const CYCLES: CycleDefinition[] = [
     key: 'cetusCycle',
     label: 'Plains of Eidolon',
     location: 'Cetus, Earth',
-    states: { day: { label: 'Den', tone: 'day' }, night: { label: 'Noc', tone: 'night' } }
+    states: { day: { label: { cs: 'Den', en: 'Day' }, tone: 'day' }, night: { label: { cs: 'Noc', en: 'Night' }, tone: 'night' } }
   },
   {
     key: 'vallisCycle',
     label: 'Orb Vallis',
     location: 'Fortuna, Venus',
-    states: { warm: { label: 'Teplo', tone: 'warm' }, cold: { label: 'Zima', tone: 'cold' } }
+    states: { warm: { label: { cs: 'Teplo', en: 'Warm' }, tone: 'warm' }, cold: { label: { cs: 'Zima', en: 'Cold' }, tone: 'cold' } }
   },
   {
     key: 'cambionCycle',
@@ -33,8 +34,8 @@ export const CYCLES: CycleDefinition[] = [
   {
     key: 'earthCycle',
     label: 'Earth',
-    location: 'Země (mise)',
-    states: { day: { label: 'Den', tone: 'day' }, night: { label: 'Noc', tone: 'night' } }
+    location: { cs: 'Země (mise)', en: 'Earth (missions)' },
+    states: { day: { label: { cs: 'Den', en: 'Day' }, tone: 'day' }, night: { label: { cs: 'Noc', en: 'Night' }, tone: 'night' } }
   },
   {
     key: 'zarimanCycle',
@@ -45,7 +46,7 @@ export const CYCLES: CycleDefinition[] = [
   {
     key: 'duviriCycle',
     label: 'Duviri',
-    location: 'Duviri – nálada',
+    location: { cs: 'Duviri – nálada', en: 'Duviri – mood' },
     states: {
       joy: { label: 'Joy', tone: 'day' },
       anger: { label: 'Anger', tone: 'warm' },

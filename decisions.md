@@ -158,3 +158,22 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - **Primed** zůstává bez sloupců (`sectionLayout: 'stacked'` v `MOD_GROUPS`) – podskupiny pod sebou,
   každá v mřížce až s 5 sloupci; u 66 modů by sloupce byly nevyvážené a úzké.
 - Kompaktní dlaždice názvy zalamují místo ořezání („Primed Bane Of Cor…“ se už neusekne).
+
+## Úpravy 12. kolo – jazyk, vzhled, odkazy na wiki
+- **Čeština / angličtina**: vlastní malý i18n modul (`src/lib/i18n/`) místo knihovny – dva slovníky, `t('klíč', { parametry })`.
+  `en.ts` je typovaný proti klíčům z `cs.ts`, takže chybějící překlad je chyba při kompilaci.
+  Texty z dat (skupiny modů, podskupiny, cykly) mají tvar `{ cs, en }` a vybírají se přes `tr()`;
+  herní názvy (mody, zbraně, Warframy, mise) zůstávají anglicky v obou jazycích, jak jsou ve hře.
+- Výchozí jazyk podle prohlížeče (čeština pro `cs*`, jinak angličtina), volba se pamatuje v `localStorage`;
+  data a čísla se formátují podle jazyka (`cs-CZ` / `en-GB`).
+- **Světlý / tmavý režim**: volba Tmavý / Světlý / Podle systému v nastavení účtu. Implementováno výměnou palety
+  přes CSS proměnné (`:root[data-theme='light']` v `app.css`) – komponenty se neměnily. Text na zlatých a zelených
+  prvcích používá barvu `ink`, která zůstává tmavá. Inline skript v `app.html` nastaví motiv i jazyk před vykreslením,
+  takže stránka neproblikne. Výchozí je tmavý (původní vzhled).
+- Jazyk a vzhled jsou nastavení prohlížeče (localStorage), nesynchronizují se do Supabase.
+- **Odkazy na wiki („i“)**: u prime itemů a jejich součástek, u položek Mastery a u modů; u Helminthu ne.
+  Odkaz vede přes vyhledávání wiki s „Go“, které otevře přesnou stránku a opraví velikost písmen
+  (WFItems „Primed Bane Of Corpus“ → wiki „Primed Bane of Corpus“). Součástky nemají vlastní wiki stránky,
+  proto vedou na stránku itemu (tam jsou relicy pro každý díl).
+- Dlaždice s odkazem: přepínací tlačítko pokrývá celou dlaždici a obsah je nad ním, takže odkaz není vnořený
+  v tlačítku (validní HTML) a vzhled zůstal stejný.

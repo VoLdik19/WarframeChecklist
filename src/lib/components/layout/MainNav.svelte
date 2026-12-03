@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.svelte.ts';
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import Icon from '#lib/components/ui/Icon.svelte';
@@ -14,7 +15,7 @@
 </script>
 
 {#if variant === 'top'}
-  <nav aria-label="Hlavní navigace" class="flex h-full items-stretch gap-1">
+  <nav aria-label={t('nav.main')} class="flex h-full items-stretch gap-1">
     {#each NAV_LINKS as link (link.href)}
       {@const active = isPathActive(page.url.pathname, link.href)}
       <a
@@ -25,7 +26,7 @@
           : 'text-slate-400 hover:text-slate-100'}"
       >
         <Icon name={link.icon} class="size-4" />
-        {link.label}
+        {t(link.label)}
         <span
           class="absolute inset-x-2 -bottom-px h-0.5 rounded-full transition {active ? 'bg-gold-500' : 'bg-transparent'}"
         ></span>
@@ -34,7 +35,7 @@
   </nav>
 {:else}
   <nav
-    aria-label="Hlavní navigace"
+    aria-label={t('nav.main')}
     class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-void-700 bg-void-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
   >
     {#each NAV_LINKS as link (link.href)}
@@ -45,7 +46,7 @@
         class="flex flex-col items-center gap-1 py-2 text-[11px] font-medium {active ? 'text-gold-300' : 'text-slate-500'}"
       >
         <Icon name={link.icon} class="size-5" />
-        {link.label}
+        {t(link.label)}
       </a>
     {/each}
   </nav>
