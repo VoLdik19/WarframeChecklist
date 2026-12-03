@@ -188,3 +188,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 ## Úpravy 14. kolo – wiki odkazy jen u prime itemů
 - Ikonka „i“ je u Prime parts jen u celého itemu (Warframe/zbraň), u součástek ne – vedla na stejnou stránku jako odkaz nad nimi.
 - Logo pro Discord aplikaci: `branding/logo-512.png` (+ SVG), generuje `node scripts/render-logo.mjs` bez dalších závislostí.
+
+## Úpravy 15. kolo – cykly se dopočítávají
+- Warframe Status API občas vrací zastaralý worldstate (např. snapshot 1,5 h starý), takže konec cyklu byl v minulosti
+  a karta ukazovala „probíhá aktualizace…“ až do opravy API. Cykly běží na pevných časovačích, proto se z posledního
+  snapshotu dopočítají dopředu (`domain/cycles.ts`): délky stavů jsou v `config/cycles.ts` (Cetus/Cambion 100+50 min,
+  Orb Vallis 6:40+20 min, Earth 4+4 h, Zariman 2,5+2,5 h, Duviri 5 nálad po 2 h, pořadí podle hry).
+- Karta Duviri teď ukazuje i další náladu.

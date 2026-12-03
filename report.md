@@ -64,3 +64,4 @@
 - Aplikace přejmenována na **Warframe Checklist** (titulek, logo, README, dokumentace); uložený progress zůstává.
 - README přeloženo do angličtiny; logo 512×512 pro Discord v `branding/`.
 - Odkaz „i“ u Prime parts jen u celého itemu, ne u součástek.
+- Cykly v přehledu se dopočítávají i když API vrací stará data (místo „probíhá aktualizace…“).
