@@ -219,3 +219,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   sloučení tabů dělá obecné `mergeTabItems` (`utils/collections.ts`).
 - Hlavička na tabletech (768–1023 px): delší logo „Warframe Checklist“ se tam s menu nevešlo, proto jsou ikony menu
   vidět až od šířky 1024 px a tlačítko účtu tam ukazuje jen avatar (stav je v tooltipu). Popisky se nezalamují.
+
+## Úpravy 19. kolo – Specter mody a drop šance
+- Nová skupina **Specter mody** hned za Nightmare: sekce Orphid / Knave / Feyarch Specter (sbalovací jako u Nightmare),
+  mody podle tabulky „Mod Drops“ na wiki stránkách jednotlivých Silver Grove Specterů.
+- `bySource` nově bere mod i jako `[název, šance]`; šance se ukládá do `ModEntry.chance` a zobrazuje se vpravo na dlaždici
+  (dvě desetinná místa, podle jazyka). Doplněno pro Specter i Nightmare (A/B/C podle wiki tabulky Drop Locations).
+- Uvnitř sekce se řadí od nejčastějšího dropu (jako na wiki), pak podle typu a názvu.

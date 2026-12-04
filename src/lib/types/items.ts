@@ -59,6 +59,8 @@ export interface ModEntry {
   type: string;
   /** Id of the ModSection it belongs to (null when the group has no sections). */
   section: string | null;
+  /** Drop chance in percent from the source's drop table (null when not curated). */
+  chance: number | null;
 }
 
 export interface ModSection {
@@ -74,7 +76,7 @@ export interface ModGroup {
   description: LocalizedText | string;
   /** Optional split into headed sub-lists; empty = one flat list. */
   sections: ModSection[];
-  /** Whether each section can be collapsed on its own (Nightmare). */
+  /** Whether each section can be collapsed on its own (Nightmare, Specter). */
   collapsibleSections: boolean;
   /** `columns`: sub-groups side by side; `stacked`: one under another, each a multi-column grid. */
   sectionLayout: 'columns' | 'stacked';

@@ -158,7 +158,7 @@ const typeRank = (type = '') => {
 
 function buildMods() {
   const mods = uniqueByName(new Items({ category: ['Mods'] }).filter((m) => m.name && !/Riven/.test(m.type ?? '')));
-  return MOD_GROUPS.map(({ match, sections = [], sectionOf, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
+  return MOD_GROUPS.map(({ match, sections = [], sectionOf, chanceOf, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
     const sectionIndex = (id) => {
       const i = sections.findIndex((s) => s.id === id);
       return i === -1 ? sections.length : i;
@@ -169,11 +169,17 @@ function buildMods() {
       image: m.imageName ?? null,
       rarity: m.rarity ?? 'Common',
       type: m.type ?? '',
-      section: sectionOf ? sectionOf(m) : null
+      section: sectionOf ? sectionOf(m) : null,
+      chance: chanceOf ? chanceOf(m) : null
     }));
     for (const e of entries) if (sectionOf && !sections.some((s) => s.id === e.section)) console.warn(`[mods] ${group.id}: "${e.name}" has no section`);
+    // Within a section: most likely drop first (like the wiki drop tables), then by type and name.
     entries.sort(
-      (a, b) => sectionIndex(a.section) - sectionIndex(b.section) || typeRank(a.type) - typeRank(b.type) || a.name.localeCompare(b.name)
+      (a, b) =>
+        sectionIndex(a.section) - sectionIndex(b.section) ||
+        (b.chance ?? 0) - (a.chance ?? 0) ||
+        typeRank(a.type) - typeRank(b.type) ||
+        a.name.localeCompare(b.name)
     );
     if (expected !== undefined && entries.length !== expected)
       console.warn(`[mods] ${group.id}: expected ${expected} mods from the wiki list, found ${entries.length} in WFItems`);

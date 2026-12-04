@@ -167,13 +167,19 @@ const byType = (names) => ({
   expected: names.length
 });
 
-/** Group split by where the mods come from; each section lists its mods explicitly. */
+/**
+ * Group split by where the mods come from; each section lists its mods explicitly.
+ * A mod is either a name or `[name, dropChance]` (percent, from the wiki drop table).
+ */
 const bySource = (sections) => {
-  const sectionByName = new Map(sections.flatMap((s) => s.mods.map((n) => [n.toLowerCase(), s.id])));
+  const entries = sections.flatMap((s) => s.mods.map((m) => (Array.isArray(m) ? [m[0], s.id, m[1]] : [m, s.id, null])));
+  const sectionByName = new Map(entries.map(([name, id]) => [name.toLowerCase(), id]));
+  const chanceByName = new Map(entries.map(([name, , chance]) => [name.toLowerCase(), chance]));
   return {
     match: (mod) => sectionByName.has(mod.name.toLowerCase()),
     sections: sections.map(({ mods: _mods, ...section }) => section),
     sectionOf: (mod) => sectionByName.get(mod.name.toLowerCase()) ?? null,
+    chanceOf: (mod) => chanceByName.get(mod.name.toLowerCase()) ?? null,
     expected: sectionByName.size
   };
 };
@@ -184,7 +190,7 @@ const flat = (names) => ({ match: named(names), expected: names.length });
 /**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
  * Each group: id, label, description (texts as { cs, en }, or a plain string for game terms), collapsibleSections?, sectionLayout? ('columns' default | 'stacked')
- * + { match, sections?, sectionOf?, expected } from the helpers above.
+ * + { match, sections?, sectionOf?, chanceOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
 export const MOD_GROUPS = [
@@ -193,26 +199,59 @@ export const MOD_GROUPS = [
     id: 'nightmare',
     label: { cs: 'Nightmare mody', en: 'Nightmare mods' },
     description: { cs: 'Odměny za Nightmare mise. Do které skupiny mod patří, určuje planeta mise.', en: "Nightmare mission rewards. The mission's planet decides which group a mod drops in." },
-    // Skupiny A/B/C can be collapsed individually (only Nightmare has this).
+    // Skupiny A/B/C can be collapsed individually. Drop chances: "Drop Locations" table on the wiki.
     collapsibleSections: true,
     ...bySource([
       {
         id: 'a',
         label: { cs: 'Skupina A', en: 'Group A' },
         hint: { cs: 'Merkur, Venuše, Země, Mars', en: 'Mercury, Venus, Earth, Mars' },
-        mods: ['Hammer Shot', 'Wildfire', 'Accelerated Blast', 'Blaze', 'Chilling Reload', 'Ice Storm', 'Stunning Speed']
+        mods: [
+          ['Chilling Reload', 22.11], ['Accelerated Blast', 18.97], ['Ice Storm', 18.97], ['Stunning Speed', 18.97],
+          ['Wildfire', 18.97], ['Blaze', 1.01], ['Hammer Shot', 1.01]
+        ]
       },
       {
         id: 'b',
         label: { cs: 'Skupina B', en: 'Group B' },
         hint: { cs: 'Phobos, Ceres, Jupiter, Europa, Void, Lua, Kuva Fortress, Deimos, Saturn', en: 'Phobos, Ceres, Jupiter, Europa, Void, Lua, Kuva Fortress, Deimos, Saturn' },
-        mods: ['Armored Agility', 'Fortitude', 'Shred', 'Seeking Fury', 'Drifting Contact', 'Rending Strike']
+        mods: [
+          ['Drifting Contact', 22.56], ['Armored Agility', 15.49], ['Fortitude', 15.49], ['Rending Strike', 15.49],
+          ['Seeking Fury', 15.49], ['Shred', 15.49]
+        ]
       },
       {
         id: 'c',
         label: { cs: 'Skupina C', en: 'Group C' },
         hint: { cs: 'Uran, Neptun, Pluto, Eris, Sedna', en: 'Uranus, Neptune, Pluto, Eris, Sedna' },
-        mods: ['Constitution', 'Streamlined Form', 'Vigor', 'Lethal Torrent', 'Focus Energy', 'Animal Instinct']
+        mods: [
+          ['Streamlined Form', 22.56], ['Animal Instinct', 15.49], ['Constitution', 15.49], ['Focus Energy', 15.49],
+          ['Lethal Torrent', 15.49], ['Vigor', 15.49]
+        ]
+      }
+    ])
+  },
+  {
+    // https://wiki.warframe.com/w/Category:Silver_Grove_Specter – "Mod Drops" of each Specter
+    id: 'specter',
+    label: { cs: 'Specter mody', en: 'Specter mods' },
+    description: { cs: 'Padají ze Silver Grove Specterů, které vyvoláš u svatyní Silver Grove na Zemi.', en: 'Dropped by the Silver Grove Specters, summoned at the Silver Grove shrines on Earth.' },
+    collapsibleSections: true,
+    ...bySource([
+      {
+        id: 'orphid',
+        label: 'Orphid Specter',
+        mods: [['Brief Respite', 38.6], ['Stand United', 29.82], ['Atlantis Vulcan', 21.05], ['Crossing Snakes', 10.53]]
+      },
+      {
+        id: 'knave',
+        label: 'Knave Specter',
+        mods: [['Pistol Amp', 51.52], ['Blind Justice', 36.36], ['Crimson Dervish', 6.06], ['Growing Power', 6.06]]
+      },
+      {
+        id: 'feyarch',
+        label: 'Feyarch Specter',
+        mods: [['Shotgun Amp', 51.52], ['Final Harbinger', 36.36], ['Empowered Blades', 6.06], ['High Noon', 6.06]]
       }
     ])
   },
