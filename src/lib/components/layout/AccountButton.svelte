@@ -35,7 +35,7 @@
   href={resolve('/account')}
   aria-current={active ? 'page' : undefined}
   title={progress.error ?? `${status} · ${t(progress.storageLabel)}`}
-  class="flex items-center gap-2 shrink-0 rounded-full border py-1 pr-3 pl-1 text-xs md:pr-1 lg:pr-3 transition {active
+  class="flex items-center gap-2 shrink-0 rounded-full border py-1 pr-3 pl-1 text-xs md:pr-1 xl:pr-3 transition {active
     ? 'border-gold-500/60 bg-gold-500/10 text-gold-300'
     : 'border-void-700 bg-void-900 text-slate-300 hover:border-gold-500/50'}"
 >
@@ -43,8 +43,8 @@
     <UserAvatar user={auth.user} />
     <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-void-900 {dot}"></span>
   </span>
-  <!-- Between md and lg the top nav needs the room, so only the avatar is shown (name stays in the tooltip). -->
-  <span class="leading-tight md:hidden lg:block">
+  <!-- Between md and xl the top nav needs the room, so only the avatar is shown (name stays in the tooltip). -->
+  <span class="leading-tight md:hidden xl:block">
     <span class="block font-medium">{auth.user ? displayName(auth.user) || t('nav.account') : t('nav.account')}</span>
     <span class="block text-[10px] text-slate-500">{status}</span>
   </span>

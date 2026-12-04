@@ -14,6 +14,8 @@ Postup ve třech krocích. Supabase je volitelné – bez něj aplikace funguje,
    Pokud jsi tabulku vytvořil dřív a aplikace hlásí `permission denied for table user_progress`, spusť ještě
    [`supabase/migrations/0002_grants.sql`](supabase/migrations/0002_grants.sql). Novější Supabase projekty totiž
    nepřidělují práva k nové tabulce automaticky.
+   Pak spusť i [`supabase/migrations/0003_more_kinds.sql`](supabase/migrations/0003_more_kinds.sql) – povolí ukládání
+   Landing Craft součástek a zápisků (bez ní se přihlášenému uživateli neuloží a aplikace hlásí chybu ukládání).
 3. Zjisti klíče: **Project Settings → API** (případně **API Keys**):
    - **Project URL** (`https://xxxx.supabase.co`) → `PUBLIC_SUPABASE_URL`
    - **anon / publishable key** → `PUBLIC_SUPABASE_ANON_KEY`

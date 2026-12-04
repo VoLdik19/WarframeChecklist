@@ -226,3 +226,18 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - `bySource` nově bere mod i jako `[název, šance]`; šance se ukládá do `ModEntry.chance` a zobrazuje se vpravo na dlaždici
   (dvě desetinná místa, podle jazyka). Doplněno pro Specter i Nightmare (A/B/C podle wiki tabulky Drop Locations).
 - Uvnitř sekce se řadí od nejčastějšího dropu (jako na wiki), pak podle typu a názvu.
+
+## Úpravy 20. kolo – Landing Craft a Zápisky
+- **Landing Craft** (`/landing-craft`): lodě z WFItems (typ `Orbiter` pod `/Lotus/Types/Items/Ships/` – Liset, Mantis,
+  Nightwave, Parallax, Scimitar, Skaut, Xiphos). Součástky z Foundry (Blueprint, Avionics, Engines, Fuselage; Orokin Cell
+  je surovina, tu nesledujeme). Liset a Skaut součástky nemají, mají jen řádek „Vlastním“.
+  Air Support schopnosti (název + popis cs/en) jsou ručně v `LANDING_CRAFT_ABILITIES` podle tabulky na wiki.
+  Nahoře souhrn odemčených schopností – každou odemčenou schopnost jde použít z jakékoli lodi.
+- **Zápisky** (`/notes`): volný zápisník se záložkami. Tlačítkem „Nový“ vznikne čistá stránka, mezi záložkami se
+  překlikává, křížkem se záložka smaže (u neprázdné s potvrzením). Název záložky = první řádek textu, jinak „Strana N“.
+  Každý zápisek je položka progresu (`kind: note`, klíč = id zápisku, text a čas vytvoření v `meta`), takže se
+  synchronizuje s účtem stejně jako checklist; i prázdný zápisek zůstává uložený. Ukládá se 0,7 s po psaní,
+  při opuštění pole, přepnutí záložky a zavření stránky. První zápisek má id `main`.
+- Nové druhy progresu `landing_part` a `note` vyžadují migraci `0003_more_kinds.sql` (tabulka má check na `kind`).
+- Hlavička se 7 odkazy: text loga se mezi 768–1023 px skryje (zůstane znak), ikony menu a jméno u účtu jsou vidět
+  až od 1280 px. Spodní lišta na mobilu má 7 sloupců s menším písmem.

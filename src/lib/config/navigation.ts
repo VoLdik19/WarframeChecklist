@@ -13,5 +13,7 @@ export const NAV_LINKS: NavLink[] = [
   { href: '/primes', label: 'nav.primes', icon: 'prime' },
   { href: '/mastery', label: 'nav.mastery', icon: 'mastery' },
   { href: '/helminth', label: 'nav.helminth', icon: 'helminth' },
-  { href: '/mods', label: 'nav.mods', icon: 'mods' }
+  { href: '/mods', label: 'nav.mods', icon: 'mods' },
+  { href: '/landing-craft', label: 'nav.landingCraft', icon: 'ship' },
+  { href: '/notes', label: 'nav.notes', icon: 'notes' }
 ];

@@ -397,3 +397,59 @@ export const MOD_GROUPS = [
     ])
   }
 ];
+
+/**
+ * Air Support ability each Landing Craft unlocks (https://wiki.warframe.com/w/Landing_Craft – Air Support table).
+ * Crafts missing here get a build warning; a craft in WFItems without components is simply "owned" (Liset, Skaut).
+ */
+export const LANDING_CRAFT_ABILITIES = {
+  Liset: {
+    name: 'Override',
+    description: {
+      cs: 'Ordis vyšle maják, který ruší lockdowny, resetuje alarmy a vypíná bezpečnostní kamery, dokud je aktivní.',
+      en: 'Ordis sends a beacon that disables lockdowns, resets alarms and disables security cameras while it is active.'
+    }
+  },
+  Mantis: {
+    name: 'Med-Tower',
+    description: {
+      cs: 'Ordis postaví Med Tower, která při každé aktivaci vyléčí 100 zdraví; kdokoli ze squadu ji může použít až 25×.',
+      en: 'Ordis deploys a Med Tower that heals 100 health per activation and can be used up to 25 times by anyone in the squad.'
+    }
+  },
+  Nightwave: {
+    name: 'Dreamers',
+    description: {
+      cs: 'Nora Night nasadí zařízení, které na 20 s uspí nepřátele do 10 m.',
+      en: 'Nora Night deploys a device that puts enemies within 10 m to sleep for 20 seconds.'
+    }
+  },
+  Parallax: {
+    name: 'Orokin Eye',
+    description: {
+      cs: 'Zvýrazní vzácné suroviny a ložiska, Ayatan poklady, Syndicate medailony a další v okruhu 150 m.',
+      en: 'Highlights rare resources and deposits, Ayatan Treasures, Syndicate Medallions and more within 150 m.'
+    }
+  },
+  Scimitar: {
+    name: 'Carpet Bomb',
+    description: {
+      cs: 'Ordis zahájí nálet – koberec bomb od tvé pozice k místu nasazení, každá za 250 Impact poškození.',
+      en: 'Ordis launches an air strike of carpet bombs from your position to the target point, each dealing 250 Impact damage.'
+    }
+  },
+  Skaut: {
+    name: 'Kahl Beacon',
+    description: {
+      cs: 'Ordis aktivuje maják Skautu a na 5 minut přivolá Kahla-175 s Grattlerem a dvěma spojenci.',
+      en: "Ordis activates the Skaut's beacon, summoning Kahl-175 with a Grattler and two allies for 5 minutes."
+    }
+  },
+  Xiphos: {
+    name: 'Sentry Gun',
+    description: {
+      cs: 'Ordis postaví střílnu, která pálí na nepřátele v okolí.',
+      en: 'Ordis spawns a sentry turret that fires on nearby enemies.'
+    }
+  }
+};

@@ -26,6 +26,8 @@
 | 🎖️ **Mastery** | Every masterable Codex item, by category |
 | 🧬 **Helminth** | Subsumed Warframes and the abilities they give you |
 | 💎 **Special mods** | Nightmare, Silver Grove Specters, Orokin Vault (Corrupted), Acolyte, Eidolon, Arbitration, Primed, Galvanized, Archon, Umbral, Amalgam |
+| 🚀 **Landing Craft** | Foundry parts of every Landing Craft and the Air Support ability each one unlocks |
+| 📝 **Notes** | A free notepad for anything the checklist does not cover, saved and synced like the rest |
 | ☁️ **Sync** | Sign in with **Discord** or e-mail; without an account everything is stored locally in the browser |
 | 🌗 **Settings** | Czech / English, light / dark theme (or follow the system) |
 | ℹ️ **Wiki** | Every item and mod links to its page on the Warframe wiki |
@@ -85,7 +87,7 @@ src/lib/
     ui/             atomic, domain-agnostic components
     tracker/        reusable tracker building blocks
     worldstate/ primes/ helminth/ mods/ account/ layout/
-src/routes/         pages (/, /primes, /mastery, /helminth, /mods, /account)
+src/routes/         pages (/, /primes, /mastery, /helminth, /mods, /landing-craft, /notes, /account)
 ```
 
 </details>

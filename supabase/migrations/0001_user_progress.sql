@@ -1,5 +1,5 @@
 -- Generic per-user progress store used by Warframe Checklist.
--- kind: prime_part | mastered | subsumed | mod ; item_key: stable slug from the WFItems data build.
+-- kind: prime_part | mastered | subsumed | mod (+ landing_part | note from 0003) ; item_key: stable slug from the WFItems data build.
 create table if not exists public.user_progress (
   user_id    uuid        not null default auth.uid() references auth.users (id) on delete cascade,
   kind       text        not null check (kind in ('prime_part', 'mastered', 'subsumed', 'mod')),

@@ -1,5 +1,5 @@
-/** Kind of tracked progress. New kinds need no DB migration (generic key/value table). */
-export type ProgressKind = 'prime_part' | 'mastered' | 'subsumed' | 'mod';
+/** Kind of tracked progress. A new kind must also be added to the `kind` check in the Supabase migrations. */
+export type ProgressKind = 'prime_part' | 'mastered' | 'subsumed' | 'mod' | 'landing_part' | 'note';
 
 export interface ProgressEntry {
   kind: ProgressKind;

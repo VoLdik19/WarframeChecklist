@@ -1,6 +1,6 @@
 import { asset } from '$app/paths';
 import { t } from '#lib/i18n/index.svelte.ts';
-import type { HelminthFrame, MasteryTab, ModGroup, PrimeTab } from '#lib/types/items.ts';
+import type { HelminthFrame, LandingCraft, MasteryTab, ModGroup, PrimeTab } from '#lib/types/items.ts';
 
 type Fetch = typeof fetch;
 type AssetPath = Parameters<typeof asset>[0];
@@ -29,6 +29,7 @@ class ItemDataRepository {
   primes = (fetchFn: Fetch) => this.load<PrimeTab[]>('primes', fetchFn);
   mastery = (fetchFn: Fetch) => this.load<MasteryTab[]>('mastery', fetchFn);
   helminth = (fetchFn: Fetch) => this.load<HelminthFrame[]>('helminth', fetchFn).then(normalizeHelminth);
+  landingCrafts = (fetchFn: Fetch) => this.load<LandingCraft[]>('landing-crafts', fetchFn);
   mods = (fetchFn: Fetch) => this.load<ModGroup[]>('mods', fetchFn).then(normalizeModGroups);
 }
 

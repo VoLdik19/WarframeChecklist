@@ -6,7 +6,7 @@ import Items from '@wfcd/items';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, MOD_GROUPS, resolveTab } from './data-config.mjs';
+import { HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, LANDING_CRAFT_ABILITIES, MOD_GROUPS, resolveTab } from './data-config.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'static/data');
@@ -189,6 +189,29 @@ function buildMods() {
   }).filter((g) => g.mods.length > 0);
 }
 
+/** Player Landing Crafts (WFItems type "Orbiter" under /Items/Ships/), with their Foundry parts and Air Support. */
+function buildLandingCrafts(items) {
+  const crafts = uniqueByName(items.filter((i) => i.type === 'Orbiter' && i.uniqueName?.startsWith('/Lotus/Types/Items/Ships/')));
+  for (const name of Object.keys(LANDING_CRAFT_ABILITIES))
+    if (!crafts.some((c) => c.name === name)) console.warn(`[landing-crafts] ${name} is not in WFItems`);
+  return crafts.sort(byName).map((craft) => {
+    const id = slug(craft.name);
+    const ability = LANDING_CRAFT_ABILITIES[craft.name] ?? null;
+    if (!ability) console.warn(`[landing-crafts] no Air Support ability for ${craft.name}`);
+    return {
+      id,
+      name: craft.name,
+      image: craft.imageName ?? null,
+      ability,
+      // Resources like Orokin Cell are not parts you collect.
+      parts: (craft.components ?? [])
+        .filter((c) => !/Orokin Cell/.test(c.name))
+        .sort((a, b) => Number(b.name === 'Blueprint') - Number(a.name === 'Blueprint'))
+        .map((c) => ({ id: `${id}/${slug(c.name)}`, name: c.name, image: c.imageName ?? null }))
+    };
+  });
+}
+
 function write(name, data) {
   writeFileSync(resolve(outDir, `${name}.json`), JSON.stringify(data));
   const count = Array.isArray(data) ? data.length : Object.keys(data).length;
@@ -203,4 +226,5 @@ write('primes', buildPrimes(items));
 write('mastery', buildMastery(items));
 write('helminth', buildHelminth(items));
 write('mods', buildMods());
+write('landing-crafts', buildLandingCrafts(items));
 write('meta', { generatedAt: new Date().toISOString() });

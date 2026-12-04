@@ -83,5 +83,21 @@ export interface ModGroup {
   mods: ModEntry[];
 }
 
+export interface LandingCraftPart {
+  id: string;
+  name: string;
+  image: string | null;
+}
+
+export interface LandingCraft {
+  id: string;
+  name: string;
+  image: string | null;
+  /** Air Support ability the craft unlocks; null when not curated yet. */
+  ability: { name: string; description: LocalizedText } | null;
+  /** Foundry parts; empty for crafts you simply own (Liset, Skaut). */
+  parts: LandingCraftPart[];
+}
+
 export type PrimeTab = TabDefinition<PrimeItem>;
 export type MasteryTab = TabDefinition<MasteryItem>;

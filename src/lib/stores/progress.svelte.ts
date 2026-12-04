@@ -45,6 +45,11 @@ class ProgressStore {
     return this.entries.get(progressId(kind, key))?.meta ?? null;
   }
 
+  /** All stored entries of one kind (e.g. every note). */
+  entriesOf(kind: ProgressKind): ProgressEntry[] {
+    return [...this.entries.values()].filter((e) => e.kind === kind);
+  }
+
   /** Number of keys of `kind` (optionally limited to `keys`) that are present. */
   countOf(kind: ProgressKind, keys: string[]): number {
     return keys.reduce((n, key) => n + (this.has(kind, key) ? 1 : 0), 0);
