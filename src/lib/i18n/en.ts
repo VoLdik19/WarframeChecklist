@@ -133,6 +133,14 @@ export const en: Record<MessageKey, string> = {
   'mods.search': 'Search mods…',
   'mods.noMatch': 'No mods match the filter.',
 
+  'backup.title': 'Backup',
+  'backup.description': 'Download everything you have checked, notes included, as a file. Handy when moving to another browser or device without an account.',
+  'backup.download': 'Download backup',
+  'backup.upload': 'Upload backup',
+  'backup.uploadHint': 'Uploading never deletes or overwrites anything – it only adds what is missing.',
+  'backup.imported': 'Added {count} entries from the backup.',
+  'backup.nothingNew': 'The backup has nothing new.',
+  'backup.invalid': 'This is not a Warframe Checklist backup.',
   'account.title': 'Account & settings',
   'account.description':
     'Without signing in, progress is stored in this browser only. After signing in it is saved to Supabase and local records are uploaded to your account automatically.',

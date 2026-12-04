@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BackupCard from '#lib/components/account/BackupCard.svelte';
   import LoginOptions from '#lib/components/account/LoginOptions.svelte';
   import SettingsCard from '#lib/components/account/SettingsCard.svelte';
   import UserSummary from '#lib/components/account/UserSummary.svelte';
@@ -40,4 +41,6 @@
     <p class="mt-1 text-xs text-slate-500">{t('account.status', { status: t(STATUS_TEXT[progress.status]) })}</p>
     {#if progress.error}<p class="mt-2 text-sm text-rose-300" role="alert">{progress.error}</p>{/if}
   </Card>
+
+  <BackupCard />
 </div>

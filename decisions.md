@@ -303,3 +303,12 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   Šance / cena / odznak je vpravo na řádku s názvem (na úzkých dlaždicích se zalomí pod něj, zarovnaná vpravo);
   Primed mody od Bara mají pevné 3 řádky (název, cena, poslední návštěva). Dlaždice v řádku mřížky mají stejnou výšku.
   Zaškrtnutý mod už nemá zelený název – stav ukazuje zelený rámeček a zatržítko.
+
+## Úpravy 26. kolo – dokončené skupiny modů dole
+- Skupina, ve které máš zaškrtnuté všechny mody, se přesune na konec seznamu (i v odkazech nahoře); ostatní si drží
+  pořadí. S filtrem „Chybí“ dokončené skupiny dál úplně mizí.
+- Supabase SDK (~220 kB) se stahuje jen tomu, kdo může být přihlášený (uložená session `sb-…` v localStorage nebo
+  návrat z přihlašovacího odkazu v URL), jinak až po kliknutí na přihlášení. Nepřihlášení návštěvníci ho nestahují.
+- Záloha na stránce Účet: „Stáhnout zálohu“ uloží celý postup včetně zápisků jako JSON, „Nahrát zálohu“ jen doplní,
+  co chybí (nic nesmaže ani nepřepíše; zápisek s jiným textem přidá jako novou stránku – stejná logika jako při
+  přihlášení). Soubor bez `app: "warframe-checklist"` se odmítne, neznámé druhy záznamů se přeskočí.

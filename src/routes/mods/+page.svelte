@@ -18,8 +18,16 @@
 
   const owns = (mod: ModEntry) => progress.has('mod', mod.id);
   const overall = $derived(modsCompletion(data.groups));
-  /** With the "Missing" filter, groups you have completely collected disappear (heading and nav link too). */
-  const shownGroups = $derived(filter === 'missing' ? data.groups.filter((g) => !g.mods.every(owns)) : data.groups);
+  const complete = (group: (typeof data.groups)[number]) => group.mods.every(owns);
+  /**
+   * Groups you have completely collected move to the end of the list (nav links too), keeping their order;
+   * with the "Missing" filter they disappear altogether.
+   */
+  const shownGroups = $derived(
+    filter === 'missing'
+      ? data.groups.filter((g) => !complete(g))
+      : [...data.groups.filter((g) => !complete(g)), ...data.groups.filter(complete)]
+  );
 </script>
 
 <PageHeader title={t('mods.title')} description={t('mods.description')} />

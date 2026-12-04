@@ -140,6 +140,14 @@ export const cs = {
   'mods.noMatch': 'Žádné mody neodpovídají filtru.',
 
   // account & settings
+  'backup.title': 'Záloha',
+  'backup.description': 'Stáhni si všechno, co máš zaškrtnuté, včetně zápisků, jako soubor. Hodí se při přechodu na jiný prohlížeč nebo zařízení bez účtu.',
+  'backup.download': 'Stáhnout zálohu',
+  'backup.upload': 'Nahrát zálohu',
+  'backup.uploadHint': 'Nahrání nic nesmaže ani nepřepíše – jen doplní, co chybí.',
+  'backup.imported': 'Ze zálohy doplněno záznamů: {count}.',
+  'backup.nothingNew': 'Záloha neobsahuje nic nového.',
+  'backup.invalid': 'Tohle není záloha Warframe Checklistu.',
   'account.title': 'Účet a nastavení',
   'account.description':
     'Bez přihlášení se progress ukládá jen do tohoto prohlížeče. Po přihlášení se uloží do Supabase a lokální záznamy se automaticky nahrají do účtu.',

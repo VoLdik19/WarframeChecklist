@@ -29,6 +29,12 @@ export class LocalProgressRepository implements ProgressRepository {
     this.write(data);
   }
 
+  async saveMany(entries: ProgressEntry[]) {
+    const data = this.read();
+    for (const entry of entries) data[progressId(entry.kind, entry.key)] = entry;
+    this.write(data);
+  }
+
   async remove(kind: ProgressKind, key: string) {
     const data = this.read();
     delete data[progressId(kind, key)];

@@ -6,10 +6,10 @@ import type { ProgressRepository } from './ProgressRepository';
 import { SupabaseProgressRepository } from './SupabaseProgressRepository';
 
 /**
- * Local entries to upload on sign-in: keys the account does not have yet. A note whose key the account already has
+ * Entries to add on sign-in (or from a backup): keys the account does not have yet. A note whose key the account already has
  * but with different text is kept as a new note (text must never be lost); for checkmarks either copy means the same.
  */
-function entriesToUpload(localEntries: ProgressEntry[], remoteEntries: ProgressEntry[]): ProgressEntry[] {
+export function entriesToUpload(localEntries: ProgressEntry[], remoteEntries: ProgressEntry[]): ProgressEntry[] {
   const remote = new Map(remoteEntries.map((e) => [progressId(e.kind, e.key), e]));
   const now = Date.now();
   return localEntries.flatMap((entry, i) => {
@@ -28,7 +28,8 @@ function entriesToUpload(localEntries: ProgressEntry[], remoteEntries: ProgressE
  */
 export async function resolveProgressRepository(user: User | null): Promise<ProgressRepository> {
   const local = new LocalProgressRepository();
-  const clientPromise = getSupabase();
+  // Signed out: don't touch getSupabase(), it would download the SDK for nothing.
+  const clientPromise = user ? getSupabase() : null;
   if (!user || !clientPromise) return local;
   const client = await clientPromise;
 

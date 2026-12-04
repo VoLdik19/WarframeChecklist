@@ -50,6 +50,21 @@ class ProgressStore {
     return [...this.entries.values()].filter((e) => e.kind === kind);
   }
 
+  /** Every stored entry (for the backup file). */
+  all(): ProgressEntry[] {
+    return [...this.entries.values()];
+  }
+
+  /** Adds entries in one write (backup import); the caller decides what to add. */
+  async addMany(added: ProgressEntry[]) {
+    const previous = added.map((e) => [progressId(e.kind, e.key), this.entries.get(progressId(e.kind, e.key))] as const);
+    for (const entry of added) this.entries.set(progressId(entry.kind, entry.key), entry);
+    await this.persist(
+      () => this.repository.saveMany(added),
+      () => previous.forEach(([id, old]) => (old ? this.entries.set(id, old) : this.entries.delete(id)))
+    );
+  }
+
   /** Number of keys of `kind` (optionally limited to `keys`) that are present. */
   countOf(kind: ProgressKind, keys: string[]): number {
     return keys.reduce((n, key) => n + (this.has(kind, key) ? 1 : 0), 0);

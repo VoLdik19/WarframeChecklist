@@ -1,5 +1,6 @@
 /** Kind of tracked progress. A new kind must also be added to the `kind` check in the Supabase migrations. */
-export type ProgressKind = 'prime_part' | 'mastered' | 'subsumed' | 'mod' | 'landing_part' | 'note';
+export const PROGRESS_KINDS = ['prime_part', 'mastered', 'subsumed', 'mod', 'landing_part', 'note'] as const;
+export type ProgressKind = (typeof PROGRESS_KINDS)[number];
 
 export interface ProgressEntry {
   kind: ProgressKind;

@@ -7,5 +7,7 @@ export interface ProgressRepository {
   readonly label: MessageKey;
   loadAll(): Promise<ProgressEntry[]>;
   save(entry: ProgressEntry): Promise<void>;
+  /** Saves several entries in one go (backup import). */
+  saveMany(entries: ProgressEntry[]): Promise<void>;
   remove(kind: ProgressKind, key: string): Promise<void>;
 }
