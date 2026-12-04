@@ -238,6 +238,8 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   Každý zápisek je položka progresu (`kind: note`, klíč = id zápisku, text a čas vytvoření v `meta`), takže se
   synchronizuje s účtem stejně jako checklist; i prázdný zápisek zůstává uložený. Ukládá se 0,7 s po psaní,
   při opuštění pole, přepnutí záložky a zavření stránky. První zápisek má id `main`.
+- Při přihlášení se lokální zápisek, jehož id už účet má, ale s jiným textem, nahraje jako nová strana –
+  dřív se přeskočil a s vymazáním lokální kopie se text ztratil.
 - Nové druhy progresu `landing_part` a `note` vyžadují migraci `0003_more_kinds.sql` (tabulka má check na `kind`).
 - Hlavička se 7 odkazy: text loga se mezi 768–1023 px skryje (zůstane znak), ikony menu a jméno u účtu jsou vidět
   až od 1280 px. Spodní lišta na mobilu má 7 sloupců s menším písmem.
