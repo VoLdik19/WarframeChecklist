@@ -312,3 +312,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Záloha na stránce Účet: „Stáhnout zálohu“ uloží celý postup včetně zápisků jako JSON, „Nahrát zálohu“ jen doplní,
   co chybí (nic nesmaže ani nepřepíše; zápisek s jiným textem přidá jako novou stránku – stejná logika jako při
   přihlášení). Soubor bez `app: "warframe-checklist"` se odmítne, neznámé druhy záznamů se přeskočí.
+
+## Úpravy 27. kolo – Přehled jako rozcestník
+- Karty postupu: Prime sety, Mastery, Helminth, Mody a nově Landing Craft (postavené lodě). Každá ukazuje procenta,
+  kolik zbývá a celá karta vede na danou záložku rovnou s filtrem „Chybí“ (`?filter=missing`; čte ho
+  `TrackerToolbar` až v prohlížeči, stránky jsou prerenderované). Hotová kategorie je zelená a vede bez filtru.
+- „Nejblíž dokončení“: rozdělaná, nedokončená skupina s nejvyšším podílem hotového (při shodě ta, kde zbývá méně) –
+  skupiny modů, kategorie Prime parts a Mastery, Helminth, Landing Craft. Odkaz na skupinu modů ji i rozbalí.

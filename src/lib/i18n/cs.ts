@@ -52,6 +52,11 @@ export const cs = {
   'overview.mastered': 'Masterováno',
   'overview.subsumed': 'Subsumnuto (Helminth)',
   'overview.mods': 'Speciální mody',
+  'overview.landing': 'Postavené Landing Crafty',
+  'overview.remaining': 'zbývá {count}',
+  'overview.showMissing': 'Chybějící',
+  'overview.complete': 'Hotovo',
+  'overview.closest': 'Nejblíž dokončení:',
 
   'cycle.nextIn': '{state} za',
   'cycle.changeIn': 'Změna za',

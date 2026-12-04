@@ -18,6 +18,13 @@ export const COMPLETION_FILTERS: { value: CompletionFilter; label: MessageKey }[
   { value: 'done', label: 'common.done' }
 ];
 
+/** `?filter=missing` in the URL (links from the overview); read in the browser only, pages are prerendered. */
+export function filterFromUrl(): CompletionFilter | null {
+  if (typeof location === 'undefined') return null;
+  const value = new URLSearchParams(location.search).get('filter');
+  return COMPLETION_FILTERS.find((f) => f.value === value)?.value ?? null;
+}
+
 export function passesFilter(filter: CompletionFilter, done: boolean): boolean {
   return filter === 'all' || (filter === 'done') === done;
 }

@@ -50,6 +50,11 @@ export const en: Record<MessageKey, string> = {
   'overview.mastered': 'Mastered',
   'overview.subsumed': 'Subsumed (Helminth)',
   'overview.mods': 'Special mods',
+  'overview.landing': 'Landing Crafts built',
+  'overview.remaining': '{count} left',
+  'overview.showMissing': 'Missing',
+  'overview.complete': 'Complete',
+  'overview.closest': 'Closest to done:',
 
   'cycle.nextIn': '{state} in',
   'cycle.changeIn': 'Changes in',

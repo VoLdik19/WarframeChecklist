@@ -3,6 +3,8 @@
   import TrackerGrid from '#lib/components/tracker/TrackerGrid.svelte';
   import Collapsible from '#lib/components/ui/Collapsible.svelte';
   import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
+  import { untrack } from 'svelte';
+  import { collapsed } from '#lib/stores/collapsed.svelte.ts';
   import { progress } from '#lib/stores/progress.svelte.ts';
   import type { ModEntry, ModGroup } from '#lib/types/items.ts';
   import { completion } from '#lib/utils/progress.ts';
@@ -19,6 +21,14 @@
   }
 
   let { group, visible, searching = false }: Props = $props();
+
+  // Opened from a link to this group (overview "closest to done"): unfold it if it was collapsed.
+  $effect(() => {
+    if (location.hash !== `#${group.id}`) return;
+    untrack(() => {
+      if (collapsed.isCollapsed(`mods:${group.id}`)) collapsed.toggle(`mods:${group.id}`);
+    });
+  });
 
   const stats = $derived(completion(progress.countOf('mod', group.mods.map((m) => m.id)), group.mods.length));
 
