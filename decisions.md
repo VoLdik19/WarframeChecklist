@@ -287,3 +287,19 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   (pořadí v `MOD_GROUPS`).
 - S filtrem **Chybí** zmizí skupina, kterou máš celou posbíranou (nadpis i odkaz v rychlé navigaci).
   S filtrem Vše/Hotovo se zobrazuje dál.
+
+## Úpravy 25. kolo – poslední návštěva Bara u Primed modů
+- Ceny a datum poslední návštěvy se berou z wiki modulu `Module:Baro/data` při každém buildu (`scripts/baro.mjs`):
+  poslední datum z `OfferingDates` (cross-platform) a `PcOfferingDates`. Když wiki není dostupná, použije se
+  `scripts/baro-snapshot.json` (commitnutý; `npm run data` ho obnoví). Natvrdo zapsaný ceník v data-config zmizel.
+- Aktualizace: build běží po každém pushi, v pondělí (nová herní data) a nově i v sobotu, aby se po páteční návštěvě
+  Bara datum projevilo ještě během ní. Závisí to i na tom, kdy wiki editoři modul doplní.
+- Dlaždice Primed modu: řádek 1 název, řádek 2 cena (d žlutě, c modře, případně typ jako Shotgun),
+  řádek 3 „Naposledy u Bara …“.
+- Rarita ani druh modu (Shotgun, Melee…) se u dlaždic už nevypisují nikde. Rarita je vidět jen jako barva názvu
+  jako ve hře: Common bronzová, Uncommon stříbrná, Rare zlatá, Legendary fialová; navíc vlastní „rarity“ Galvanized (šedá)
+  a Archon (červená) podle začátku názvu – ve hře jsou to Rare / Legendary. Druh určuje sekce, ve které mod je.
+  Nad seznamem je legenda „Barva názvu = rarita: Common Uncommon Rare Legendary“ v těch barvách.
+  Šance / cena / odznak je vpravo na řádku s názvem (na úzkých dlaždicích se zalomí pod něj, zarovnaná vpravo);
+  Primed mody od Bara mají pevné 3 řádky (název, cena, poslední návštěva). Dlaždice v řádku mřížky mají stejnou výšku.
+  Zaškrtnutý mod už nemá zelený název – stav ukazuje zelený rámeček a zatržítko.

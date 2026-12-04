@@ -6,6 +6,7 @@ import Items from '@wfcd/items';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadBaroData } from './baro.mjs';
 import { HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, LANDING_CRAFT_ABILITIES, MOD_GROUPS, resolveTab } from './data-config.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -174,11 +175,11 @@ function modChances(mod, manual, dropsFrom) {
 
 const maxChance = (entry) => Math.max(0, ...entry.chances.map((c) => c.percent));
 
-function buildMods() {
+function buildMods(baroData) {
   const mods = uniqueByName(new Items({ category: ['Mods'] }).filter((m) => m.name && !/Riven/.test(m.type ?? '')));
-  return MOD_GROUPS.map(({ match, sections = [], sectionOf, chanceOf, noteOf, dropsFromOf, note = null, dropsFrom = null, baroPrices = {}, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
+  return MOD_GROUPS.map(({ match, sections = [], sectionOf, chanceOf, noteOf, dropsFromOf, note = null, dropsFrom = null, baro = false, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
     // WFItems and the wiki differ in capitalisation ("Bane Of" / "Bane of").
-    const baroByName = new Map(Object.entries(baroPrices).map(([name, price]) => [name.toLowerCase(), price]));
+    const baroByName = new Map(baro ? Object.entries(baroData).map(([name, info]) => [name.toLowerCase(), info]) : []);
     const baroOf = (mod) => baroByName.get(mod.name.toLowerCase()) ?? null;
     const sectionIndex = (id) => {
       const i = sections.findIndex((s) => s.id === id);
@@ -192,7 +193,7 @@ function buildMods() {
       type: m.type ?? '',
       section: sectionOf ? sectionOf(m) : null,
       chances: modChances(m, chanceOf?.(m) ?? null, dropsFromOf?.(m) ?? dropsFrom),
-      baro: baroOf(m) ? { ducats: baroOf(m)[0], credits: baroOf(m)[1] } : null,
+      baro: baroOf(m),
       note: baroOf(m) ? null : (noteOf?.(m) ?? note)
     }));
     for (const e of entries) if (sectionOf && !sections.some((s) => s.id === e.section)) console.warn(`[mods] ${group.id}: "${e.name}" has no section`);
@@ -248,6 +249,6 @@ console.log('Building local WFItems data bundle…');
 write('primes', buildPrimes(items));
 write('mastery', buildMastery(items));
 write('helminth', buildHelminth(items));
-write('mods', buildMods());
+write('mods', buildMods(await loadBaroData()));
 write('landing-crafts', buildLandingCrafts(items));
 write('meta', { generatedAt: new Date().toISOString() });

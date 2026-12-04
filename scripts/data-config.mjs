@@ -198,79 +198,9 @@ const bySource = (sections) => {
 const flat = (names) => ({ match: named(names), expected: names.length });
 
 /**
- * Baro Ki'Teer prices of Primed mods: [ducats, credits]. Source: wiki data module
- * https://wiki.warframe.com/w/Module:Baro/data (DucatCost / CreditCost). Prices are fixed per item.
- * Mods missing here are not sold by Baro (Daily Tribute rewards).
- */
-const PRIMED_BARO_PRICES = {
-  'Primed Ammo Chain': [390, 210000],
-  'Primed Ammo Stock': [280, 200000],
-  'Primed Animal Instinct': [300, 200000],
-  'Primed Bane of Corpus': [400, 140000],
-  'Primed Bane of Grineer': [400, 140000],
-  'Primed Bane of Infested': [400, 140000],
-  'Primed Bane of Orokin': [400, 140000],
-  'Primed Bane of The Murmur': [375, 130000],
-  'Primed Charged Shell': [350, 200000],
-  'Primed Chilling Grasp': [350, 125000],
-  'Primed Cleanse Corpus': [350, 140000],
-  'Primed Cleanse Grineer': [350, 140000],
-  'Primed Cleanse Infested': [350, 140000],
-  'Primed Cleanse Orokin': [350, 140000],
-  'Primed Cleanse The Murmur': [375, 130000],
-  'Primed Combustion Rounds': [390, 210000],
-  'Primed Continuity': [350, 100000],
-  'Primed Convulsion': [350, 175000],
-  'Primed Counterbalance': [300, 220000],
-  'Primed Cryo Rounds': [350, 110000],
-  'Primed Deadly Efficiency': [375, 300000],
-  'Primed Dual Rounds': [400, 250000],
-  'Primed Expel Corpus': [350, 140000],
-  'Primed Expel Grineer': [350, 140000],
-  'Primed Expel Infested': [350, 140000],
-  'Primed Expel Orokin': [350, 140000],
-  'Primed Expel The Murmur': [375, 130000],
-  'Primed Fast Hands': [375, 120000],
-  'Primed Fever Strike': [350, 200000],
-  'Primed Firestorm': [350, 175000],
-  'Primed Flow': [350, 110000],
-  'Primed Fulmination': [350, 175000],
-  'Primed Heated Charge': [350, 175000],
-  'Primed Heavy Trauma': [350, 100000],
-  'Primed Magazine Warp': [280, 200000],
-  'Primed Morphic Transformer': [350, 150000],
-  'Primed Pack Leader': [300, 200000],
-  'Primed Pistol Ammo Mutation': [400, 140000],
-  'Primed Pistol Gambit': [400, 220000],
-  'Primed Point Blank': [300, 110000],
-  'Primed Polar Magazine': [390, 210000],
-  'Primed Pressure Point': [385, 300000],
-  'Primed Quickdraw': [375, 120000],
-  'Primed Ravage': [280, 100000],
-  'Primed Reach': [300, 220000],
-  'Primed Redirection': [350, 225000],
-  'Primed Regen': [300, 220000],
-  'Primed Rifle Ammo Mutation': [400, 140000],
-  'Primed Rubedo-Lined Barrel': [350, 175000],
-  'Primed Shotgun Ammo Mutation': [400, 140000],
-  'Primed Slip Magazine': [280, 200000],
-  'Primed Smite Corpus': [350, 140000],
-  'Primed Smite Grineer': [350, 140000],
-  'Primed Smite Infested': [350, 140000],
-  'Primed Smite Orokin': [350, 140000],
-  'Primed Smite The Murmur': [375, 130000],
-  'Primed Sniper Ammo Mutation': [400, 140000],
-  'Primed Stabilizer': [300, 220000],
-  'Primed Steady Hands': [300, 220000],
-  'Primed Tactical Pump': [300, 140000],
-  'Primed Target Cracker': [400, 150000],
-  'Primed Venomous Clip': [390, 210000]
-};
-
-/**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
  * Each group: id, label, description (texts as { cs, en }, or a plain string for game terms), collapsibleSections?, sectionLayout? ('columns' default | 'stacked'),
- * note? (shown on every mod without a chance/price), baroPrices? ({ name: [ducats, credits] }), dropsFrom? (RegExp – drop chances from WFItems drop locations)
+ * note? (shown on every mod without a chance/price), baro? (true = Baro Ki'Teer price + last visit from scripts/baro.mjs), dropsFrom? (RegExp – drop chances from WFItems drop locations)
  * + { match, sections?, sectionOf?, chanceOf?, noteOf?, dropsFromOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
@@ -461,8 +391,9 @@ export const MOD_GROUPS = [
     description: { cs: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.", en: "Upgraded versions of common mods, mostly from Baro Ki'Teer." },
     // Too many mods per type for columns – sub-groups are stacked, each in a multi-column grid.
     sectionLayout: 'stacked',
-    baroPrices: PRIMED_BARO_PRICES,
-    // Not sold by Baro: https://wiki.warframe.com/w/Primed_Mods – Acquisition
+    // Price and last visit from the wiki Baro data module (scripts/baro.mjs).
+    baro: true,
+    // Mods Baro does not sell: https://wiki.warframe.com/w/Primed_Mods – Acquisition
     note: 'Daily Tribute',
     ...byType([
       'Primed Continuity', 'Primed Flow', 'Primed Redirection', 'Primed Sure Footed', 'Primed Vigor',

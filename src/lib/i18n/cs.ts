@@ -130,9 +130,11 @@ export const cs = {
   'helminth.search': 'Hledat warframe nebo schopnost…',
 
   // mods
+  'mods.lastBaroVisit': 'Naposledy u Bara {date}',
   'mods.title': 'Speciální mody',
   'mods.description': 'Mody, které nepadají běžně – podle seznamů na Warframe wiki. Zaškrtni, co už máš.',
   'mods.owned': 'Vlastněné speciální mody',
+  'mods.rarityLegend': 'Barva názvu = rarita',
   'mods.groupsLabel': 'Skupiny modů',
   'mods.search': 'Hledat mod…',
   'mods.noMatch': 'Žádné mody neodpovídají filtru.',

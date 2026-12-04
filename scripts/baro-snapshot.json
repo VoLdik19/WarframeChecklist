@@ -1,0 +1,317 @@
+{
+ "Primed Ammo Chain": {
+  "ducats": 390,
+  "credits": 210000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Ammo Stock": {
+  "ducats": 280,
+  "credits": 200000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Animal Instinct": {
+  "ducats": 300,
+  "credits": 200000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Bane of Corpus": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Bane of Grineer": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Bane of Infested": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Bane of Orokin": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2025-11-28"
+ },
+ "Primed Bane of The Murmur": {
+  "ducats": 375,
+  "credits": 130000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Chamber": {
+  "ducats": 2995,
+  "credits": 1000000,
+  "lastVisit": "2022-06-17"
+ },
+ "Primed Charged Shell": {
+  "ducats": 350,
+  "credits": 200000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Chilling Grasp": {
+  "ducats": 350,
+  "credits": 125000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Cleanse Corpus": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Cleanse Grineer": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Cleanse Infested": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Cleanse Orokin": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Cleanse The Murmur": {
+  "ducats": 375,
+  "credits": 130000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Combustion Rounds": {
+  "ducats": 390,
+  "credits": 210000,
+  "lastVisit": "2026-10-30"
+ },
+ "Primed Continuity": {
+  "ducats": 350,
+  "credits": 100000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Convulsion": {
+  "ducats": 350,
+  "credits": 175000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Counterbalance": {
+  "ducats": 300,
+  "credits": 220000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Cryo Rounds": {
+  "ducats": 350,
+  "credits": 110000,
+  "lastVisit": "2026-10-02"
+ },
+ "Primed Deadly Efficiency": {
+  "ducats": 375,
+  "credits": 300000,
+  "lastVisit": "2026-10-02"
+ },
+ "Primed Dual Rounds": {
+  "ducats": 400,
+  "credits": 250000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Expel Corpus": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-09-04"
+ },
+ "Primed Expel Grineer": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Expel Infested": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Expel Orokin": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Expel The Murmur": {
+  "ducats": 375,
+  "credits": 130000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Fast Hands": {
+  "ducats": 375,
+  "credits": 120000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Fever Strike": {
+  "ducats": 350,
+  "credits": 200000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Firestorm": {
+  "ducats": 350,
+  "credits": 175000,
+  "lastVisit": "2026-10-30"
+ },
+ "Primed Flow": {
+  "ducats": 350,
+  "credits": 110000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Fulmination": {
+  "ducats": 350,
+  "credits": 175000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Heated Charge": {
+  "ducats": 350,
+  "credits": 175000,
+  "lastVisit": "2026-09-04"
+ },
+ "Primed Heavy Trauma": {
+  "ducats": 350,
+  "credits": 100000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Magazine Warp": {
+  "ducats": 280,
+  "credits": 200000,
+  "lastVisit": "2026-09-04"
+ },
+ "Primed Morphic Transformer": {
+  "ducats": 350,
+  "credits": 150000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Pack Leader": {
+  "ducats": 300,
+  "credits": 200000,
+  "lastVisit": "2026-10-30"
+ },
+ "Primed Pistol Ammo Mutation": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Pistol Gambit": {
+  "ducats": 400,
+  "credits": 220000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Point Blank": {
+  "ducats": 300,
+  "credits": 110000,
+  "lastVisit": "2026-10-23"
+ },
+ "Primed Polar Magazine": {
+  "ducats": 390,
+  "credits": 210000,
+  "lastVisit": "2026-08-21"
+ },
+ "Primed Pressure Point": {
+  "ducats": 385,
+  "credits": 300000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Quickdraw": {
+  "ducats": 375,
+  "credits": 120000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Ravage": {
+  "ducats": 280,
+  "credits": 100000,
+  "lastVisit": "2026-10-02"
+ },
+ "Primed Reach": {
+  "ducats": 300,
+  "credits": 220000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Redirection": {
+  "ducats": 350,
+  "credits": 225000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Regen": {
+  "ducats": 300,
+  "credits": 220000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Rifle Ammo Mutation": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-10-16"
+ },
+ "Primed Rubedo-Lined Barrel": {
+  "ducats": 350,
+  "credits": 175000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Shotgun Ammo Mutation": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Slip Magazine": {
+  "ducats": 280,
+  "credits": 200000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Smite Corpus": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-11-06"
+ },
+ "Primed Smite Grineer": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-09-18"
+ },
+ "Primed Smite Infested": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Smite Orokin": {
+  "ducats": 350,
+  "credits": 140000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Smite The Murmur": {
+  "ducats": 375,
+  "credits": 130000,
+  "lastVisit": "2026-10-02"
+ },
+ "Primed Sniper Ammo Mutation": {
+  "ducats": 400,
+  "credits": 140000,
+  "lastVisit": "2026-11-27"
+ },
+ "Primed Stabilizer": {
+  "ducats": 300,
+  "credits": 220000,
+  "lastVisit": "2026-10-30"
+ },
+ "Primed Steady Hands": {
+  "ducats": 300,
+  "credits": 220000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Tactical Pump": {
+  "ducats": 300,
+  "credits": 140000,
+  "lastVisit": "2026-08-21"
+ },
+ "Primed Target Cracker": {
+  "ducats": 400,
+  "credits": 150000,
+  "lastVisit": "2026-11-13"
+ },
+ "Primed Venomous Clip": {
+  "ducats": 390,
+  "credits": 210000,
+  "lastVisit": "2026-10-30"
+ }
+}

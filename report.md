@@ -74,3 +74,4 @@
 - **Landing Craft**: rozdělení na lodě ze součástek a bez součástek, kompaktnější karty.
 - **Mody**: drop šance i u Corrupted, Eidolon, Arbitration (podle rotace) a Ropalolysta; ceny u Arbitration Honors, Galvanized a Archon modů; body u Thermia Fractures.
 - **Mody**: bez zastaralých Acolyte a Umbral skupin; Primed mody s cenou u Bara (d/c); typ modu jen když neopakuje sekci.
+- **Primed mody**: datum poslední návštěvy Bara (z wiki, aktualizuje se při každém buildu), přehlednější dlaždice.

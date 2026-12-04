@@ -62,7 +62,7 @@ export interface ModEntry {
   /** Drop chances in percent; `label` is the rotation (Arbitrations), null for a single chance. Empty = none known. */
   chances: { label: string | null; percent: number }[];
   /** Baro Ki'Teer price (fixed per item). */
-  baro: { ducats: number; credits: number } | null;
+  baro: { ducats: number; credits: number; lastVisit: string | null } | null;
   /** Price or condition instead of a chance, e.g. "20 Vitus Essence", "40 Stock", "25 points". */
   note: LocalizedText | string | null;
 }

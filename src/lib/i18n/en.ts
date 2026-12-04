@@ -124,9 +124,11 @@ export const en: Record<MessageKey, string> = {
   'helminth.pickAbility': 'Pick the ability',
   'helminth.search': 'Search warframe or ability…',
 
+  'mods.lastBaroVisit': 'Last sold by Baro {date}',
   'mods.title': 'Special mods',
   'mods.description': 'Mods that do not drop normally – based on the lists on the Warframe wiki. Tick what you own.',
   'mods.owned': 'Special mods owned',
+  'mods.rarityLegend': 'Name colour = rarity',
   'mods.groupsLabel': 'Mod groups',
   'mods.search': 'Search mods…',
   'mods.noMatch': 'No mods match the filter.',

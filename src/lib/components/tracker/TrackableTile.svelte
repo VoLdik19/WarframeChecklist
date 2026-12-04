@@ -10,15 +10,19 @@
     checked: boolean;
     onToggle: () => void;
     subtitle?: Snippet;
+    /** Short value shown right of the name (e.g. drop chance); it wraps under the name when the tile is narrow. */
+    aside?: Snippet;
     /** Custom picture instead of an item image (e.g. an icon). */
     media?: Snippet;
     /** Smaller paddings/text so more tiles fit (used for mods). */
     compact?: boolean;
     /** Wiki page to link with a small "i" next to the name; omit for no link. */
     wikiName?: string;
+    /** Text colour class for the name (e.g. mod rarity); by default it turns green when checked. */
+    nameColor?: string;
   }
 
-  let { name, image, checked, onToggle, subtitle, media, compact = false, wikiName }: Props = $props();
+  let { name, image, checked, onToggle, subtitle, aside, media, compact = false, wikiName, nameColor }: Props = $props();
 </script>
 
 <!--
@@ -27,7 +31,7 @@
 -->
 <div
   class="relative flex w-full items-center text-left transition has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-gold-500 {compact
-    ? 'gap-2 rounded-lg border px-2.5 py-1.5'
+    ? 'h-full gap-2 rounded-lg border px-2.5 py-2'
     : 'gap-3 rounded-xl border p-2'} {checked
     ? 'border-emerald-500/50 bg-emerald-500/10'
     : 'border-void-700 bg-void-900/80 hover:border-gold-500/50'}"
@@ -47,11 +51,19 @@
     <span class="pointer-events-none relative"><ItemImage {image} alt={name} dimmed={!checked} /></span>
   {/if}
   <span class="pointer-events-none relative min-w-0 flex-1">
-    <span
-      class="block font-medium {compact ? 'text-[13px] leading-tight break-words' : 'truncate text-sm'} {checked
-        ? 'text-emerald-200'
-        : 'text-slate-200'}">{name}</span
-    >
+    {#if aside}
+      <span class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span class="mr-auto min-w-0 font-medium {compact ? 'text-[13px] leading-tight break-words' : 'text-sm'} {nameColor ??
+            (checked ? 'text-emerald-200' : 'text-slate-200')}">{name}</span
+        >
+        <span class="ml-auto shrink-0">{@render aside()}</span>
+      </span>
+    {:else}
+      <span
+        class="block font-medium {compact ? 'text-[13px] leading-tight break-words' : 'truncate text-sm'} {nameColor ??
+          (checked ? 'text-emerald-200' : 'text-slate-200')}">{name}</span
+      >
+    {/if}
     {@render subtitle?.()}
   </span>
   {#if wikiName}<InfoLink name={wikiName} class="relative" />{/if}

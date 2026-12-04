@@ -44,7 +44,7 @@ function normalizeModGroups(groups: ModGroup[]): ModGroup[] {
       ...m,
       section: m.section ?? null,
       chances: m.chances ?? (chance != null ? [{ label: null, percent: chance }] : []),
-      baro: m.baro ?? null,
+      baro: m.baro ? { ...m.baro, lastVisit: m.baro.lastVisit ?? null } : null,
       note: m.note ?? null
     }))
   }));

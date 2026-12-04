@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild weekly so the WFItems data bundle stays current with new game content.
+  # Rebuild so the data bundle stays current: Monday for new game content (WFItems), Saturday so the
+  # Baro Ki'Teer "last visit" dates (wiki) update while he is still there (he arrives on Friday).
   schedule:
-    - cron: '0 4 * * 1'
+    - cron: '0 4 * * 1,6'
 
 permissions:
   contents: read
