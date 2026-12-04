@@ -66,3 +66,5 @@
 - Odkaz „i“ u Prime parts jen u celého itemu, ne u součástek.
 - Cykly v přehledu se dopočítávají i když API vrací stará data (místo „probíhá aktualizace…“).
 - Výpadky Warframe Status API: obejití zacachované chyby, rychlejší opakování, zobrazení posledních uložených dat.
+- Prime parts: tab Všechno se všemi prime itemy a hledáním i podle součástek; přehled je pod nadpisem Prime parts.
+- Přehledy Prime parts a Mastery mají nahoře celkový ukazatel Všechno; Mastery má tab Všechno a odkaz v nadpisu jako Prime parts. Hlavička se vejde i na tablet.

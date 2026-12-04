@@ -16,7 +16,7 @@ export const cs = {
   'common.owned': '{done}/{total} vlastním',
   'common.subsumed': 'Subsumed',
   'common.vaulted': 'Vaulted',
-  'common.overviewTab': 'Přehled',
+  'common.everythingTab': 'Všechno',
 
   // navigation & layout
   'nav.main': 'Hlavní navigace',
@@ -79,11 +79,12 @@ export const cs = {
   // prime parts
   'primes.description': 'Zapiš si každou získanou prime součástku. Díly, které recept potřebuje vícekrát, mají počítadlo.',
   'primes.tabsLabel': 'Kategorie prime itemů',
+  'primes.everythingLabel': 'Všechny prime itemy',
   'primes.completeSets': '{label} – kompletní sety',
   'primes.parts': 'Součástky: {done}/{total} ({percent} %)',
   'primes.emptyCategory': 'V této kategorii nejsou žádné prime itemy.',
   'primes.collected': '{label}: získané součástky',
-  'primes.search': 'Hledat prime item…',
+  'primes.search': 'Hledat prime item nebo součástku…',
   'primes.clear': 'Vymazat',
   'primes.all': 'Vše',
 
@@ -91,6 +92,7 @@ export const cs = {
   'mastery.description':
     'Označ vše, co máš masterované – warframy, zbraně, companiony, archwingy, necramechy i modulární vybavení z codexu.',
   'mastery.tabsLabel': 'Kategorie mastery',
+  'mastery.everythingLabel': 'Celý codex',
   'mastery.mastered': '{label}: masterováno',
   'mastery.emptyCategory': 'V této kategorii nejsou žádné položky.',
   'mastery.search': 'Hledat v codexu…',

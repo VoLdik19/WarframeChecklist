@@ -202,3 +202,20 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Po chybě se další pokus dělá za 15 s místo 60 s.
 - Poslední úspěšný worldstate se ukládá do `localStorage` (`wfcomp.worldstate.v1`, ~170 kB); při výpadku se zobrazí
   s upozorněním a cykly se dál dopočítávají. Chyba přes celou stránku jen když nejsou žádná data.
+
+## Úpravy 17. kolo – Prime parts „Všechno“
+- Nový tab **Všechno** (`/primes/all`) se všemi prime itemy ze všech kategorií (seřazené podle názvu) – hledání
+  a filtr Vše/Chybí/Hotovo přes celou sbírku. Seznam s hledáním je sdílená komponenta `PrimeTracker`
+  (stejná pro taby kategorií i pro Všechno).
+- Tab „Přehled“ zmizel; přehled kategorií otevře klik na nadpis **Prime parts** (`PageHeader` má volitelné `href`).
+- Hledání u prime itemů prohledává i názvy součástek a všechny trackery hledají po slovech v libovolném pořadí
+  („ash neuro“ najde Ash Prime podle Neuroptics).
+
+## Úpravy 18. kolo – „Všechno“ i v přehledech a v Mastery
+- V přehledu Prime parts i Mastery je nad dlaždicemi kategorií široká dlaždice **Všechno** s celkovým postupem
+  (u Prime parts i řádek se součástkami); vede na tab Všechno.
+- **Mastery** má stejnou úpravu jako Prime parts: tab Všechno (`/mastery/all`, celý codex s hledáním a filtrem),
+  místo tabu Přehled vede na přehled nadpis „Mastery“. Seznam je sdílená komponenta `MasteryTracker`,
+  sloučení tabů dělá obecné `mergeTabItems` (`utils/collections.ts`).
+- Hlavička na tabletech (768–1023 px): delší logo „Warframe Checklist“ se tam s menu nevešlo, proto jsou ikony menu
+  vidět až od šířky 1024 px a tlačítko účtu tam ukazuje jen avatar (stav je v tooltipu). Popisky se nezalamují.

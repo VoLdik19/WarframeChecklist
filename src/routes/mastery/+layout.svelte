@@ -2,19 +2,25 @@
   import { t } from '#lib/i18n/index.svelte.ts';
   import PageHeader from '#lib/components/ui/PageHeader.svelte';
   import TabNav from '#lib/components/ui/TabNav.svelte';
-  import { masteryTabCompletion } from '#lib/domain/summary.ts';
+  import { masteryTabCompletion, sumCompletion } from '#lib/domain/summary.ts';
   import type { LayoutProps } from './$types';
 
   let { data, children }: LayoutProps = $props();
-  const tabs = $derived([
-    { href: '/mastery', label: t('common.overviewTab'), exact: true },
-    ...data.tabs.map((t) => {
-      const c = masteryTabCompletion(t);
-      return { href: `/mastery/${t.id}`, label: t.label, hint: `${c.done}/${c.total}` };
-    })
-  ]);
+  const tabs = $derived.by(() => {
+    const categories = data.tabs.map((tab) => ({ tab, completion: masteryTabCompletion(tab) }));
+    const all = sumCompletion(categories.map((c) => c.completion));
+    return [
+      { href: '/mastery/all', label: t('common.everythingTab'), hint: `${all.done}/${all.total}` },
+      ...categories.map(({ tab, completion }) => ({
+        href: `/mastery/${tab.id}`,
+        label: tab.label,
+        hint: `${completion.done}/${completion.total}`
+      }))
+    ];
+  });
 </script>
 
-<PageHeader title="Mastery" description={t('mastery.description')} />
+<!-- The heading links to the overview (/mastery), so the tab row needs no separate "Overview" tab. -->
+<PageHeader title="Mastery" href="/mastery" description={t('mastery.description')} />
 <div class="mb-6"><TabNav {tabs} label={t('mastery.tabsLabel')} /></div>
 {@render children()}

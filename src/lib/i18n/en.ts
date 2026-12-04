@@ -17,7 +17,7 @@ export const en: Record<MessageKey, string> = {
   'common.owned': '{done}/{total} owned',
   'common.subsumed': 'Subsumed',
   'common.vaulted': 'Vaulted',
-  'common.overviewTab': 'Overview',
+  'common.everythingTab': 'Everything',
 
   'nav.main': 'Main navigation',
   'nav.overview': 'Overview',
@@ -76,17 +76,19 @@ export const en: Record<MessageKey, string> = {
 
   'primes.description': 'Track every prime part you own. Parts a recipe needs more than once have a counter.',
   'primes.tabsLabel': 'Prime item categories',
+  'primes.everythingLabel': 'All prime items',
   'primes.completeSets': '{label} – complete sets',
   'primes.parts': 'Parts: {done}/{total} ({percent}%)',
   'primes.emptyCategory': 'There are no prime items in this category.',
   'primes.collected': '{label}: collected parts',
-  'primes.search': 'Search prime items…',
+  'primes.search': 'Search prime items or parts…',
   'primes.clear': 'Clear',
   'primes.all': 'All',
 
   'mastery.description':
     'Mark everything you have mastered – warframes, weapons, companions, archwings, necramechs and modular gear from the Codex.',
   'mastery.tabsLabel': 'Mastery categories',
+  'mastery.everythingLabel': 'Whole Codex',
   'mastery.mastered': '{label}: mastered',
   'mastery.emptyCategory': 'There are no items in this category.',
   'mastery.search': 'Search the Codex…',

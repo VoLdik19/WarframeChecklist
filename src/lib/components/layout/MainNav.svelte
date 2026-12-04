@@ -21,11 +21,12 @@
       <a
         href={resolve(link.href as '/')}
         aria-current={active ? 'page' : undefined}
-        class="relative flex items-center gap-2 px-3 text-sm font-medium transition {active
+        class="relative flex items-center gap-2 px-2 text-sm whitespace-nowrap lg:px-3 font-medium transition {active
           ? 'text-gold-300'
           : 'text-slate-400 hover:text-slate-100'}"
       >
-        <Icon name={link.icon} class="size-4" />
+        <!-- Icons only from lg up: on tablets the labels alone keep the header on one line. -->
+        <Icon name={link.icon} class="hidden size-4 lg:block" />
         {t(link.label)}
         <span
           class="absolute inset-x-2 -bottom-px h-0.5 rounded-full transition {active ? 'bg-gold-500' : 'bg-transparent'}"

@@ -27,3 +27,6 @@ export function toggleWholeItem(item: PrimeItem) {
   const complete = isPrimeComplete(item);
   return Promise.all(item.parts.map((p) => setPartCount(p, complete ? 0 : p.required)));
 }
+
+/** Search text for a prime item: its name plus part names, so "ash neuroptics" finds the right card. */
+export const primeSearchText = (item: PrimeItem) => [item.name, ...item.parts.map((p) => p.name)].join(' ');
