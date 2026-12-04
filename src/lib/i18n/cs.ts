@@ -105,6 +105,8 @@ export const cs = {
   'landing.unlockedAbilities': 'Odemčené Air Support schopnosti',
   'landing.airSupport': 'Air Support',
   'landing.owned': 'Vlastním',
+  'landing.withParts': 'Stavba ve Foundry',
+  'landing.withoutParts': 'Bez součástek',
   'landing.search': 'Hledat loď, schopnost nebo součástku…',
   // notes
   'notes.description': 'Volný zápisník na cokoli, co se do checklistu nevejde. Tlačítkem Nový založíš čistou stránku; vše se ukládá automaticky.',
@@ -116,15 +118,15 @@ export const cs = {
   'notes.tabsLabel': 'Zápisky',
   'notes.new': 'Nový',
   'notes.delete': 'Smazat zápisek',
-  'notes.untitled': 'Bez názvu',
+  'notes.rename': 'Přejmenovat',
+  'notes.renameHint': 'Dvojklikem přejmenuješ',
   'notes.untitledNumber': 'Strana {number}',
   'notes.confirmDelete': 'Smazat zápisek „{title}“? Tohle nejde vrátit.',
   // helminth
-  'helminth.description': 'Warframy, které jsi subsumnul Helminthovi, a schopnosti, které tím získáváš.',
-  'helminth.subsumedFrames': 'Subsumnuté warframy',
+  'helminth.description': 'Vlastní schopnosti Helmintha (odemykají se postupem v Metamorphosis) a warframy, které jsi mu subsumnul. Celkový počet sedí s počtem schopností v Helminthu ve hře.',
+  'helminth.subsumedCount': 'Subsumnuté warframy: {done}/{total}',
   'helminth.availableAbilities': 'Dostupné Helminth schopnosti',
-  'helminth.abilityCount': '{count}× schopnost',
-  'helminth.pickAbility': 'Schopnost (neověřeno – vyber):',
+  'helminth.pickAbility': 'Vyber schopnost',
   'helminth.search': 'Hledat warframe nebo schopnost…',
 
   // mods

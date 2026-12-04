@@ -243,3 +243,19 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Nové druhy progresu `landing_part` a `note` vyžadují migraci `0003_more_kinds.sql` (tabulka má check na `kind`).
 - Hlavička se 7 odkazy: text loga se mezi 768–1023 px skryje (zůstane znak), ikony menu a jméno u účtu jsou vidět
   až od 1280 px. Spodní lišta na mobilu má 7 sloupců s menším písmem.
+
+## Úpravy 21. kolo – Helminth podle wiki, kompaktní Helminth tab, vzhled Landing Craft
+- Subsume schopnosti opraveny podle tabulky „Subsumable Ability Checklist“ na wiki (Baruuk Lull, Cyte-09 Evade,
+  Dagath Wyrd Scythes, Equinox Rest & Rage, Hydroid Tempest Barrage, Inaros Desiccation, Nova Null Star,
+  Qorvex Chyrinka Pillar, Trinity Well of Life, Xaku Xata's Whisper). Název schopnosti se bere z configu (pravopis
+  wiki), WFItems dodává jen popis.
+- Helminth tab je kompaktní mřížka dlaždic: obrázek warframu, jméno, schopnost, checkbox (bez popisů schopností).
+- Na začátku je 13 vlastních schopností Helmintha (Metamorphosis, `config/helminth.ts`) s jednotným zvětšeným
+  znakem Helmintha. Ukládají se pod druhem `subsumed` s klíčem `helminth/…` – bez nové migrace.
+  Hlavní počítadlo „Dostupné Helminth schopnosti“ = vlastní + subsumnuté, aby sedělo s počtem ve hře;
+  pod ním počet subsumnutých warframů. Souhrn čipů se schopnostmi z Helminth tabu zmizel (jména jsou na dlaždicích).
+- Landing Craft: dvě sekce „Stavba ve Foundry“ a „Bez součástek“; součástky jako mřížka 2×2 přepínačů dole
+  v kartě, Air Support název pod jménem lodi.
+- **Zápisky – vlastní názvy záložek** (doplněno): záložku přejmenuješ tužkou nebo dvojklikem (Enter uloží, Esc zruší).
+  Název se ukládá do `meta.title` zápisku, prázdný název vrací výchozí „Strana N“. Název se už neodvozuje
+  z prvního řádku textu. Editor textu ukládá jen text, název zůstane zachovaný.

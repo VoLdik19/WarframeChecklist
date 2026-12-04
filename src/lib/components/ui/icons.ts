@@ -7,6 +7,7 @@ export const ICONS = {
   mods: 'M6 3h12l2 4-8 14L4 7zm-2 4h16M9.5 3 12 7l2.5-4M12 7v14',
   ship: 'M2 14c3-1 6-4 10-9 4 5 7 8 10 9l-10 5zm10-9v14m-6-6 6 2 6-2',
   notes: 'M6 3h9l4 4v14H6zm9 0v4h4M9 11h7M9 15h7M9 19h4',
+  pencil: 'M4 20h4L19 9l-4-4L4 16zm9-13 4 4',
   chevron: 'm6 9 6 6 6-6',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0'
 } as const;

@@ -1,3 +1,4 @@
+import { HELMINTH_OWN_ABILITIES } from '#lib/config/helminth.ts';
 import { progress } from '#lib/stores/progress.svelte.ts';
 import type { GrantedAbility, HelminthFrame } from '#lib/types/items.ts';
 
@@ -17,4 +18,19 @@ export const isSubsumed = (frame: HelminthFrame) => progress.has('subsumed', fra
 export function setSubsumed(frame: HelminthFrame, subsumed: boolean, chosenAbility?: string) {
   const ability = isCurated(frame) ? null : (chosenAbility ?? progress.meta('subsumed', frame.id)?.ability);
   return progress.set('subsumed', frame.id, subsumed ? 1 : 0, ability ? { ability } : null);
+}
+
+/** Helminth's own abilities share the `subsumed` progress kind (no new DB kind needed), under a `helminth/` prefix. */
+export const ownAbilityKey = (name: string) => `helminth/${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+export const hasOwnAbility = (name: string) => progress.has('subsumed', ownAbilityKey(name));
+
+export const toggleOwnAbility = (name: string) => progress.toggle('subsumed', ownAbilityKey(name));
+
+/** Abilities available in the Helminth: own ones + everything subsumed. Matches the in-game ability count. */
+export function helminthAbilityTotals(frames: HelminthFrame[]) {
+  const own = HELMINTH_OWN_ABILITIES.filter(hasOwnAbility).length;
+  const fromFrames = frames.reduce((n, f) => n + (isSubsumed(f) ? Math.max(grantedAbilities(f).length, 1) : 0), 0);
+  const total = HELMINTH_OWN_ABILITIES.length + frames.reduce((n, f) => n + Math.max(f.grants.length, 1), 0);
+  return { done: own + fromFrames, total };
 }

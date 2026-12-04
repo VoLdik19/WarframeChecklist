@@ -104,7 +104,8 @@ function buildMastery(items) {
 function resolveAbility(frameName, name, abilities, fallbackDescription = '') {
   const match = abilities.find((a) => a.name.toLowerCase() === name.toLowerCase());
   if (!match && !fallbackDescription) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, no description`);
-  return { name: match?.name ?? name, description: match?.description || fallbackDescription, source: null };
+  // The configured name is the wiki spelling (WFItems has e.g. "Well Of Life"); WFItems only supplies the description.
+  return { name, description: match?.description || fallbackDescription, source: null };
 }
 
 /**

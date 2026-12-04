@@ -69,4 +69,6 @@
 - Prime parts: tab Všechno se všemi prime itemy a hledáním i podle součástek; přehled je pod nadpisem Prime parts.
 - Přehledy Prime parts a Mastery mají nahoře celkový ukazatel Všechno; Mastery má tab Všechno a odkaz v nadpisu jako Prime parts. Hlavička se vejde i na tablet.
 - **Landing Craft**: součástky všech lodí (Blueprint, Avionics, Engines, Fuselage; Liset a Skaut jen „Vlastním“) a Air Support schopnost každé lodi, nahoře souhrn odemčených schopností.
-- **Zápisky**: volný zápisník se záložkami (Nový / přepínání / mazání), ukládá se automaticky a synchronizuje s účtem (vyžaduje migraci `0003_more_kinds.sql`).
+- **Zápisky**: volný zápisník se záložkami (Nový / přepínání / přejmenování / mazání), ukládá se automaticky a synchronizuje s účtem (vyžaduje migraci `0003_more_kinds.sql`).
+- **Helminth**: schopnosti opravené podle wiki, kompaktní dlaždice a 13 vlastních schopností Helmintha; počítadlo sedí s hrou.
+- **Landing Craft**: rozdělení na lodě ze součástek a bez součástek, kompaktnější karty.

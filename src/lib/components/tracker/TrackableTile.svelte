@@ -10,13 +10,15 @@
     checked: boolean;
     onToggle: () => void;
     subtitle?: Snippet;
+    /** Custom picture instead of an item image (e.g. an icon). */
+    media?: Snippet;
     /** Smaller paddings/text so more tiles fit (used for mods). */
     compact?: boolean;
     /** Wiki page to link with a small "i" next to the name; omit for no link. */
     wikiName?: string;
   }
 
-  let { name, image, checked, onToggle, subtitle, compact = false, wikiName }: Props = $props();
+  let { name, image, checked, onToggle, subtitle, media, compact = false, wikiName }: Props = $props();
 </script>
 
 <!--
@@ -39,7 +41,9 @@
     class="absolute inset-0 rounded-[inherit] focus:outline-none"
   ></button>
 
-  {#if image !== undefined}
+  {#if media}
+    <span class="pointer-events-none relative">{@render media()}</span>
+  {:else if image !== undefined}
     <span class="pointer-events-none relative"><ItemImage {image} alt={name} dimmed={!checked} /></span>
   {/if}
   <span class="pointer-events-none relative min-w-0 flex-1">

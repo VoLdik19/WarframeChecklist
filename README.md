@@ -24,7 +24,7 @@
 | 🏷️ **Sales** | Darvo's deal and active Market sales |
 | 🔱 **Prime parts** | Every prime part tracked separately, tabs Warframes / Primary / Secondary / Melee / Archwing / Companions, counters for parts needed ×2, ducats, vaulted status |
 | 🎖️ **Mastery** | Every masterable Codex item, by category |
-| 🧬 **Helminth** | Subsumed Warframes and the abilities they give you |
+| 🧬 **Helminth** | Helminth's own abilities and every subsumed Warframe, so the total matches the in-game ability count |
 | 💎 **Special mods** | Nightmare, Silver Grove Specters, Orokin Vault (Corrupted), Acolyte, Eidolon, Arbitration, Primed, Galvanized, Archon, Umbral, Amalgam |
 | 🚀 **Landing Craft** | Foundry parts of every Landing Craft and the Air Support ability each one unlocks |
 | 📝 **Notes** | A free notepad for anything the checklist does not cover, saved and synced like the rest |

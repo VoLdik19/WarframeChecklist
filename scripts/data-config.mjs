@@ -38,7 +38,8 @@ export function resolveTab(item) {
 }
 
 /**
- * Ability each warframe grants when subsumed into the Helminth.
+ * Ability each warframe grants when subsumed into the Helminth – "Subsumable Ability Checklist" on
+ * https://wiki.warframe.com/w/Helminth (the wiki is authoritative).
  * - string: one ability
  * - array of { name, source, description? }: the frame is listed once per entry as "<frame> (<source>)",
  *   `description` is used when WFItems has none for that ability;
@@ -49,15 +50,15 @@ export const HELMINTH_ABILITIES = {
   Ash: 'Shuriken',
   Atlas: 'Petrify',
   Banshee: 'Silence',
-  Baruuk: 'Elude',
+  Baruuk: 'Lull',
   Caliban: 'Sentient Wrath',
   Chroma: 'Elemental Ward',
   Citrine: 'Fractured Blast',
-  'Cyte-09': 'Resupply',
-  Dagath: 'Grave Spirit',
+  'Cyte-09': 'Evade',
+  Dagath: 'Wyrd Scythes',
   Dante: 'Dark Verse',
   Ember: 'Fire Blast',
-  Equinox: 'Pacify & Provoke',
+  Equinox: 'Rest & Rage',
   Excalibur: 'Radial Blind',
   Follie: 'Self Portrait',
   Frost: 'Ice Wave',
@@ -68,8 +69,8 @@ export const HELMINTH_ABILITIES = {
   Gyre: 'Coil Horizon',
   Harrow: 'Condemn',
   Hildryn: 'Pillage',
-  Hydroid: 'Tentacle Swarm',
-  Inaros: 'Sandstorm',
+  Hydroid: 'Tempest Barrage',
+  Inaros: 'Desiccation',
   Ivara: 'Quiver',
   Jade: 'Ophanim Eyes',
   Khora: 'Ensnare',
@@ -86,13 +87,13 @@ export const HELMINTH_ABILITIES = {
   Nezha: 'Fire Walker',
   Nidus: 'Larva',
   Nokko: 'Brightbonnet',
-  Nova: 'Molecular Prime',
+  Nova: 'Null Star',
   Nyx: 'Mind Control',
   Oberon: 'Smite',
   Octavia: 'Resonator',
   Oraxia: 'Webbed Embrace',
   Protea: 'Dispensary',
-  Qorvex: 'Disometric Guard',
+  Qorvex: 'Chyrinka Pillar',
   Revenant: 'Reave',
   Rhino: 'Roar',
   Saryn: 'Molt',
@@ -110,7 +111,7 @@ export const HELMINTH_ABILITIES = {
   Styanax: 'Tharros Strike',
   Temple: 'Pyrotechnics',
   Titania: 'Spellbind',
-  Trinity: 'Energy Vampire',
+  Trinity: 'Well of Life',
   Uriel: 'Remedium',
   Valkyr: 'Warcry',
   Vauban: 'Tesla Nervos',
@@ -118,7 +119,7 @@ export const HELMINTH_ABILITIES = {
   Voruna: "Lycath's Hunt",
   Wisp: 'Breach Surge',
   Wukong: 'Defy',
-  Xaku: 'The Lost',
+  Xaku: "Xata's Whisper",
   Yareli: 'Aquablades',
   Zephyr: 'Airburst'
 };

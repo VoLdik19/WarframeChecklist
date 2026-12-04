@@ -16,6 +16,13 @@
   let filter = $state<CompletionFilter>('all');
 
   const visible = $derived(filterTracked(data.crafts, query, filter, isCraftComplete, craftSearchText));
+  /** Crafts built from Foundry parts, and crafts you simply own (Liset, Skaut) – shown as two sections. */
+  const sections = $derived(
+    [
+      { id: 'parts', label: t('landing.withParts'), crafts: visible.filter((c) => c.parts.length > 0) },
+      { id: 'owned', label: t('landing.withoutParts'), crafts: visible.filter((c) => c.parts.length === 0) }
+    ].filter((s) => s.crafts.length > 0)
+  );
   const built = $derived(data.crafts.filter(isCraftComplete));
   // Any unlocked Air Support can be used from any craft, so list what the finished crafts give you.
   const abilities = $derived(
@@ -27,6 +34,15 @@
 <CompletionHeader label={t('landing.completed')} done={built.length} total={data.crafts.length} />
 <AbilityChips {abilities} title={t('landing.unlockedAbilities')} />
 <TrackerToolbar bind:query bind:filter placeholder={t('landing.search')} />
-<TrackerGrid items={visible} emptyText={t('common.noMatch')} columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
-  {#snippet item(craft)}<LandingCraftCard {craft} />{/snippet}
-</TrackerGrid>
+{#each sections as section (section.id)}
+  <section class="mb-6">
+    <h2 class="mb-2 text-sm font-semibold tracking-wider text-gold-400 uppercase">
+      {section.label} <span class="text-slate-500">({section.crafts.length})</span>
+    </h2>
+    <TrackerGrid items={section.crafts} columns="grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+      {#snippet item(craft)}<LandingCraftCard {craft} />{/snippet}
+    </TrackerGrid>
+  </section>
+{:else}
+  <p class="rounded-lg border border-dashed border-void-700 p-6 text-center text-sm text-slate-500">{t('common.noMatch')}</p>
+{/each}
