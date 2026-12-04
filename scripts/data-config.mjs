@@ -313,25 +313,28 @@ export const MOD_GROUPS = [
     ])
   },
   {
-    // https://wiki.warframe.com/w/Category:Silver_Grove_Specter – "Mod Drops" of each Specter
+    // https://wiki.warframe.com/w/Category:Silver_Grove_Specter – "Mod Drops" and the Apothic that summons each Specter
     id: 'specter',
     label: { cs: 'Specter mody', en: 'Specter mods' },
-    description: { cs: 'Padají ze Silver Grove Specterů, které vyvoláš u svatyní Silver Grove na Zemi.', en: 'Dropped by the Silver Grove Specters, summoned at the Silver Grove shrines on Earth.' },
+    description: { cs: 'Padají ze Silver Grove Specterů. Vyvoláš je Apothicem u svatyně Silver Grove v Grineer Forest misích na Zemi.', en: 'Dropped by the Silver Grove Specters, summoned with an Apothic at the Silver Grove shrine in Grineer Forest missions on Earth.' },
     collapsibleSections: true,
     ...bySource([
       {
         id: 'orphid',
         label: 'Orphid Specter',
+        hint: { cs: 'vyvoláš s Twilight Apothic', en: 'summoned with Twilight Apothic' },
         mods: [['Brief Respite', 38.6], ['Stand United', 29.82], ['Atlantis Vulcan', 21.05], ['Crossing Snakes', 10.53]]
       },
       {
         id: 'knave',
         label: 'Knave Specter',
+        hint: { cs: 'vyvoláš s Nightfall Apothic', en: 'summoned with Nightfall Apothic' },
         mods: [['Pistol Amp', 51.52], ['Blind Justice', 36.36], ['Crimson Dervish', 6.06], ['Growing Power', 6.06]]
       },
       {
         id: 'feyarch',
         label: 'Feyarch Specter',
+        hint: { cs: 'vyvoláš s Sunrise Apothic', en: 'summoned with Sunrise Apothic' },
         mods: [['Shotgun Amp', 51.52], ['Final Harbinger', 36.36], ['Empowered Blades', 6.06], ['High Noon', 6.06]]
       }
     ])
