@@ -281,3 +281,9 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   Primed Fury, Vigor, Shred a Sure Footed Baro neprodává → „Daily Tribute“. API ceny nemá (jen aktuální inventář).
 - Typ modu se na dlaždici nezobrazuje, když jen opakuje nadpis sekce („Melee“ pod Melee); Shotgun v sekci Primary
   nebo Arch-Gun v Archwing zůstávají vidět.
+
+## Úpravy 24. kolo – pořadí skupin modů a filtr Chybí
+- Pořadí skupin podle přání: Nightmare, Corrupted, Specter, Galvanized, Arbitration, Archon, Amalgam, Eidolon, Primed
+  (pořadí v `MOD_GROUPS`).
+- S filtrem **Chybí** zmizí skupina, kterou máš celou posbíranou (nadpis i odkaz v rychlé navigaci).
+  S filtrem Vše/Hotovo se zobrazuje dál.

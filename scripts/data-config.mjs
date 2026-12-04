@@ -313,6 +313,20 @@ export const MOD_GROUPS = [
     ])
   },
   {
+    // https://wiki.warframe.com/w/Corrupted_Mods – "List of Corrupted Mods"
+    id: 'corrupted',
+    label: { cs: 'Corrupted mody', en: 'Corrupted mods' },
+    description: { cs: 'Mody z Orokin Vaultů v Orokin Derelictu (vault otevřeš s Dragon Key).', en: 'Mods from Orokin Vaults in the Orokin Derelict (opened with a Dragon Key).' },
+    dropsFrom: /^Derelict Vault$/,
+    ...byType([
+      'Blind Rage', 'Catalyzing Shields', 'Fleeting Expertise', 'Narrow Minded', 'Overextended', 'Transient Fortitude',
+      'Tainted Mag', 'Critical Delay', 'Heavy Caliber', 'Vile Precision', 'Vile Acceleration', 'Depleted Reload',
+      'Burdened Magazine', 'Vicious Spread', 'Tainted Shell', 'Frail Momentum', 'Critical Deceleration',
+      'Anemic Agility', 'Creeping Bullseye', 'Hollow Point', 'Magnum Force', 'Tainted Clip',
+      'Spoiled Strike', 'Corrupt Charge'
+    ])
+  },
+  {
     // https://wiki.warframe.com/w/Category:Silver_Grove_Specter – "Mod Drops" and the Apothic that summons each Specter
     id: 'specter',
     label: { cs: 'Specter mody', en: 'Specter mods' },
@@ -340,41 +354,15 @@ export const MOD_GROUPS = [
     ])
   },
   {
-    // https://wiki.warframe.com/w/Corrupted_Mods – "List of Corrupted Mods"
-    id: 'corrupted',
-    label: { cs: 'Corrupted mody', en: 'Corrupted mods' },
-    description: { cs: 'Mody z Orokin Vaultů v Orokin Derelictu (vault otevřeš s Dragon Key).', en: 'Mods from Orokin Vaults in the Orokin Derelict (opened with a Dragon Key).' },
-    dropsFrom: /^Derelict Vault$/,
+    // https://wiki.warframe.com/w/Galvanized_Mods
+    id: 'galvanized',
+    label: { cs: 'Galvanized mody', en: 'Galvanized mods' },
+    description: { cs: 'Kupují se v Arbitration Honors za Vitus Essence.', en: 'Bought in Arbitration Honors for Vitus Essence.' },
+    note: '20 Vitus Essence',
     ...byType([
-      'Blind Rage', 'Catalyzing Shields', 'Fleeting Expertise', 'Narrow Minded', 'Overextended', 'Transient Fortitude',
-      'Tainted Mag', 'Critical Delay', 'Heavy Caliber', 'Vile Precision', 'Vile Acceleration', 'Depleted Reload',
-      'Burdened Magazine', 'Vicious Spread', 'Tainted Shell', 'Frail Momentum', 'Critical Deceleration',
-      'Anemic Agility', 'Creeping Bullseye', 'Hollow Point', 'Magnum Force', 'Tainted Clip',
-      'Spoiled Strike', 'Corrupt Charge'
-    ])
-  },
-  {
-    // https://wiki.warframe.com/w/Eidolon_Teralyst, _Gantulyst, _Hydrolyst – "Mod Drops"
-    id: 'eidolon',
-    label: { cs: 'Eidolon mody', en: 'Eidolon mods' },
-    description: { cs: 'Padají z Eidolonů na Plains of Eidolon (jen v noci).', en: 'Dropped by Eidolons on the Plains of Eidolon (night only).' },
-    dropsFrom: /^Eidolon (Teralyst|Gantulyst|Hydrolyst)$/,
-    ...bySource([
-      {
-        id: 'teralyst',
-        label: 'Teralyst',
-        mods: ['Lethal Momentum', 'Fatal Acceleration', 'Terminal Velocity', 'Collision Force', 'Pummel', 'Crash Course', 'Full Contact']
-      },
-      {
-        id: 'gantulyst',
-        label: 'Gantulyst',
-        mods: ['Perpetual Agony', 'Lingering Torment', 'Continuous Misery', 'Auger Strike', 'Bore', 'Piercing Caliber', 'Breach Loader']
-      },
-      {
-        id: 'hydrolyst',
-        label: 'Hydrolyst',
-        mods: ['Shotgun Barrage', 'Gunslinger', 'Speed Trigger', 'Buzz Kill', 'Maim', 'Fanged Fusillade', 'Sweeping Serration']
-      }
+      'Galvanized Chamber', 'Galvanized Aptitude', 'Galvanized Scope', 'Galvanized Hell', 'Galvanized Savvy',
+      'Galvanized Acceleration', 'Galvanized Diffusion', 'Galvanized Shot', 'Galvanized Crosshairs',
+      'Galvanized Elementalist', 'Galvanized Reflex', 'Galvanized Steel'
     ])
   },
   {
@@ -404,46 +392,6 @@ export const MOD_GROUPS = [
           { name: 'Energizing Shot', note: '30 Vitus Essence' }
         ]
       }
-    ])
-  },
-  {
-    // https://wiki.warframe.com/w/Primed_Mods
-    id: 'primed',
-    label: { cs: 'Primed mody', en: 'Primed mods' },
-    description: { cs: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.", en: "Upgraded versions of common mods, mostly from Baro Ki'Teer." },
-    // Too many mods per type for columns – sub-groups are stacked, each in a multi-column grid.
-    sectionLayout: 'stacked',
-    baroPrices: PRIMED_BARO_PRICES,
-    // Not sold by Baro: https://wiki.warframe.com/w/Primed_Mods – Acquisition
-    note: 'Daily Tribute',
-    ...byType([
-      'Primed Continuity', 'Primed Flow', 'Primed Redirection', 'Primed Sure Footed', 'Primed Vigor',
-      'Primed Bane of Corpus', 'Primed Bane of Orokin', 'Primed Bane of Grineer', 'Primed Bane of Infested', 'Primed Bane of The Murmur',
-      'Primed Cryo Rounds', 'Primed Fast Hands', 'Primed Firestorm', 'Primed Magazine Warp', 'Primed Rifle Ammo Mutation',
-      'Primed Shred', 'Primed Stabilizer', 'Primed Sniper Ammo Mutation',
-      'Primed Ammo Stock', 'Primed Charged Shell', 'Primed Chilling Grasp', 'Primed Cleanse Corpus', 'Primed Cleanse Orokin',
-      'Primed Cleanse Grineer', 'Primed Cleanse Infested', 'Primed Cleanse The Murmur', 'Primed Counterbalance',
-      'Primed Point Blank', 'Primed Ravage', 'Primed Shotgun Ammo Mutation', 'Primed Tactical Pump',
-      'Primed Fever Strike', 'Primed Fury', 'Primed Heavy Trauma', 'Primed Pressure Point', 'Primed Reach',
-      'Primed Smite Corpus', 'Primed Smite Orokin', 'Primed Smite Grineer', 'Primed Smite Infested', 'Primed Smite The Murmur',
-      'Primed Convulsion', 'Primed Expel Corpus', 'Primed Expel Orokin', 'Primed Expel Grineer', 'Primed Expel Infested',
-      'Primed Expel The Murmur', 'Primed Fulmination', 'Primed Heated Charge', 'Primed Pistol Ammo Mutation',
-      'Primed Pistol Gambit', 'Primed Quickdraw', 'Primed Slip Magazine', 'Primed Steady Hands', 'Primed Target Cracker',
-      'Primed Morphic Transformer', 'Primed Ammo Chain', 'Primed Combustion Rounds', 'Primed Deadly Efficiency',
-      'Primed Dual Rounds', 'Primed Polar Magazine', 'Primed Rubedo-Lined Barrel', 'Primed Venomous Clip',
-      'Primed Regen', 'Primed Animal Instinct', 'Primed Pack Leader'
-    ])
-  },
-  {
-    // https://wiki.warframe.com/w/Galvanized_Mods
-    id: 'galvanized',
-    label: { cs: 'Galvanized mody', en: 'Galvanized mods' },
-    description: { cs: 'Kupují se v Arbitration Honors za Vitus Essence.', en: 'Bought in Arbitration Honors for Vitus Essence.' },
-    note: '20 Vitus Essence',
-    ...byType([
-      'Galvanized Chamber', 'Galvanized Aptitude', 'Galvanized Scope', 'Galvanized Hell', 'Galvanized Savvy',
-      'Galvanized Acceleration', 'Galvanized Diffusion', 'Galvanized Shot', 'Galvanized Crosshairs',
-      'Galvanized Elementalist', 'Galvanized Reflex', 'Galvanized Steel'
     ])
   },
   {
@@ -480,6 +428,58 @@ export const MOD_GROUPS = [
         dropsFrom: /Ropalolyst/,
         mods: ['Amalgam Argonak Metal Auger', 'Amalgam Daikyu Target Acquired', 'Amalgam Furax Body Count', 'Amalgam Javlok Magazine Warp', 'Amalgam Ripkas True Steel']
       }
+    ])
+  },
+  {
+    // https://wiki.warframe.com/w/Eidolon_Teralyst, _Gantulyst, _Hydrolyst – "Mod Drops"
+    id: 'eidolon',
+    label: { cs: 'Eidolon mody', en: 'Eidolon mods' },
+    description: { cs: 'Padají z Eidolonů na Plains of Eidolon (jen v noci).', en: 'Dropped by Eidolons on the Plains of Eidolon (night only).' },
+    dropsFrom: /^Eidolon (Teralyst|Gantulyst|Hydrolyst)$/,
+    ...bySource([
+      {
+        id: 'teralyst',
+        label: 'Teralyst',
+        mods: ['Lethal Momentum', 'Fatal Acceleration', 'Terminal Velocity', 'Collision Force', 'Pummel', 'Crash Course', 'Full Contact']
+      },
+      {
+        id: 'gantulyst',
+        label: 'Gantulyst',
+        mods: ['Perpetual Agony', 'Lingering Torment', 'Continuous Misery', 'Auger Strike', 'Bore', 'Piercing Caliber', 'Breach Loader']
+      },
+      {
+        id: 'hydrolyst',
+        label: 'Hydrolyst',
+        mods: ['Shotgun Barrage', 'Gunslinger', 'Speed Trigger', 'Buzz Kill', 'Maim', 'Fanged Fusillade', 'Sweeping Serration']
+      }
+    ])
+  },
+  {
+    // https://wiki.warframe.com/w/Primed_Mods
+    id: 'primed',
+    label: { cs: 'Primed mody', en: 'Primed mods' },
+    description: { cs: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.", en: "Upgraded versions of common mods, mostly from Baro Ki'Teer." },
+    // Too many mods per type for columns – sub-groups are stacked, each in a multi-column grid.
+    sectionLayout: 'stacked',
+    baroPrices: PRIMED_BARO_PRICES,
+    // Not sold by Baro: https://wiki.warframe.com/w/Primed_Mods – Acquisition
+    note: 'Daily Tribute',
+    ...byType([
+      'Primed Continuity', 'Primed Flow', 'Primed Redirection', 'Primed Sure Footed', 'Primed Vigor',
+      'Primed Bane of Corpus', 'Primed Bane of Orokin', 'Primed Bane of Grineer', 'Primed Bane of Infested', 'Primed Bane of The Murmur',
+      'Primed Cryo Rounds', 'Primed Fast Hands', 'Primed Firestorm', 'Primed Magazine Warp', 'Primed Rifle Ammo Mutation',
+      'Primed Shred', 'Primed Stabilizer', 'Primed Sniper Ammo Mutation',
+      'Primed Ammo Stock', 'Primed Charged Shell', 'Primed Chilling Grasp', 'Primed Cleanse Corpus', 'Primed Cleanse Orokin',
+      'Primed Cleanse Grineer', 'Primed Cleanse Infested', 'Primed Cleanse The Murmur', 'Primed Counterbalance',
+      'Primed Point Blank', 'Primed Ravage', 'Primed Shotgun Ammo Mutation', 'Primed Tactical Pump',
+      'Primed Fever Strike', 'Primed Fury', 'Primed Heavy Trauma', 'Primed Pressure Point', 'Primed Reach',
+      'Primed Smite Corpus', 'Primed Smite Orokin', 'Primed Smite Grineer', 'Primed Smite Infested', 'Primed Smite The Murmur',
+      'Primed Convulsion', 'Primed Expel Corpus', 'Primed Expel Orokin', 'Primed Expel Grineer', 'Primed Expel Infested',
+      'Primed Expel The Murmur', 'Primed Fulmination', 'Primed Heated Charge', 'Primed Pistol Ammo Mutation',
+      'Primed Pistol Gambit', 'Primed Quickdraw', 'Primed Slip Magazine', 'Primed Steady Hands', 'Primed Target Cracker',
+      'Primed Morphic Transformer', 'Primed Ammo Chain', 'Primed Combustion Rounds', 'Primed Deadly Efficiency',
+      'Primed Dual Rounds', 'Primed Polar Magazine', 'Primed Rubedo-Lined Barrel', 'Primed Venomous Clip',
+      'Primed Regen', 'Primed Animal Instinct', 'Primed Pack Leader'
     ])
   }
 ];
