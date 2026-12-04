@@ -170,18 +170,27 @@ const byType = (names) => ({
 
 /**
  * Group split by where the mods come from; each section lists its mods explicitly.
- * A mod is either a name or `[name, dropChance]` (percent, from the wiki drop table).
+ * A mod is a name, `[name, dropChance]` (percent from the wiki drop table) or `{ name, note }`.
+ * A section `note` (price, condition…) applies to all its mods; `dropsFrom` (RegExp on the WFItems drop location)
+ * fills drop chances from the official drop tables for mods without a manual chance.
  */
 const bySource = (sections) => {
-  const entries = sections.flatMap((s) => s.mods.map((m) => (Array.isArray(m) ? [m[0], s.id, m[1]] : [m, s.id, null])));
-  const sectionByName = new Map(entries.map(([name, id]) => [name.toLowerCase(), id]));
-  const chanceByName = new Map(entries.map(([name, , chance]) => [name.toLowerCase(), chance]));
+  const entries = sections.flatMap(({ id, note = null, dropsFrom = null, mods }) =>
+    mods.map((m) => {
+      const [name, chance, modNote] = Array.isArray(m) ? [m[0], m[1], null] : typeof m === 'string' ? [m, null, null] : [m.name, null, m.note];
+      return [name.toLowerCase(), { section: id, chance, note: modNote ?? note, dropsFrom }];
+    })
+  );
+  const byName = new Map(entries);
+  const info = (mod) => byName.get(mod.name.toLowerCase());
   return {
-    match: (mod) => sectionByName.has(mod.name.toLowerCase()),
-    sections: sections.map(({ mods: _mods, ...section }) => section),
-    sectionOf: (mod) => sectionByName.get(mod.name.toLowerCase()) ?? null,
-    chanceOf: (mod) => chanceByName.get(mod.name.toLowerCase()) ?? null,
-    expected: sectionByName.size
+    match: (mod) => byName.has(mod.name.toLowerCase()),
+    sections: sections.map(({ mods: _mods, note: _note, dropsFrom: _drops, ...section }) => section),
+    sectionOf: (mod) => info(mod)?.section ?? null,
+    chanceOf: (mod) => info(mod)?.chance ?? null,
+    noteOf: (mod) => info(mod)?.note ?? null,
+    dropsFromOf: (mod) => info(mod)?.dropsFrom ?? null,
+    expected: byName.size
   };
 };
 
@@ -189,9 +198,80 @@ const bySource = (sections) => {
 const flat = (names) => ({ match: named(names), expected: names.length });
 
 /**
+ * Baro Ki'Teer prices of Primed mods: [ducats, credits]. Source: wiki data module
+ * https://wiki.warframe.com/w/Module:Baro/data (DucatCost / CreditCost). Prices are fixed per item.
+ * Mods missing here are not sold by Baro (Daily Tribute rewards).
+ */
+const PRIMED_BARO_PRICES = {
+  'Primed Ammo Chain': [390, 210000],
+  'Primed Ammo Stock': [280, 200000],
+  'Primed Animal Instinct': [300, 200000],
+  'Primed Bane of Corpus': [400, 140000],
+  'Primed Bane of Grineer': [400, 140000],
+  'Primed Bane of Infested': [400, 140000],
+  'Primed Bane of Orokin': [400, 140000],
+  'Primed Bane of The Murmur': [375, 130000],
+  'Primed Charged Shell': [350, 200000],
+  'Primed Chilling Grasp': [350, 125000],
+  'Primed Cleanse Corpus': [350, 140000],
+  'Primed Cleanse Grineer': [350, 140000],
+  'Primed Cleanse Infested': [350, 140000],
+  'Primed Cleanse Orokin': [350, 140000],
+  'Primed Cleanse The Murmur': [375, 130000],
+  'Primed Combustion Rounds': [390, 210000],
+  'Primed Continuity': [350, 100000],
+  'Primed Convulsion': [350, 175000],
+  'Primed Counterbalance': [300, 220000],
+  'Primed Cryo Rounds': [350, 110000],
+  'Primed Deadly Efficiency': [375, 300000],
+  'Primed Dual Rounds': [400, 250000],
+  'Primed Expel Corpus': [350, 140000],
+  'Primed Expel Grineer': [350, 140000],
+  'Primed Expel Infested': [350, 140000],
+  'Primed Expel Orokin': [350, 140000],
+  'Primed Expel The Murmur': [375, 130000],
+  'Primed Fast Hands': [375, 120000],
+  'Primed Fever Strike': [350, 200000],
+  'Primed Firestorm': [350, 175000],
+  'Primed Flow': [350, 110000],
+  'Primed Fulmination': [350, 175000],
+  'Primed Heated Charge': [350, 175000],
+  'Primed Heavy Trauma': [350, 100000],
+  'Primed Magazine Warp': [280, 200000],
+  'Primed Morphic Transformer': [350, 150000],
+  'Primed Pack Leader': [300, 200000],
+  'Primed Pistol Ammo Mutation': [400, 140000],
+  'Primed Pistol Gambit': [400, 220000],
+  'Primed Point Blank': [300, 110000],
+  'Primed Polar Magazine': [390, 210000],
+  'Primed Pressure Point': [385, 300000],
+  'Primed Quickdraw': [375, 120000],
+  'Primed Ravage': [280, 100000],
+  'Primed Reach': [300, 220000],
+  'Primed Redirection': [350, 225000],
+  'Primed Regen': [300, 220000],
+  'Primed Rifle Ammo Mutation': [400, 140000],
+  'Primed Rubedo-Lined Barrel': [350, 175000],
+  'Primed Shotgun Ammo Mutation': [400, 140000],
+  'Primed Slip Magazine': [280, 200000],
+  'Primed Smite Corpus': [350, 140000],
+  'Primed Smite Grineer': [350, 140000],
+  'Primed Smite Infested': [350, 140000],
+  'Primed Smite Orokin': [350, 140000],
+  'Primed Smite The Murmur': [375, 130000],
+  'Primed Sniper Ammo Mutation': [400, 140000],
+  'Primed Stabilizer': [300, 220000],
+  'Primed Steady Hands': [300, 220000],
+  'Primed Tactical Pump': [300, 140000],
+  'Primed Target Cracker': [400, 150000],
+  'Primed Venomous Clip': [390, 210000]
+};
+
+/**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
- * Each group: id, label, description (texts as { cs, en }, or a plain string for game terms), collapsibleSections?, sectionLayout? ('columns' default | 'stacked')
- * + { match, sections?, sectionOf?, chanceOf?, expected } from the helpers above.
+ * Each group: id, label, description (texts as { cs, en }, or a plain string for game terms), collapsibleSections?, sectionLayout? ('columns' default | 'stacked'),
+ * note? (shown on every mod without a chance/price), baroPrices? ({ name: [ducats, credits] }), dropsFrom? (RegExp – drop chances from WFItems drop locations)
+ * + { match, sections?, sectionOf?, chanceOf?, noteOf?, dropsFromOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
 export const MOD_GROUPS = [
@@ -261,6 +341,7 @@ export const MOD_GROUPS = [
     id: 'corrupted',
     label: { cs: 'Corrupted mody', en: 'Corrupted mods' },
     description: { cs: 'Mody z Orokin Vaultů v Orokin Derelictu (vault otevřeš s Dragon Key).', en: 'Mods from Orokin Vaults in the Orokin Derelict (opened with a Dragon Key).' },
+    dropsFrom: /^Derelict Vault$/,
     ...byType([
       'Blind Rage', 'Catalyzing Shields', 'Fleeting Expertise', 'Narrow Minded', 'Overextended', 'Transient Fortitude',
       'Tainted Mag', 'Critical Delay', 'Heavy Caliber', 'Vile Precision', 'Vile Acceleration', 'Depleted Reload',
@@ -270,22 +351,11 @@ export const MOD_GROUPS = [
     ])
   },
   {
-    // https://wiki.warframe.com/w/Acolyte_Mods – "List of Acolyte Mods"
-    id: 'acolyte',
-    label: { cs: 'Acolyte mody', en: 'Acolyte mods' },
-    description: { cs: 'Padají z Acolytů Stalkera (Angst, Malice, Mania, Misery, Torment, Violence).', en: "Dropped by the Stalker's Acolytes (Angst, Malice, Mania, Misery, Torment, Violence)." },
-    ...byType([
-      'Argon Scope', 'Guided Ordnance', 'Spring-Loaded Chamber', 'Bladed Rounds', 'Catalyzer Link',
-      'Laser Sight', 'Nano-Applicator', 'Narrow Barrel', 'Repeater Clip', 'Shrapnel Shot',
-      'Embedded Catalyzer', 'Hydraulic Crosshairs', 'Pressurized Magazine', 'Sharpened Bullets', 'Targeting Subsystem',
-      'Blood Rush', 'Body Count', 'Focused Defense', 'Maiming Strike', 'Weeping Wounds'
-    ])
-  },
-  {
     // https://wiki.warframe.com/w/Eidolon_Teralyst, _Gantulyst, _Hydrolyst – "Mod Drops"
     id: 'eidolon',
     label: { cs: 'Eidolon mody', en: 'Eidolon mods' },
     description: { cs: 'Padají z Eidolonů na Plains of Eidolon (jen v noci).', en: 'Dropped by Eidolons on the Plains of Eidolon (night only).' },
+    dropsFrom: /^Eidolon (Teralyst|Gantulyst|Hydrolyst)$/,
     ...bySource([
       {
         id: 'teralyst',
@@ -313,14 +383,23 @@ export const MOD_GROUPS = [
       {
         id: 'rewards',
         label: { cs: 'Odměny z misí', en: 'Mission rewards' },
-        hint: { cs: 'lze koupit i v Arbitration Honors', en: 'also sold in Arbitration Honors' },
+        hint: { cs: 'šance podle rotace A/B/C; lze koupit i v Arbitration Honors', en: 'chance per rotation A/B/C; also sold in Arbitration Honors' },
+        dropsFrom: /^Arbitrations, Rotation [A-C]$/,
         mods: ['Adaptation', 'Combat Discipline', 'Aerodynamic', 'Shepherd', 'Melee Guidance', 'Swift Momentum']
       },
       {
         id: 'honors',
         label: 'Arbitration Honors',
         hint: { cs: 'za Vitus Essence', en: 'for Vitus Essence' },
-        mods: ['Sharpshooter', 'Cautious Shot', 'Power Donation', 'Vigorous Swap', 'Rolling Guard', 'Preparation', 'Aerial Ace', 'Mending Shot', 'Energizing Shot']
+        // Prices: https://wiki.warframe.com/w/Arbiters_of_Hexis – Arbitration Honors
+        note: '20 Vitus Essence',
+        mods: [
+          'Sharpshooter', 'Cautious Shot', 'Power Donation', 'Vigorous Swap', 'Rolling Guard',
+          { name: 'Preparation', note: '30 Vitus Essence' },
+          { name: 'Aerial Ace', note: '30 Vitus Essence' },
+          { name: 'Mending Shot', note: '30 Vitus Essence' },
+          { name: 'Energizing Shot', note: '30 Vitus Essence' }
+        ]
       }
     ])
   },
@@ -331,6 +410,9 @@ export const MOD_GROUPS = [
     description: { cs: "Vylepšené verze běžných modů, většinou od Baro Ki'Teera.", en: "Upgraded versions of common mods, mostly from Baro Ki'Teer." },
     // Too many mods per type for columns – sub-groups are stacked, each in a multi-column grid.
     sectionLayout: 'stacked',
+    baroPrices: PRIMED_BARO_PRICES,
+    // Not sold by Baro: https://wiki.warframe.com/w/Primed_Mods – Acquisition
+    note: 'Daily Tribute',
     ...byType([
       'Primed Continuity', 'Primed Flow', 'Primed Redirection', 'Primed Sure Footed', 'Primed Vigor',
       'Primed Bane of Corpus', 'Primed Bane of Orokin', 'Primed Bane of Grineer', 'Primed Bane of Infested', 'Primed Bane of The Murmur',
@@ -354,6 +436,7 @@ export const MOD_GROUPS = [
     id: 'galvanized',
     label: { cs: 'Galvanized mody', en: 'Galvanized mods' },
     description: { cs: 'Kupují se v Arbitration Honors za Vitus Essence.', en: 'Bought in Arbitration Honors for Vitus Essence.' },
+    note: '20 Vitus Essence',
     ...byType([
       'Galvanized Chamber', 'Galvanized Aptitude', 'Galvanized Scope', 'Galvanized Hell', 'Galvanized Savvy',
       'Galvanized Acceleration', 'Galvanized Diffusion', 'Galvanized Shot', 'Galvanized Crosshairs',
@@ -364,18 +447,10 @@ export const MOD_GROUPS = [
     // https://wiki.warframe.com/w/Archon_Mods
     id: 'archon',
     label: { cs: 'Archon mody', en: 'Archon mods' },
-    description: { cs: "Warframe mody za Stock v Kahl's Garrison.", en: "Warframe mods bought with Stock in Kahl's Garrison." },
+    // https://wiki.warframe.com/w/Chipper – 40 Stock each, needs Rank 3: Fort
+    description: { cs: "Warframe mody od Chippera v Kahl's Garrison (potřeba Rank 3: Fort).", en: "Warframe mods from Chipper in Kahl's Garrison (requires Rank 3: Fort)." },
+    note: '40 Stock',
     ...flat(['Archon Continuity', 'Archon Flow', 'Archon Intensify', 'Archon Stretch', 'Archon Vitality'])
-  },
-  {
-    // https://wiki.warframe.com/w/Umbra_Mods + https://wiki.warframe.com/w/Mod_Sets
-    id: 'umbral',
-    label: 'Umbral & Sacrificial',
-    description: { cs: 'Setové mody spojené s Excaliburem Umbra a questem The Sacrifice.', en: 'Set mods tied to Excalibur Umbra and The Sacrifice quest.' },
-    ...bySource([
-      { id: 'umbral', label: 'Umbral set', hint: 'Warframe', mods: ['Umbral Fiber', 'Umbral Intensify', 'Umbral Vitality'] },
-      { id: 'sacrificial', label: 'Sacrificial set', hint: 'Melee', mods: ['Sacrificial Pressure', 'Sacrificial Steel'] }
-    ])
   },
   {
     // https://wiki.warframe.com/w/Amalgam_Mods
@@ -386,13 +461,20 @@ export const MOD_GROUPS = [
       {
         id: 'thermia',
         label: 'Thermia Fractures',
-        hint: 'Orb Vallis',
-        mods: ['Amalgam Barrel Diffusion', 'Amalgam Organ Shatter', 'Amalgam Shotgun Barrage', 'Amalgam Serration']
+        hint: { cs: 'Orb Vallis – jednorázové odměny za body', en: 'Orb Vallis – one-time rewards for points' },
+        // https://wiki.warframe.com/w/Thermia_Fractures – Rewards (no drop chance, fixed point thresholds)
+        mods: [
+          { name: 'Amalgam Shotgun Barrage', note: { cs: '25 bodů', en: '25 points' } },
+          { name: 'Amalgam Serration', note: { cs: '25 bodů', en: '25 points' } },
+          { name: 'Amalgam Barrel Diffusion', note: { cs: '50 bodů', en: '50 points' } },
+          { name: 'Amalgam Organ Shatter', note: { cs: '50 bodů', en: '50 points' } }
+        ]
       },
       {
         id: 'ropalolyst',
         label: 'Ropalolyst',
         hint: 'Jupiter',
+        dropsFrom: /Ropalolyst/,
         mods: ['Amalgam Argonak Metal Auger', 'Amalgam Daikyu Target Acquired', 'Amalgam Furax Body Count', 'Amalgam Javlok Magazine Warp', 'Amalgam Ripkas True Steel']
       }
     ])

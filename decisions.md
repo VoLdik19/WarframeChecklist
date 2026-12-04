@@ -259,3 +259,25 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - **Zápisky – vlastní názvy záložek** (doplněno): záložku přejmenuješ tužkou nebo dvojklikem (Enter uloží, Esc zruší).
   Název se ukládá do `meta.title` zápisku, prázdný název vrací výchozí „Strana N“. Název se už neodvozuje
   z prvního řádku textu. Editor textu ukládá jen text, název zůstane zachovaný.
+
+## Úpravy 22. kolo – drop šance a ceny u dalších modů
+- `ModEntry.chance` nahradilo `chances: { label, percent }[]` (label = rotace u Arbitrations) a `note` (cena/podmínka).
+  Starší data bundle se převádí v `ItemDataRepository`.
+- Šance se berou z oficiálních drop tabulek ve WFItems (`dropsFrom` – regex na místo dropu): Corrupted (Derelict Vault,
+  každý 4,17 %), Eidolon (Teralyst/Gantulyst/Hydrolyst), Arbitration odměny (A/B/C rotace), Ropalolyst (20 %).
+  Ruční šance (Nightmare, Specter) mají přednost.
+- Ceny/podmínky (`note`) podle wiki: Arbitration Honors 20 Vitus Essence (Preparation, Aerial Ace, Mending Shot,
+  Energizing Shot 30), Galvanized 20 Vitus Essence, Archon 40 Stock u Chippera (Rank 3: Fort), Thermia Fractures
+  jednorázově za 25/50 bodů (šance neexistuje).
+- Acolyte: podle wiki dnes Acolyti dropují 6 modů Primary/Secondary Merciless, Dexterity, Deadhead (každý 16,67 %),
+  ne mody ze skupiny „Acolyte mody“ (ty jsou dnes z Cambion Drift bounty apod.). Šance proto nedoplněny – čeká na rozhodnutí.
+- Baro Ki'Teer: Warframe Status API má ceny jen u aktuálního inventáře během návštěvy, ne ceník Primed modů → nedoplněno.
+
+## Úpravy 23. kolo – bez Acolyte a Umbral, ceny u Bara
+- Skupiny **Acolyte** (zastaralý seznam – Acolyti dnes dropují arcany) a **Umbral & Sacrificial** odebrány.
+  Uložená zaškrtnutí těch modů zůstávají v datech, jen se nezobrazují.
+- **Primed mody**: cena u Baro Ki'Teera – dukáty žlutě „d“, kredity světle modře „c“. Zdroj: datový modul wiki
+  `Module:Baro/data` (DucatCost/CreditCost), uloženo v `PRIMED_BARO_PRICES`. Ceny jsou u předmětu pevné.
+  Primed Fury, Vigor, Shred a Sure Footed Baro neprodává → „Daily Tribute“. API ceny nemá (jen aktuální inventář).
+- Typ modu se na dlaždici nezobrazuje, když jen opakuje nadpis sekce („Melee“ pod Melee); Shotgun v sekci Primary
+  nebo Arch-Gun v Archwing zůstávají vidět.

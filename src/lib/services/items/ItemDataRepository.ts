@@ -1,6 +1,6 @@
 import { asset } from '$app/paths';
 import { t } from '#lib/i18n/index.svelte.ts';
-import type { HelminthFrame, LandingCraft, MasteryTab, ModGroup, PrimeTab } from '#lib/types/items.ts';
+import type { HelminthFrame, LandingCraft, MasteryTab, ModEntry, ModGroup, PrimeTab } from '#lib/types/items.ts';
 
 type Fetch = typeof fetch;
 type AssetPath = Parameters<typeof asset>[0];
@@ -40,7 +40,13 @@ function normalizeModGroups(groups: ModGroup[]): ModGroup[] {
     sections: g.sections ?? [],
     collapsibleSections: g.collapsibleSections ?? false,
     sectionLayout: g.sectionLayout ?? 'columns',
-    mods: g.mods.map((m) => ({ ...m, section: m.section ?? null, chance: m.chance ?? null }))
+    mods: g.mods.map(({ chance, ...m }: ModEntry & { chance?: number | null }) => ({
+      ...m,
+      section: m.section ?? null,
+      chances: m.chances ?? (chance != null ? [{ label: null, percent: chance }] : []),
+      baro: m.baro ?? null,
+      note: m.note ?? null
+    }))
   }));
 }
 

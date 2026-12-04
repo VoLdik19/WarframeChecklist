@@ -37,7 +37,7 @@
 
 {#snippet grid()}
   <TrackerGrid items={visible} columns={stacked ? MOD_GRID_COLUMNS : SECTION_LIST_COLUMNS} dense>
-    {#snippet item(mod)}<ModTile {mod} />{/snippet}
+    {#snippet item(mod)}<ModTile {mod} sectionLabel={tr(section.label)} />{/snippet}
   </TrackerGrid>
 {/snippet}
 

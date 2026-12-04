@@ -157,9 +157,29 @@ const typeRank = (type = '') => {
   return i === -1 ? MOD_TYPE_ORDER.length : i;
 };
 
+/**
+ * Drop chances of a mod: the manual one from data-config, otherwise the matching WFItems drop locations
+ * (official drop tables). Arbitration-style locations get their rotation ("A"/"B"/"C") as a label.
+ */
+function modChances(mod, manual, dropsFrom) {
+  if (manual !== null) return [{ label: null, percent: manual }];
+  if (!dropsFrom) return [];
+  const seen = new Set();
+  return (mod.drops ?? [])
+    .filter((d) => dropsFrom.test(d.location))
+    .map((d) => ({ label: d.location.match(/Rotation ([A-Z])$/)?.[1] ?? null, percent: d.chance }))
+    .filter((c) => (seen.has(`${c.label}:${c.percent}`) ? false : (seen.add(`${c.label}:${c.percent}`), true)))
+    .sort((a, b) => (a.label ?? '').localeCompare(b.label ?? ''));
+}
+
+const maxChance = (entry) => Math.max(0, ...entry.chances.map((c) => c.percent));
+
 function buildMods() {
   const mods = uniqueByName(new Items({ category: ['Mods'] }).filter((m) => m.name && !/Riven/.test(m.type ?? '')));
-  return MOD_GROUPS.map(({ match, sections = [], sectionOf, chanceOf, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
+  return MOD_GROUPS.map(({ match, sections = [], sectionOf, chanceOf, noteOf, dropsFromOf, note = null, dropsFrom = null, baroPrices = {}, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
+    // WFItems and the wiki differ in capitalisation ("Bane Of" / "Bane of").
+    const baroByName = new Map(Object.entries(baroPrices).map(([name, price]) => [name.toLowerCase(), price]));
+    const baroOf = (mod) => baroByName.get(mod.name.toLowerCase()) ?? null;
     const sectionIndex = (id) => {
       const i = sections.findIndex((s) => s.id === id);
       return i === -1 ? sections.length : i;
@@ -171,14 +191,16 @@ function buildMods() {
       rarity: m.rarity ?? 'Common',
       type: m.type ?? '',
       section: sectionOf ? sectionOf(m) : null,
-      chance: chanceOf ? chanceOf(m) : null
+      chances: modChances(m, chanceOf?.(m) ?? null, dropsFromOf?.(m) ?? dropsFrom),
+      baro: baroOf(m) ? { ducats: baroOf(m)[0], credits: baroOf(m)[1] } : null,
+      note: baroOf(m) ? null : (noteOf?.(m) ?? note)
     }));
     for (const e of entries) if (sectionOf && !sections.some((s) => s.id === e.section)) console.warn(`[mods] ${group.id}: "${e.name}" has no section`);
     // Within a section: most likely drop first (like the wiki drop tables), then by type and name.
     entries.sort(
       (a, b) =>
         sectionIndex(a.section) - sectionIndex(b.section) ||
-        (b.chance ?? 0) - (a.chance ?? 0) ||
+        maxChance(b) - maxChance(a) ||
         typeRank(a.type) - typeRank(b.type) ||
         a.name.localeCompare(b.name)
     );

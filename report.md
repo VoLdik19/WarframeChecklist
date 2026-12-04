@@ -72,3 +72,5 @@
 - **Zápisky**: volný zápisník se záložkami (Nový / přepínání / přejmenování / mazání), ukládá se automaticky a synchronizuje s účtem (vyžaduje migraci `0003_more_kinds.sql`).
 - **Helminth**: schopnosti opravené podle wiki, kompaktní dlaždice a 13 vlastních schopností Helmintha; počítadlo sedí s hrou.
 - **Landing Craft**: rozdělení na lodě ze součástek a bez součástek, kompaktnější karty.
+- **Mody**: drop šance i u Corrupted, Eidolon, Arbitration (podle rotace) a Ropalolysta; ceny u Arbitration Honors, Galvanized a Archon modů; body u Thermia Fractures.
+- **Mody**: bez zastaralých Acolyte a Umbral skupin; Primed mody s cenou u Bara (d/c); typ modu jen když neopakuje sekci.

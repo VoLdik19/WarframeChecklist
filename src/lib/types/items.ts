@@ -59,8 +59,12 @@ export interface ModEntry {
   type: string;
   /** Id of the ModSection it belongs to (null when the group has no sections). */
   section: string | null;
-  /** Drop chance in percent from the source's drop table (null when not curated). */
-  chance: number | null;
+  /** Drop chances in percent; `label` is the rotation (Arbitrations), null for a single chance. Empty = none known. */
+  chances: { label: string | null; percent: number }[];
+  /** Baro Ki'Teer price (fixed per item). */
+  baro: { ducats: number; credits: number } | null;
+  /** Price or condition instead of a chance, e.g. "20 Vitus Essence", "40 Stock", "25 points". */
+  note: LocalizedText | string | null;
 }
 
 export interface ModSection {
