@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBaroData } from './baro.mjs';
-import { HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, LANDING_CRAFT_ABILITIES, MOD_GROUPS, resolveTab } from './data-config.mjs';
+import { EXTRA_PRIMES, HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, LANDING_CRAFT_ABILITIES, MOD_GROUPS, resolveTab } from './data-config.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'static/data');
@@ -53,11 +53,39 @@ function uniqueByName(items) {
   return items.filter((i) => (seen.has(i.name) ? false : (seen.add(i.name), true)));
 }
 
-function buildPrimes(items) {
+/** Blueprint first (as in the in-game Foundry list), the rest keeps the WFItems order. */
+const blueprintFirst = (parts) => [...parts.filter((p) => p.name === 'Blueprint'), ...parts.filter((p) => p.name !== 'Blueprint')];
+
+/**
+ * Parts of a prime item: tradeable prime parts (they have a ducat price) plus whole prime weapons the recipe
+ * consumes – Akbronco Prime needs 2× Bronco Prime (WFItems lists the weapon twice, once per copy).
+ */
+function primeParts(item, itemId, primeNames) {
+  const parts = [];
+  for (const c of item.components) {
+    const isWeapon = !c.primeSellingPrice && primeNames.has(c.name);
+    if (!c.primeSellingPrice && !isWeapon) continue;
+    const same = parts.find((p) => p.name === c.name);
+    if (same) {
+      same.required += c.itemCount ?? 1;
+      continue;
+    }
+    parts.push({
+      id: `${itemId}/${slug(c.name)}`,
+      name: c.name,
+      image: c.imageName ?? null,
+      required: c.itemCount ?? 1,
+      ducats: isWeapon ? null : c.primeSellingPrice
+    });
+  }
+  return blueprintFirst(parts);
+}
+
+function buildPrimes(items, extras) {
   const primes = uniqueByName(items.filter((i) => i.isPrime && i.components?.some((c) => c.primeSellingPrice)));
-  const entries = primes
-    .map((item) => {
-      const tab = resolveTab(item);
+  const primeNames = new Set(primes.map((i) => i.name));
+  const entries = [...primes.map((item) => ({ item, tab: resolveTab(item) })), ...extras]
+    .map(({ item, tab }) => {
       if (!tab) return null;
       const itemId = slug(item.name);
       return {
@@ -67,21 +95,18 @@ function buildPrimes(items) {
           name: item.name,
           image: item.imageName ?? null,
           vaulted: Boolean(item.vaulted),
-          parts: item.components
-            .filter((c) => c.primeSellingPrice)
-            .map((c) => ({
-              id: `${itemId}/${slug(c.name)}`,
-              name: c.name,
-              image: c.imageName ?? null,
-              required: c.itemCount ?? 1,
-              ducats: c.primeSellingPrice
-            }))
+          parts: primeParts(item, itemId, primeNames)
         }
       };
     })
     .filter(Boolean);
   return toTabs(entries);
 }
+
+/** Mastery XP per rank: 200 for frames, companions, Archwings, Necramechs and K-Drives, 100 for weapons (wiki). */
+const MASTERY_200 = new Set(['Warframes', 'Archwing', 'Pets', 'Sentinels']);
+const masteryXp = (item) =>
+  (MASTERY_200.has(item.category) || item.type === 'K-Drive Component' ? 200 : 100) * (item.maxLevelCap ?? 30);
 
 function buildMastery(items) {
   const masterable = uniqueByName(items.filter((i) => i.masterable));
@@ -91,7 +116,7 @@ function buildMastery(items) {
       if (!tab) return null;
       return {
         tab,
-        item: { id: slug(item.name), name: item.name, image: item.imageName ?? null, isPrime: Boolean(item.isPrime) }
+        item: { id: slug(item.name), name: item.name, image: item.imageName ?? null, isPrime: Boolean(item.isPrime), xp: masteryXp(item) }
       };
     })
     .filter(Boolean);
@@ -246,7 +271,13 @@ mkdirSync(outDir, { recursive: true });
 const items = new Items({ category: ITEM_CATEGORIES });
 
 console.log('Building local WFItems data bundle…');
-write('primes', buildPrimes(items));
+// Prime items WFItems does not mark as prime (e.g. the Kavasa collar is a "Skin").
+const extraPrimes = EXTRA_PRIMES.map(({ name, tab }) => {
+  const item = new Items({ category: ['Skins'] }).find((i) => i.name === name);
+  if (!item) console.warn(`  ! extra prime "${name}" not found in WFItems`);
+  return item ? { item, tab } : null;
+}).filter(Boolean);
+write('primes', buildPrimes(items, extraPrimes));
 write('mastery', buildMastery(items));
 write('helminth', buildHelminth(items));
 write('mods', buildMods(await loadBaroData()));

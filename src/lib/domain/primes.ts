@@ -30,3 +30,20 @@ export function toggleWholeItem(item: PrimeItem) {
 
 /** Search text for a prime item: its name plus part names, so "ash neuroptics" finds the right card. */
 export const primeSearchText = (item: PrimeItem) => [item.name, ...item.parts.map((p) => p.name)].join(' ');
+
+/** Parts still missing (a 2× Blade with one owned counts as 1). */
+export const missingParts = (item: PrimeItem) => item.parts.reduce((n, p) => n + p.required - ownedParts(p), 0);
+
+export type PrimeSort = 'default' | 'name' | 'fewest';
+
+/**
+ * `fewest`: items you are closest to finishing first (e.g. to trade for the last part); finished items go last.
+ * Ties and `name` are alphabetical; `default` keeps the category order.
+ */
+export function sortPrimes(items: PrimeItem[], sort: PrimeSort): PrimeItem[] {
+  if (sort === 'default') return items;
+  const byName = (a: PrimeItem, b: PrimeItem) => a.name.localeCompare(b.name);
+  if (sort === 'name') return [...items].sort(byName);
+  const rank = (item: PrimeItem) => missingParts(item) || Number.MAX_SAFE_INTEGER;
+  return [...items].sort((a, b) => rank(a) - rank(b) || byName(a, b));
+}

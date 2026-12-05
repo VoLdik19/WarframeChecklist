@@ -13,6 +13,9 @@
 
   /** Daily Tribute rewards are not bought, so they are a muted silver badge instead of gold price text. */
   const DAILY_TRIBUTE = 'Daily Tribute';
+  /** Daily Tribute milestones offering the mod (wiki): choices at days 200, 400, 600 and 900; Sure Footed from day 400. */
+  const TRIBUTE_DAYS: Record<string, string> = { 'Primed Sure Footed': '400, 600, 900' };
+  const tributeDays = $derived(TRIBUTE_DAYS[mod.name] ?? '200, 400, 600, 900');
   const percent = (value: number) => `${value.toLocaleString(i18n.intl, { minimumFractionDigits: 2 })} %`;
   /** Baro visits start on Fridays; the wiki stores the day as YYYY-MM-DD. */
   const lastVisit = $derived(
@@ -40,25 +43,30 @@
     Baro mods have two values, so they keep a fixed layout instead: price on line 2, last visit on line 3.
   -->
   {#snippet aside()}
-    {#if !mod.baro && extra}
+    {#if !mod.baro && extra && mod.note !== DAILY_TRIBUTE}
       <span
         class="text-[11px] leading-tight font-medium tabular-nums {mod.chances.length > 0
           ? 'text-slate-400'
-          : mod.note === DAILY_TRIBUTE
-            ? 'rounded bg-slate-400/15 px-1.5 text-[10px] tracking-wide text-slate-400 uppercase ring-1 ring-slate-400/30'
-            : 'text-gold-300/80'}">{extra}</span
+          : 'text-gold-300/80'}">{extra}</span
       >
     {/if}
   {/snippet}
   {#snippet subtitle()}
     {#if mod.baro}
-      <span class="mt-1 flex items-baseline gap-2 text-[11px] leading-tight font-medium tabular-nums">
+      <span class="mt-1 flex h-4 items-center gap-2 text-[11px] leading-none font-medium tabular-nums">
         <span class="text-gold-300">{formatNumber(mod.baro.ducats)} d</span>
         <span class="text-sky-300">{formatNumber(mod.baro.credits)} c</span>
       </span>
     {/if}
     {#if lastVisit}
-      <span class="mt-0.5 block text-[10px] leading-tight text-slate-500">{t('mods.lastBaroVisit', { date: lastVisit })}</span>
+      <span class="mt-0.5 block h-3.5 text-[10px] leading-3.5 text-slate-500">{t('mods.lastBaroVisit', { date: lastVisit })}</span>
+    {/if}
+    {#if mod.note === DAILY_TRIBUTE}
+      <!-- Same three lines as a Baro tile (name, badge, where it comes from), so all Primed tiles match. -->
+      <span class="mt-1 flex h-4 items-center">
+        <span class="rounded bg-slate-400/15 px-1.5 text-[10px] leading-tight font-medium tracking-wide text-slate-400 uppercase ring-1 ring-slate-400/30">{DAILY_TRIBUTE}</span>
+      </span>
+      <span class="mt-0.5 block h-3.5 text-[10px] leading-3.5 text-slate-500">{t('mods.dailyTributeHint', { days: tributeDays })}</span>
     {/if}
   {/snippet}
 </TrackableTile>

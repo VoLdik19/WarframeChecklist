@@ -7,6 +7,11 @@ export const cs = {
   'common.loading': 'Načítám…',
   'common.nothingHere': 'Nic tu není.',
   'common.noMatch': 'Nic neodpovídá filtru.',
+  'common.sort': 'Řazení',
+  'sort.default': 'Výchozí',
+  'sort.name': 'A–Z',
+  'sort.fewestMissing': 'Nejméně chybí',
+  'sort.mastery': 'Nemasterované první',
   'common.statusFilter': 'Filtr stavu',
   'common.search': 'Hledat…',
   'common.updating': 'probíhá aktualizace…',
@@ -102,6 +107,9 @@ export const cs = {
   'mastery.everythingLabel': 'Celý codex',
   'mastery.mastered': '{label}: masterováno',
   'mastery.emptyCategory': 'V této kategorii nejsou žádné položky.',
+  'mastery.rankTitle': 'Mastery Rank z vyplněných položek',
+  'mastery.rankNext': 'Do {rank} zbývá {xp} XP',
+  'mastery.rankNote': 'Počítá jen zaškrtnuté položky: zbraň 3 000 XP, warframe, companion, Archwing a K-Drive 6 000, Kuva/Tenet/Coda zbraně a Paracesis 4 000, Necramech 8 000. Ve hře máš navíc XP za mise na star chartu, junctions a intrinsics, takže tvůj skutečný rank bude o něco vyšší – star chart s junctions zhruba 27 500 XP, Steel Path dalších asi 27 500 a intrinsics až 135 000.',
   'mastery.search': 'Hledat v codexu…',
 
   // landing craft
@@ -132,9 +140,14 @@ export const cs = {
   'helminth.subsumedCount': 'Subsumnuté warframy: {done}/{total}',
   'helminth.availableAbilities': 'Dostupné Helminth schopnosti',
   'helminth.pickAbility': 'Vyber schopnost',
+  'helminth.ownGroup': 'Helminth schopnosti',
+  'helminth.ownGroupHint': 'Vlastní schopnosti Helmintha – odemykáš je jeho levelováním.',
+  'helminth.subsumeGroup': 'Subsume schopnosti',
+  'helminth.subsumeGroupHint': 'Schopnosti, které Helminth získá, když mu dáš (subsume) warframe.',
   'helminth.search': 'Hledat warframe nebo schopnost…',
 
   // mods
+  'mods.dailyTributeHint': 'Odměna za přihlášení ve dny {days}',
   'mods.lastBaroVisit': 'Naposledy u Bara {date}',
   'mods.title': 'Speciální mody',
   'mods.description': 'Mody, které nepadají běžně – podle seznamů na Warframe wiki. Zaškrtni, co už máš.',

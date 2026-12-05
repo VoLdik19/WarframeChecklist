@@ -319,3 +319,22 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   `TrackerToolbar` až v prohlížeči, stránky jsou prerenderované). Hotová kategorie je zelená a vede bez filtru.
 - „Nejblíž dokončení“: rozdělaná, nedokončená skupina s nejvyšším podílem hotového (při shodě ta, kde zbývá méně) –
   skupiny modů, kategorie Prime parts a Mastery, Helminth, Landing Craft. Odkaz na skupinu modů ji i rozbalí.
+
+## Úpravy 28. kolo – Prime parts, Mastery Rank, Helminth
+- Primed mody: Daily Tribute má odznak vlevo pod názvem a řádek „Odměna za přihlašování“, takže všechny Primed dlaždice
+  mají 3 řádky jako Baro mody. Mřížka max. 3 sloupce, aby se dlouhé názvy vešly na řádek (na mobilu 2 sloupce,
+  dlouhé názvy se zalomí, dlaždice v řádku mají stejnou výšku).
+- Wiki „i“ je kreslené SVG místo kurzívního písmene, které se podle fontu a pozice posouvalo mimo střed kroužku.
+- Prime parts: Blueprint je vždy první. Akimbo zbraně mají jako součástku zbraň, ze které se craftí (Akbronco Prime:
+  Bronco Prime ×2) – WFItems ji uvádí dvakrát bez ceny v ducatech, sloučí se do jednoho řádku s počítadlem.
+  Kavasa Prime Kubrow Collar přidán do Companions (`EXTRA_PRIMES` v data-config, ve WFItems je jako „Skin“).
+  Každá vlastněná součástka má zelený řádek, rozdělaná (1/2) jantarový.
+- Řazení: Prime parts Výchozí / A–Z / Nejméně chybí (hotové na konec); Mastery Výchozí / A–Z / Nemasterované první.
+- Mastery Rank z vyplněných položek pod kartami na stránce Mastery: MR N = 2 500 × N² XP, po MR 30 každý Legendary
+  rank +147 500 (wiki). XP za položku se počítá při buildu: 200 × max. rank pro warframy, companiony, Archwingy,
+  Necramechy a K-Drivy, 100 × max. rank pro zbraně (max. rank 40 u Kuva/Tenet/Coda, Paracesis a Necramechů).
+  Star chart, junctions a intrinsics se nepočítají – je to napsané pod odhadem.
+- Daily Tribute Primed mody: „Odměna za přihlášení ve dny 200, 400, 600, 900“ (Primed Sure Footed až od dne 400; wiki).
+- Součástku prime itemu odklikneš kliknutím kamkoli na řádek: jednu přepne, u 2× jen přidává kus (max. do
+  potřebného počtu, ubrat jde jen tlačítkem −). Checkbox / počítadlo dál fungují; zkratka na řádku je jen pro myš a dotyk, klávesnice používá ovládání vpravo.
+- Helminth: dvě sbalitelné skupiny (Helminth schopnosti, Subsume schopnosti); hotová skupina se přesune dolů.

@@ -37,7 +37,7 @@
       {complete ? t('primes.clear') : t('primes.all')}
     </button>
   </header>
-  <ul class="mt-2 divide-y divide-void-700/60">
+  <ul class="mt-2 space-y-1">
     {#each item.parts as part (part.id)}
       <PrimePartRow {part} itemName={item.name} />
     {/each}

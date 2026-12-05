@@ -8,9 +8,12 @@
     query: string;
     filter: CompletionFilter;
     placeholder?: string;
+    /** Optional sort switch (e.g. Default / A–Z / Fewest missing). */
+    sort?: string;
+    sortOptions?: { value: string; label: string }[];
   }
 
-  let { query = $bindable(), filter = $bindable(), placeholder }: Props = $props();
+  let { query = $bindable(), filter = $bindable(), placeholder, sort = $bindable(), sortOptions }: Props = $props();
   // Overview links open a list already filtered ("?filter=missing").
   $effect(() => {
     const fromUrl = filterFromUrl();
@@ -21,5 +24,10 @@
 
 <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
   <SearchInput bind:value={query} {placeholder} />
-  <SegmentedControl options={filters} bind:value={filter} label={t('common.statusFilter')} />
+  <div class="flex flex-wrap items-center gap-2">
+    {#if sortOptions && sort !== undefined}
+      <SegmentedControl options={sortOptions} bind:value={sort} label={t('common.sort')} />
+    {/if}
+    <SegmentedControl options={filters} bind:value={filter} label={t('common.statusFilter')} />
+  </div>
 </div>

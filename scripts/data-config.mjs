@@ -37,6 +37,9 @@ export function resolveTab(item) {
   }
 }
 
+/** Prime items outside the usual categories, added to Prime parts by name. */
+export const EXTRA_PRIMES = [{ name: 'Kavasa Prime Kubrow Collar', tab: 'companions' }];
+
 /**
  * Ability each warframe grants when subsumed into the Helminth – "Subsumable Ability Checklist" on
  * https://wiki.warframe.com/w/Helminth (the wiki is authoritative).

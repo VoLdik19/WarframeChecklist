@@ -14,7 +14,8 @@ export interface PrimePart {
   image: string | null;
   /** How many of this part the recipe needs (e.g. 2× Blade). */
   required: number;
-  ducats: number;
+  /** Ducat value; null for whole prime weapons used in the recipe (Bronco Prime for Akbronco Prime). */
+  ducats: number | null;
 }
 
 export interface PrimeItem {
@@ -30,6 +31,8 @@ export interface MasteryItem {
   name: string;
   image: string | null;
   isPrime: boolean;
+  /** Mastery XP for maxing the item (3 000 weapon, 6 000 frame, 4 000 Kuva/Tenet/Coda, 8 000 Necramech). */
+  xp: number;
 }
 
 export interface Ability {

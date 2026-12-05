@@ -4,7 +4,7 @@
   import Collapsible from '#lib/components/ui/Collapsible.svelte';
   import { progress } from '#lib/stores/progress.svelte.ts';
   import type { ModEntry, ModSection } from '#lib/types/items.ts';
-  import { MOD_GRID_COLUMNS, SECTION_LIST_COLUMNS } from './grid.ts';
+  import { BARO_GRID_COLUMNS, MOD_GRID_COLUMNS, SECTION_LIST_COLUMNS } from './grid.ts';
   import ModTile from './ModTile.svelte';
 
   interface Props {
@@ -36,7 +36,7 @@
 {/snippet}
 
 {#snippet grid()}
-  <TrackerGrid items={visible} columns={stacked ? MOD_GRID_COLUMNS : SECTION_LIST_COLUMNS} dense>
+  <TrackerGrid items={visible} columns={stacked ? (all.some((m) => m.baro) ? BARO_GRID_COLUMNS : MOD_GRID_COLUMNS) : SECTION_LIST_COLUMNS} dense>
     {#snippet item(mod)}<ModTile {mod} />{/snippet}
   </TrackerGrid>
 {/snippet}
