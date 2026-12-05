@@ -325,7 +325,7 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   mají 3 řádky jako Baro mody. Mřížka max. 3 sloupce, aby se dlouhé názvy vešly na řádek (na mobilu 2 sloupce,
   dlouhé názvy se zalomí, dlaždice v řádku mají stejnou výšku).
 - Wiki „i“ je kreslené SVG místo kurzívního písmene, které se podle fontu a pozice posouvalo mimo střed kroužku.
-- Prime parts: Blueprint je vždy první. Akimbo zbraně mají jako součástku zbraň, ze které se craftí (Akbronco Prime:
+- Prime parts: Blueprint je vždy první, zbraně potřebné na craft (Bronco Prime u Akbronco) vždy poslední. Akimbo zbraně mají jako součástku zbraň, ze které se craftí (Akbronco Prime:
   Bronco Prime ×2) – WFItems ji uvádí dvakrát bez ceny v ducatech, sloučí se do jednoho řádku s počítadlem.
   Kavasa Prime Kubrow Collar přidán do Companions (`EXTRA_PRIMES` v data-config, ve WFItems je jako „Skin“).
   Každá vlastněná součástka má zelený řádek, rozdělaná (1/2) jantarový.

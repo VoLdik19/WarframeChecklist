@@ -53,8 +53,12 @@ function uniqueByName(items) {
   return items.filter((i) => (seen.has(i.name) ? false : (seen.add(i.name), true)));
 }
 
-/** Blueprint first (as in the in-game Foundry list), the rest keeps the WFItems order. */
-const blueprintFirst = (parts) => [...parts.filter((p) => p.name === 'Blueprint'), ...parts.filter((p) => p.name !== 'Blueprint')];
+/**
+ * Blueprint first (as in the in-game Foundry list), whole weapons the recipe uses (no ducat value) last,
+ * the rest keeps the WFItems order.
+ */
+const partOrder = (p) => (p.name === 'Blueprint' ? 0 : p.ducats === null ? 2 : 1);
+const blueprintFirst = (parts) => [...parts].sort((a, b) => partOrder(a) - partOrder(b));
 
 /**
  * Parts of a prime item: tradeable prime parts (they have a ducat price) plus whole prime weapons the recipe
