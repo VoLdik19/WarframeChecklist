@@ -338,3 +338,12 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Součástku prime itemu odklikneš kliknutím kamkoli na řádek: jednu přepne, u 2× jen přidává kus (max. do
   potřebného počtu, ubrat jde jen tlačítkem −). Checkbox / počítadlo dál fungují; zkratka na řádku je jen pro myš a dotyk, klávesnice používá ovládání vpravo.
 - Helminth: dvě sbalitelné skupiny (Helminth schopnosti, Subsume schopnosti); hotová skupina se přesune dolů.
+
+## Úpravy 29. kolo – mastery mimo codex
+- Pod odhadem Mastery Ranku jsou další zdroje (wiki, Total Mastery): Star Chart (všechny nody 14 569 XP, jedno políčko,
+  protože ne každý nod dává XP), Junctions 0–13 × 1 000, totéž pro Steel Path; Railjack Intrinsics (Tactical, Piloting,
+  Gunnery, Engineering, Command) a Drifter Intrinsics (Combat, Riding, Opportunity, Endurance) 0–10 × 1 500 za rank;
+  Plexus 6 000 (není v datech WFItems). Ukládají se jako `mastered` s klíčem `source:<id>` a hodnotou = počet,
+  takže není potřeba migrace v Supabase.
+- Do Codexu (Modular) přibyly Amp prismy (8) a sekundární Kitguny Sporelacer a Vermisplicer – WFItems je nemá
+  označené jako masterable (`EXTRA_MASTERY`). Drobné rozdíly vůči wiki zůstávají (robotické zbraně, exkluzivní věci).

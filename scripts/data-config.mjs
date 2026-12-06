@@ -37,6 +37,12 @@ export function resolveTab(item) {
   }
 }
 
+/** Masterable items WFItems does not flag (Amp prisms – an Amp counts by its prism – and the secondary Kitguns). */
+export const EXTRA_MASTERY = [
+  'Raplak Prism', 'Shwaak Prism', 'Granmu Prism', 'Rahn Prism', 'Cantic Prism', 'Lega Prism', 'Klamora Prism', 'Mote Prism',
+  'Sporelacer', 'Vermisplicer'
+];
+
 /** Prime items outside the usual categories, added to Prime parts by name. */
 export const EXTRA_PRIMES = [{ name: 'Kavasa Prime Kubrow Collar', tab: 'companions' }];
 

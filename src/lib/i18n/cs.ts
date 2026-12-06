@@ -107,9 +107,15 @@ export const cs = {
   'mastery.everythingLabel': 'Celý codex',
   'mastery.mastered': '{label}: masterováno',
   'mastery.emptyCategory': 'V této kategorii nejsou žádné položky.',
-  'mastery.rankTitle': 'Mastery Rank z vyplněných položek',
+  'mastery.rankTitle': 'Mastery Rank',
   'mastery.rankNext': 'Do {rank} zbývá {xp} XP',
-  'mastery.rankNote': 'Počítá jen zaškrtnuté položky: zbraň 3 000 XP, warframe, companion, Archwing a K-Drive 6 000, Kuva/Tenet/Coda zbraně a Paracesis 4 000, Necramech 8 000. Ve hře máš navíc XP za mise na star chartu, junctions a intrinsics, takže tvůj skutečný rank bude o něco vyšší – star chart s junctions zhruba 27 500 XP, Steel Path dalších asi 27 500 a intrinsics až 135 000.',
+  'mastery.rankNote': 'Codex: zbraň, Amp a Kitgun 3 000 XP; warframe, companion, Archwing a K-Drive 6 000; Kuva/Tenet/Coda zbraně a Paracesis 4 000; Necramech 8 000. Níže doplň star chart (všechny nody 14 569 XP, Steel Path totéž), junctions (1 000 XP za každý) a ranky intrinsics (1 500 XP za rank). Star chart je jedno políčko, protože ne každý nod dává XP – zaškrtni ho, až máš vše dokončené.',
+  'mastery.sourcesTitle': 'Další mastery mimo codex',
+  'mastery.source.starChart': 'Star Chart a Junctions',
+  'mastery.source.railjack': 'Railjack Intrinsics',
+  'mastery.source.drifter': 'Drifter Intrinsics',
+  'mastery.source.other': 'Ostatní',
+  'mastery.source.perStep': '{xp} XP / bod',
   'mastery.search': 'Hledat v codexu…',
 
   // landing craft

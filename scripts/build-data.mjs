@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBaroData } from './baro.mjs';
-import { EXTRA_PRIMES, HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, LANDING_CRAFT_ABILITIES, MOD_GROUPS, resolveTab } from './data-config.mjs';
+import { EXTRA_MASTERY, EXTRA_PRIMES, HELMINTH_ABILITIES, HELMINTH_EXCLUDED, ITEM_TABS, LANDING_CRAFT_ABILITIES, MOD_GROUPS, resolveTab } from './data-config.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'static/data');
@@ -113,10 +113,13 @@ const masteryXp = (item) =>
   (MASTERY_200.has(item.category) || item.type === 'K-Drive Component' ? 200 : 100) * (item.maxLevelCap ?? 30);
 
 function buildMastery(items) {
-  const masterable = uniqueByName(items.filter((i) => i.masterable));
+  // WFItems does not flag Amp prisms and the secondary Kitguns as masterable, though they give mastery (wiki).
+  const extra = new Items({ category: ['Misc'] }).filter((i) => EXTRA_MASTERY.includes(i.name));
+  for (const name of EXTRA_MASTERY) if (!extra.some((i) => i.name === name)) console.warn(`  ! extra mastery item "${name}" not found`);
+  const masterable = uniqueByName([...items.filter((i) => i.masterable), ...extra]);
   const entries = masterable
     .map((item) => {
-      const tab = resolveTab(item);
+      const tab = EXTRA_MASTERY.includes(item.name) ? 'modular' : resolveTab(item);
       if (!tab) return null;
       return {
         tab,

@@ -103,9 +103,15 @@ export const en: Record<MessageKey, string> = {
   'mastery.everythingLabel': 'Whole Codex',
   'mastery.mastered': '{label}: mastered',
   'mastery.emptyCategory': 'There are no items in this category.',
-  'mastery.rankTitle': 'Mastery Rank from checked items',
+  'mastery.rankTitle': 'Mastery Rank',
   'mastery.rankNext': '{xp} XP to {rank}',
-  'mastery.rankNote': 'Counts checked items only: weapon 3,000 XP; Warframe, companion, Archwing and K-Drive 6,000; Kuva/Tenet/Coda weapons and Paracesis 4,000; Necramech 8,000. In game you also get XP from star chart missions, junctions and intrinsics, so your real rank will be somewhat higher – roughly 27,500 XP for the star chart with junctions, about 27,500 more for Steel Path and up to 135,000 for intrinsics.',
+  'mastery.rankNote': 'Codex: weapon, Amp and Kitgun 3,000 XP; Warframe, companion, Archwing and K-Drive 6,000; Kuva/Tenet/Coda weapons and Paracesis 4,000; Necramech 8,000. Add the star chart below (all nodes 14,569 XP, Steel Path the same), junctions (1,000 XP each) and intrinsic ranks (1,500 XP per rank). The star chart is one box because not every node gives XP – tick it once everything is done.',
+  'mastery.sourcesTitle': 'Other mastery outside the Codex',
+  'mastery.source.starChart': 'Star Chart and Junctions',
+  'mastery.source.railjack': 'Railjack Intrinsics',
+  'mastery.source.drifter': 'Drifter Intrinsics',
+  'mastery.source.other': 'Other',
+  'mastery.source.perStep': '{xp} XP each',
   'mastery.search': 'Search the Codex…',
 
   // landing craft

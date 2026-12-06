@@ -6,6 +6,7 @@
   import { estimateMastery, rankLabel } from '#lib/domain/mastery.ts';
   import { formatNumber } from '#lib/i18n/index.svelte.ts';
   import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
+  import MasterySources from '#lib/components/mastery/MasterySources.svelte';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
@@ -35,4 +36,6 @@
     {t('mastery.rankNext', { rank: rankLabel(estimate.rank + 1), xp: formatNumber(estimate.nextXp - estimate.xp) })}
   </p>
   <p class="mt-2 text-[11px] leading-snug text-slate-500">{t('mastery.rankNote')}</p>
+  <h3 class="mt-4 mb-2 text-xs font-semibold tracking-wider text-slate-400 uppercase">{t('mastery.sourcesTitle')}</h3>
+  <MasterySources />
 </section>
