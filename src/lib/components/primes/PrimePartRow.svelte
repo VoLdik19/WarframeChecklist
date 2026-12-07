@@ -41,9 +41,9 @@
 <li
   class="relative flex items-center gap-2 rounded-lg border px-1.5 py-1 transition {crafted
     ? extra > 0
-      ? 'border-gold-500/40 bg-gold-500/10 hover:border-gold-500/70'
-      : `border-transparent ${tradeable ? 'hover:border-gold-500/40' : ''}`
-    : `${part.required > 1 && complete ? '' : 'hover:border-gold-500/40'} ${
+      ? 'border-gold-500/40 bg-gold-500/10 edit-hover:border-gold-500/70'
+      : `border-transparent ${tradeable ? 'edit-hover:border-gold-500/40' : ''}`
+    : `${part.required > 1 && complete ? '' : 'edit-hover:border-gold-500/40'} ${
         complete ? 'border-emerald-500/40 bg-emerald-500/10' : partial ? 'border-amber-500/30 bg-amber-500/5' : 'border-transparent'
       }`}"
 >

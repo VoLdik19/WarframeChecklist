@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Hover highlight of controls that change progress – off while viewing a shared (read-only) link. */
+@custom-variant edit-hover (html:not(.read-only) &:hover);
+
 @theme {
   --color-void-950: #070a12;
   --color-void-900: #0c111d;
@@ -55,4 +58,9 @@
     background: var(--color-gold-500);
     color: var(--color-ink);
   }
+}
+
+/* Read-only shared view: rows that would toggle on click don't look clickable. */
+html.read-only main .cursor-pointer {
+  cursor: default;
 }

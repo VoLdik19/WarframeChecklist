@@ -39,7 +39,7 @@
       {/if}
     </div>
     {#if hasParts}
-      <button type="button" onclick={() => toggleWholeCraft(craft)} class="self-start rounded-md px-2 py-1 text-xs text-gold-400 hover:bg-void-800">
+      <button type="button" onclick={() => toggleWholeCraft(craft)} class="self-start rounded-md px-2 py-1 text-xs text-gold-400 edit-hover:bg-void-800">
         {complete ? t('primes.clear') : t('primes.all')}
       </button>
     {/if}
@@ -60,7 +60,7 @@
           onclick={() => toggleCraftKey(toggle.key)}
           class="flex w-full items-center gap-2 rounded-lg border px-2 py-1 text-left text-sm transition {checked
             ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-200'
-            : 'border-void-700 bg-void-800/60 text-slate-300 hover:border-gold-500/50'}"
+            : 'border-void-700 bg-void-800/60 text-slate-300 edit-hover:border-gold-500/50'}"
         >
           {#if toggle.image}<ItemImage image={toggle.image} alt="" size="sm" dimmed={!checked} />{/if}
           <span class="min-w-0 flex-1 truncate">{toggle.name}</span>

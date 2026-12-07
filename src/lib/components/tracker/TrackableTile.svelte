@@ -34,7 +34,7 @@
     ? 'h-full gap-2 rounded-lg border px-2.5 py-2'
     : 'gap-3 rounded-xl border p-2'} {checked
     ? 'border-emerald-500/50 bg-emerald-500/10'
-    : 'border-void-700 bg-void-900/80 hover:border-gold-500/50'}"
+    : 'border-void-700 bg-void-900/80 edit-hover:border-gold-500/50'}"
 >
   <button
     type="button"

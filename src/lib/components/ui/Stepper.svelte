@@ -10,7 +10,7 @@
   }
 
   let { value, max, label, onChange, open = false }: Props = $props();
-  const btn = 'grid size-6 place-items-center rounded-md bg-void-800 text-slate-300 hover:bg-void-700 disabled:opacity-30';
+  const btn = 'grid size-6 place-items-center rounded-md bg-void-800 text-slate-300 edit-hover:bg-void-700 disabled:opacity-30';
 </script>
 
 <div class="inline-flex items-center gap-1" role="group" aria-label={label}>

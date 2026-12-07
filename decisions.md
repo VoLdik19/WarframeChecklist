@@ -362,3 +362,7 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
 - Sdílení: migrace `0004_share_links.sql` (tabulka `share_links` + RPC `get_shared_progress`, bez zápisků).
   Odkaz `/share/?id=…` přepne aplikaci do režimu jen pro čtení (sessionStorage, modrý pruh nahoře, „Zpět na můj postup“).
   Odkaz vytvoříš / zrušíš na stránce Účet (jen přihlášený).
+- Sdílený odkaz: záložka Zápisky je skrytá (a stránka napíše, že se nesdílí); v režimu jen pro čtení se checkboxy,
+  dlaždice, řádky součástek ani počítadla při najetí myší nezvýrazní (varianta `edit-hover` v app.css, třída `read-only` na `<html>`).
+- Prime Resurgence: věc, kterou už máš (a Relic, ze které ti nic nechybí), je přeškrtnutá bez tečky; odznak „Právě tady“
+  u Varzie není (je tam skoro pořád).

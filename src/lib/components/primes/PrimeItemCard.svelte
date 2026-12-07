@@ -54,8 +54,8 @@
       aria-pressed={crafted}
       title={crafted ? t('primes.uncraftHint') : t('primes.craftHint')}
       class="shrink-0 rounded-md border px-2 py-1 text-xs font-medium transition {crafted
-        ? 'border-gold-500 bg-gold-500 text-ink hover:bg-gold-400'
-        : 'border-gold-500/40 text-gold-400 hover:bg-gold-500/10'}"
+        ? 'border-gold-500 bg-gold-500 text-ink edit-hover:bg-gold-400'
+        : 'border-gold-500/40 text-gold-400 edit-hover:bg-gold-500/10'}"
     >
       {crafted ? '✓ ' : ''}Crafted
     </button>

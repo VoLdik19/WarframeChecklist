@@ -67,7 +67,10 @@
     {#if active && missingCount > 0}
       <Badge tone="gold"><span title={t('trader.missingTitle')}>{t('trader.missing', { count: missingCount })}</span></Badge>
     {/if}
-    <Badge tone={active ? 'success' : 'neutral'}>{active ? t('trader.here') : t('trader.onTheWay')}</Badge>
+    <!-- Varzia is (almost) always there, so "Here now" would only take space. -->
+    {#if !vault || !active}
+      <Badge tone={active ? 'success' : 'neutral'}>{active ? t('trader.here') : t('trader.onTheWay')}</Badge>
+    {/if}
   {/snippet}
 
   <p class="text-sm text-slate-400">
@@ -86,9 +89,10 @@
               <p class="mb-1 text-xs text-slate-500">{column.label}</p>
               <ul class="space-y-1">
                 {#each column.list as m (m.name)}
-                  <li class="flex min-w-0 items-center gap-2">
+                  <!-- Missing: gold dot. Already yours (or nothing left to get from a Relic): struck through. -->
+                  <li class="flex min-w-0 items-center gap-2" title={m.missing ? undefined : t(m.kind === 'relic' ? 'trader.relicDoneHint' : 'trader.ownedHint')}>
                     {@render dot(m)}
-                    <span class="truncate {m.missing ? 'text-gold-200' : 'text-slate-400'}">{m.name}</span>
+                    <span class="truncate {m.missing ? 'text-gold-200' : 'text-slate-500 line-through decoration-slate-500'}">{m.name}</span>
                     <InfoLink name={m.name} />
                   </li>
                 {/each}

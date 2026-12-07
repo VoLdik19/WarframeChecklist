@@ -17,6 +17,10 @@
   $effect(() => {
     document.documentElement.lang = i18n.locale;
   });
+  // `read-only` turns off the hover highlight of checkboxes etc. (the `edit-hover` variant in app.css).
+  $effect(() => {
+    document.documentElement.classList.toggle('read-only', progress.readOnly);
+  });
 
   // Re-bind the progress store whenever the signed-in user changes or a share link is opened / closed.
   $effect(() => {

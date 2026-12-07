@@ -4,6 +4,7 @@
   import { resolve } from '$app/paths';
   import Icon from '#lib/components/ui/Icon.svelte';
   import { NAV_LINKS } from '#lib/config/navigation.ts';
+  import { sharedView } from '#lib/stores/shared-view.svelte.ts';
   import { isPathActive } from '#lib/utils/nav.ts';
 
   interface Props {
@@ -12,11 +13,13 @@
   }
 
   let { variant }: Props = $props();
+  // Notes are private – a shared (read-only) view never shows them.
+  const links = $derived(sharedView.id ? NAV_LINKS.filter((l) => l.href !== '/notes') : NAV_LINKS);
 </script>
 
 {#if variant === 'top'}
   <nav aria-label={t('nav.main')} class="flex h-full items-stretch gap-1">
-    {#each NAV_LINKS as link (link.href)}
+    {#each links as link (link.href)}
       {@const active = isPathActive(page.url.pathname, link.href)}
       <a
         href={resolve(link.href as '/')}
@@ -37,9 +40,10 @@
 {:else}
   <nav
     aria-label={t('nav.main')}
-    class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t border-void-700 bg-void-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+    class="fixed inset-x-0 bottom-0 z-20 grid border-t border-void-700 bg-void-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+    style:grid-template-columns="repeat({links.length}, minmax(0, 1fr))"
   >
-    {#each NAV_LINKS as link (link.href)}
+    {#each links as link (link.href)}
       {@const active = isPathActive(page.url.pathname, link.href)}
       <a
         href={resolve(link.href as '/')}
