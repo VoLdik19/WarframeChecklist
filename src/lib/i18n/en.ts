@@ -68,6 +68,11 @@ export const en: Record<MessageKey, string> = {
   'trader.onTheWay': 'On the way',
   'trader.leavesIn': 'Leaves in',
   'trader.arrivesIn': 'Arrives in',
+  'trader.missing': 'Missing: {count}',
+  'trader.missingTitle': 'Stock you do not have yet',
+  'trader.missingHint': 'You do not have this yet',
+  'trader.relicMissingHint': 'Drops a part you still need',
+  'trader.relics': 'Relics',
   'trader.showLess': 'Show less',
   'trader.showAll': 'Show all ({count})',
 

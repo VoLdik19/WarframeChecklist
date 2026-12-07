@@ -70,6 +70,11 @@ export const cs = {
   'trader.onTheWay': 'Na cestě',
   'trader.leavesIn': 'Odlétá za',
   'trader.arrivesIn': 'Přiletí za',
+  'trader.missing': 'Chybí ti: {count}',
+  'trader.missingTitle': 'Věci z nabídky, které ještě nemáš',
+  'trader.missingHint': 'Ještě nemáš',
+  'trader.relicMissingHint': 'Z této Relic padá díl, který ti chybí',
+  'trader.relics': 'Relics',
   'trader.showLess': 'Zobrazit méně',
   'trader.showAll': 'Zobrazit vše ({count})',
 

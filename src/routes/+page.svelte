@@ -41,8 +41,8 @@
     <CycleGrid worldState={ws} />
 
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      {#if ws.voidTrader}<TraderCard title="Baro Ki'Teer" trader={ws.voidTrader} />{/if}
-      {#if ws.vaultTrader}<TraderCard title="Prime Resurgence (Varzia)" trader={ws.vaultTrader} previewCount={5} />{/if}
+      {#if ws.voidTrader}<TraderCard title="Baro Ki'Teer" trader={ws.voidTrader} catalog={data} />{/if}
+      {#if ws.vaultTrader}<TraderCard title="Prime Resurgence (Varzia)" trader={ws.vaultTrader} catalog={data} vault />{/if}
       <EventsCard events={ws.events ?? []} steelPath={ws.steelPath} />
 
       {#if ws.sortie?.variants?.length}

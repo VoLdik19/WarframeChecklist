@@ -1,5 +1,6 @@
 import { asset } from '$app/paths';
 import { t } from '#lib/i18n/index.svelte.ts';
+import type { StoreIndex } from '#lib/domain/traders.ts';
 import type { HelminthFrame, LandingCraft, MasteryTab, ModEntry, ModGroup, PrimeTab } from '#lib/types/items.ts';
 
 type Fetch = typeof fetch;
@@ -31,6 +32,8 @@ class ItemDataRepository {
   helminth = (fetchFn: Fetch) => this.load<HelminthFrame[]>('helminth', fetchFn).then(normalizeHelminth);
   landingCrafts = (fetchFn: Fetch) => this.load<LandingCraft[]>('landing-crafts', fetchFn);
   mods = (fetchFn: Fetch) => this.load<ModGroup[]>('mods', fetchFn).then(normalizeModGroups);
+  /** Loaded only when a trader is in a relay – it is only needed to read their stock. */
+  storeIndex = (fetchFn: Fetch) => this.load<StoreIndex>('store-index', fetchFn);
 }
 
 /** Tolerates older bundles without sections, so a stale cache can never crash the Mods page. */

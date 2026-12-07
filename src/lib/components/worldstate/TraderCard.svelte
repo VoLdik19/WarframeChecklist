@@ -3,6 +3,9 @@
   import Badge from '#lib/components/ui/Badge.svelte';
   import Card from '#lib/components/ui/Card.svelte';
   import Countdown from '#lib/components/ui/Countdown.svelte';
+  import InfoLink from '#lib/components/ui/InfoLink.svelte';
+  import { stockMatcher, type StockMatch, type StoreIndex, type TraderCatalog } from '#lib/domain/traders.ts';
+  import { itemData } from '#lib/services/items/ItemDataRepository.ts';
   import { clock } from '#lib/stores/clock.svelte.ts';
   import type { VoidTrader } from '#lib/types/worldstate.ts';
   import { prettyItemName } from '#lib/utils/text.ts';
@@ -13,17 +16,57 @@
     trader: VoidTrader;
     /** Max inventory rows shown before collapsing. */
     previewCount?: number;
+    /** Your tracked items – lets the card mark stock you are still missing. */
+    catalog?: TraderCatalog;
+    /**
+     * Prime Resurgence: only the unvaulted prime items and their relics (no packs or cosmetics),
+     * without prices – Varzia sells for Aya, which the API reports in the ducat/credit fields.
+     */
+    vault?: boolean;
   }
 
-  let { title, trader, previewCount = 8 }: Props = $props();
+  let { title, trader, previewCount = 8, catalog, vault = false }: Props = $props();
   let expanded = $state(false);
+  let index = $state<StoreIndex | null>(null);
 
   const active = $derived(isActive(trader.activation, trader.expiry, clock.now));
-  const inventory = $derived(expanded ? trader.inventory : trader.inventory.slice(0, previewCount));
+
+  // The item index is only fetched while the trader is actually selling something.
+  $effect(() => {
+    if (!catalog || !active || trader.inventory.length === 0 || index) return;
+    itemData
+      .storeIndex(fetch)
+      .then((loaded) => (index = loaded))
+      .catch(() => {});
+  });
+
+  const match = $derived(index && catalog ? stockMatcher(index, catalog) : null);
+  const rows = $derived(trader.inventory.map((entry) => ({ entry, match: match?.(entry) ?? null })));
+  const missingCount = $derived(rows.filter((r) => r.match?.missing).length);
+
+  // Baro: everything, things you are missing first. Varzia: prime items and relics only.
+  const stock = $derived(vault ? [] : [...rows.filter((r) => r.match?.missing), ...rows.filter((r) => !r.match?.missing)]);
+  const shown = $derived(expanded ? stock : stock.slice(0, previewCount));
+  const vaultPrimes = $derived(rows.filter((r) => r.match?.kind === 'prime').map((r) => r.match!));
+  const vaultRelics = $derived(rows.filter((r) => r.match?.kind === 'relic').map((r) => r.match!));
+
+  const missingHint = (m: StockMatch) => (m.kind === 'relic' ? t('trader.relicMissingHint') : t('trader.missingHint'));
 </script>
+
+{#snippet dot(m: StockMatch | null)}
+  <!-- Always takes its place, so names line up whether or not they are marked. -->
+  {#if m?.missing}
+    <span class="size-1.5 shrink-0 rounded-full bg-gold-400" title={missingHint(m)} aria-label={missingHint(m)}></span>
+  {:else}
+    <span class="size-1.5 shrink-0" aria-hidden="true"></span>
+  {/if}
+{/snippet}
 
 <Card {title} subtitle={trader.location}>
   {#snippet actions()}
+    {#if active && missingCount > 0}
+      <Badge tone="gold"><span title={t('trader.missingTitle')}>{t('trader.missing', { count: missingCount })}</span></Badge>
+    {/if}
     <Badge tone={active ? 'success' : 'neutral'}>{active ? t('trader.here') : t('trader.onTheWay')}</Badge>
   {/snippet}
 
@@ -34,21 +77,49 @@
   <p class="text-xs text-slate-500">{formatDateTime(active ? trader.expiry : trader.activation)}</p>
 
   {#if active && trader.inventory.length > 0}
-    <ul class="mt-3 divide-y divide-void-700 text-sm">
-      {#each inventory as entry, i (i)}
-        <li class="flex justify-between gap-2 py-1.5">
-          <span class="text-slate-200">{prettyItemName(entry.item)}</span>
-          <span class="shrink-0 font-mono text-xs text-slate-400">
-            {#if entry.ducats}<span class="text-gold-300">{entry.ducats} d</span>{/if}
-            {#if entry.credits}{formatNumber(entry.credits)} cr{/if}
-          </span>
-        </li>
-      {/each}
-    </ul>
-    {#if trader.inventory.length > previewCount}
-      <button type="button" class="mt-2 text-xs text-gold-400 hover:underline" onclick={() => (expanded = !expanded)}>
-        {expanded ? t('trader.showLess') : t('trader.showAll', { count: trader.inventory.length })}
-      </button>
+    {#if vault}
+      <!-- Prime items and the relics that drop them side by side. -->
+      <div class="mt-3 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-4 text-sm">
+        {#each [{ label: 'Prime', list: vaultPrimes }, { label: t('trader.relics'), list: vaultRelics }] as column (column.label)}
+          {#if column.list.length}
+            <div>
+              <p class="mb-1 text-xs text-slate-500">{column.label}</p>
+              <ul class="space-y-1">
+                {#each column.list as m (m.name)}
+                  <li class="flex min-w-0 items-center gap-2">
+                    {@render dot(m)}
+                    <span class="truncate {m.missing ? 'text-gold-200' : 'text-slate-400'}">{m.name}</span>
+                    <InfoLink name={m.name} />
+                  </li>
+                {/each}
+              </ul>
+            </div>
+          {/if}
+        {/each}
+      </div>
+      {#if !index && catalog}
+        <p class="mt-3 text-xs text-slate-500">{t('dash.loading')}</p>
+      {/if}
+    {:else}
+      <ul class="mt-3 divide-y divide-void-700 text-sm">
+        {#each shown as { entry, match: m }, i (i)}
+          <li class="flex items-center justify-between gap-2 py-1.5">
+            <span class="flex min-w-0 items-center gap-2">
+              {@render dot(m)}
+              <span class={m?.missing ? 'text-gold-200' : 'text-slate-200'}>{m?.name ?? prettyItemName(entry.item)}</span>
+            </span>
+            <span class="shrink-0 font-mono text-xs text-slate-400">
+              {#if entry.ducats}<span class="text-gold-300">{entry.ducats} d</span>{/if}
+              {#if entry.credits}{formatNumber(entry.credits)} cr{/if}
+            </span>
+          </li>
+        {/each}
+      </ul>
+      {#if stock.length > previewCount}
+        <button type="button" class="mt-2 text-xs text-gold-400 hover:underline" onclick={() => (expanded = !expanded)}>
+          {expanded ? t('trader.showLess') : t('trader.showAll', { count: stock.length })}
+        </button>
+      {/if}
     {/if}
   {/if}
 </Card>

@@ -354,3 +354,8 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   Filtr Vše / Crafted / Necrafted / Ducaty (crafted s přebytky). Crafted se počítá jako kompletní.
 - Relikvie u součástek (z dropů WFItems, rarita podle Intact) jsou schované pod „▸ Relics“ (pojem Relic se nepřekládá), aby karty nebyly přecpané;
   čip odkazuje na wiki, vaultované jsou zašedlé a řazené až za dostupné.
+- Baro a Varzia: při buildu vzniká `store-index.json` (poslední část cesty itemu → prime / mod / mastery / relikvie),
+  stahuje se jen když je obchodník na stanici. Zlatá tečka = ještě nemáš (u relikvie: padá z ní díl, který ti chybí),
+  v hlavičce „Chybí ti: N“; u Bara jsou chybějící věci nahoře.
+- Prime Resurgence ukazuje jen prime itemy a vedle nich Relics (bez balíčků a kosmetiky), každá s „i“ na wiki, bez cen
+  (Varzia prodává za Aya, API je vrací v polích ducats/credits).

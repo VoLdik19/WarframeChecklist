@@ -294,6 +294,40 @@ function buildLandingCrafts(items) {
   });
 }
 
+/**
+ * Trader stock (Baro Ki'Teer, Varzia) → what the app tracks, keyed by the last segment of the item path
+ * (the worldstate lists "/Lotus/StoreItems/Powersuits/Wraith/SevagothPrime" for "/Lotus/Powersuits/Wraith/SevagothPrime").
+ * A segment shared by two tracked items is left out rather than guessed.
+ * Values: "p:<prime id>", "m:<mod id>", "x:<mastery id>" or "r:<relic name>".
+ */
+function buildStoreIndex(primes, mastery, mods) {
+  const ids = (tabs) => new Set(tabs.flatMap((tab) => tab.items.map((i) => i.id)));
+  const kinds = [
+    ['p', ids(primes)],
+    ['m', new Set(mods.flatMap((g) => g.mods.map((m) => m.id)))],
+    ['x', ids(mastery)]
+  ];
+  const index = {};
+  const clashes = new Set();
+  const add = (key, value) => {
+    if (index[key] !== undefined && index[key] !== value) clashes.add(key);
+    index[key] = value;
+  };
+  for (const item of new Items()) {
+    if (!item.uniqueName || !item.name) continue;
+    const key = item.uniqueName.split('/').pop();
+    if (item.category === 'Relics') {
+      if (item.name.endsWith(' Intact')) add(key, `r:${item.name.replace(/ Intact$/, '')}`);
+      continue;
+    }
+    const id = slug(item.name);
+    const kind = kinds.find(([, set]) => set.has(id));
+    if (kind) add(key, `${kind[0]}:${id}`);
+  }
+  for (const key of clashes) delete index[key];
+  if (clashes.size) console.warn(`  ! store index: ${clashes.size} ambiguous paths left out (${[...clashes].slice(0, 5).join(', ')})`);
+  return index;
+}
 
 function write(name, data) {
   writeFileSync(resolve(outDir, `${name}.json`), JSON.stringify(data));
@@ -311,9 +345,13 @@ const extraPrimes = EXTRA_PRIMES.map(({ name, tab }) => {
   if (!item) console.warn(`  ! extra prime "${name}" not found in WFItems`);
   return item ? { item, tab } : null;
 }).filter(Boolean);
-write('primes', buildPrimes(items, extraPrimes));
-write('mastery', buildMastery(items));
+const primes = buildPrimes(items, extraPrimes);
+const mastery = buildMastery(items);
+const mods = buildMods(await loadBaroData());
+write('primes', primes);
+write('mastery', mastery);
 write('helminth', buildHelminth(items));
-write('mods', buildMods(await loadBaroData()));
+write('mods', mods);
+write('store-index', buildStoreIndex(primes, mastery, mods));
 write('landing-crafts', buildLandingCrafts(items));
 write('meta', { generatedAt: new Date().toISOString() });

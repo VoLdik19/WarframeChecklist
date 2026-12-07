@@ -13,7 +13,7 @@ export interface CycleState extends Timed {
 export interface VoidTrader extends Timed {
   character: string;
   location: string;
-  inventory: { item: string; ducats: number; credits: number }[];
+  inventory: { item: string; uniqueName?: string; ducats: number | null; credits: number | null }[];
 }
 
 export interface SortieVariant {
