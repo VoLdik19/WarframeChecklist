@@ -5,6 +5,8 @@ import type { ProgressEntry, ProgressKind } from '#lib/types/progress.ts';
 export interface ProgressRepository {
   /** Translation key describing where progress is stored. */
   readonly label: MessageKey;
+  /** Someone else's shared progress: the store ignores changes. */
+  readonly readOnly?: boolean;
   loadAll(): Promise<ProgressEntry[]>;
   save(entry: ProgressEntry): Promise<void>;
   /** Saves several entries in one go (backup import). */

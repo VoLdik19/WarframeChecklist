@@ -44,6 +44,7 @@ export const cs = {
   'sync.local': 'Lokální režim',
   'sync.idle': 'Připraveno',
   'storage.local': 'Lokálně (tento prohlížeč)',
+  'storage.shared': 'Sdílený postup (jen pro čtení)',
   'storage.supabase': 'Supabase (synchronizováno)',
 
   // dashboard
@@ -183,6 +184,18 @@ export const cs = {
   'mods.noMatch': 'Žádné mody neodpovídají filtru.',
 
   // account & settings
+  'share.title': 'Sdílení postupu',
+  'share.description': 'Odkaz, přes který si kdokoli prohlédne tvůj postup – jen pro čtení, bez zápisků.',
+  'share.signIn': 'Sdílet můžeš po přihlášení (postup musí být uložený v účtu).',
+  'share.create': 'Vytvořit odkaz',
+  'share.copy': 'Kopírovat',
+  'share.copied': 'Zkopírováno ✓',
+  'share.revoke': 'Zrušit odkaz',
+  'share.revokeHint': 'Kdo odkaz má, už tvůj postup neuvidí. Nový odkaz bude jiný.',
+  'share.notSetUp': 'Sdílení ještě není v databázi nastavené (spusť migraci 0004_share_links.sql).',
+  'share.viewing': 'Prohlížíš sdílený postup – jen pro čtení.',
+  'share.invalid': 'Odkaz neplatí – byl zrušen nebo je špatně zkopírovaný.',
+  'share.exit': 'Zpět na můj postup',
   'backup.title': 'Záloha',
   'backup.description': 'Stáhni si všechno, co máš zaškrtnuté, včetně zápisků, jako soubor. Hodí se při přechodu na jiný prohlížeč nebo zařízení bez účtu.',
   'backup.download': 'Stáhnout zálohu',

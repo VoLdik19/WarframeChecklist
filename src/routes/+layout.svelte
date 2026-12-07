@@ -3,9 +3,11 @@
   import '../app.css';
   import type { Snippet } from 'svelte';
   import AppHeader from '#lib/components/layout/AppHeader.svelte';
-  import { resolveProgressRepository } from '#lib/services/progress/connectProgress.ts';
+  import SharedViewBanner from '#lib/components/layout/SharedViewBanner.svelte';
+  import { resolveProgressRepository, sharedProgressRepository } from '#lib/services/progress/connectProgress.ts';
   import { auth } from '#lib/stores/auth.svelte.ts';
   import { progress } from '#lib/stores/progress.svelte.ts';
+  import { sharedView } from '#lib/stores/shared-view.svelte.ts';
   import { theme } from '#lib/stores/theme.svelte.ts';
 
   let { children }: { children: Snippet } = $props();
@@ -16,17 +18,19 @@
     document.documentElement.lang = i18n.locale;
   });
 
-  // Re-bind the progress store whenever the signed-in user changes.
+  // Re-bind the progress store whenever the signed-in user changes or a share link is opened / closed.
   $effect(() => {
     if (!auth.ready) return;
     const user = auth.user;
-    resolveProgressRepository(user)
+    const shareId = sharedView.id;
+    (shareId ? sharedProgressRepository(shareId) : resolveProgressRepository(user))
       .then((repository) => progress.use(repository))
       .catch((e) => (progress.error = e?.message ?? String(e)));
   });
 </script>
 
 <AppHeader />
+<SharedViewBanner />
 <main class="mx-auto max-w-7xl px-4 pt-6 pb-24 md:pb-8">
   {@render children()}
 </main>

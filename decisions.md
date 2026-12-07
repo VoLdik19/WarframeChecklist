@@ -359,3 +359,6 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   v hlavičce „Chybí ti: N“; u Bara jsou chybějící věci nahoře.
 - Prime Resurgence ukazuje jen prime itemy a vedle nich Relics (bez balíčků a kosmetiky), každá s „i“ na wiki, bez cen
   (Varzia prodává za Aya, API je vrací v polích ducats/credits).
+- Sdílení: migrace `0004_share_links.sql` (tabulka `share_links` + RPC `get_shared_progress`, bez zápisků).
+  Odkaz `/share/?id=…` přepne aplikaci do režimu jen pro čtení (sessionStorage, modrý pruh nahoře, „Zpět na můj postup“).
+  Odkaz vytvoříš / zrušíš na stránce Účet (jen přihlášený).

@@ -17,10 +17,13 @@ class ProgressStore {
   status = $state<Status>('idle');
   error = $state<string | null>(null);
   storageLabel = $state(this.repository.label);
+  /** Viewing a share link – checkmarks cannot be changed. */
+  readOnly = $state(false);
 
   async use(repository: ProgressRepository) {
     this.repository = repository;
     this.storageLabel = repository.label;
+    this.readOnly = repository.readOnly ?? false;
     this.status = 'loading';
     try {
       const all = await repository.loadAll();
@@ -57,6 +60,7 @@ class ProgressStore {
 
   /** Adds entries in one write (backup import); the caller decides what to add. */
   async addMany(added: ProgressEntry[]) {
+    if (this.readOnly) return;
     const previous = added.map((e) => [progressId(e.kind, e.key), this.entries.get(progressId(e.kind, e.key))] as const);
     for (const entry of added) this.entries.set(progressId(entry.kind, entry.key), entry);
     await this.persist(
@@ -71,6 +75,7 @@ class ProgressStore {
   }
 
   async set(kind: ProgressKind, key: string, value: number, meta: Record<string, string> | null = null) {
+    if (this.readOnly) return;
     const id = progressId(kind, key);
     const previous = this.entries.get(id);
     const entry: ProgressEntry = { kind, key, value, meta };

@@ -3,6 +3,7 @@ import { getSupabase } from '#lib/services/supabase/client.ts';
 import { progressId, type ProgressEntry } from '#lib/types/progress.ts';
 import { LocalProgressRepository } from './LocalProgressRepository';
 import type { ProgressRepository } from './ProgressRepository';
+import { SharedProgressRepository } from './SharedProgressRepository';
 import { SupabaseProgressRepository } from './SupabaseProgressRepository';
 
 /**
@@ -40,4 +41,11 @@ export async function resolveProgressRepository(user: User | null): Promise<Prog
     local.clear();
   }
   return remote;
+}
+
+/** Read-only progress of whoever shared the link `shareId` (works signed out too). */
+export async function sharedProgressRepository(shareId: string): Promise<ProgressRepository> {
+  const clientPromise = getSupabase();
+  if (!clientPromise) throw new Error('Supabase is not configured');
+  return new SharedProgressRepository(await clientPromise, shareId);
 }

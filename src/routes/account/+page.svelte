@@ -1,6 +1,7 @@
 <script lang="ts">
   import BackupCard from '#lib/components/account/BackupCard.svelte';
   import LoginOptions from '#lib/components/account/LoginOptions.svelte';
+  import ShareCard from '#lib/components/account/ShareCard.svelte';
   import SettingsCard from '#lib/components/account/SettingsCard.svelte';
   import UserSummary from '#lib/components/account/UserSummary.svelte';
   import Card from '#lib/components/ui/Card.svelte';
@@ -43,4 +44,5 @@
   </Card>
 
   <BackupCard />
+  <ShareCard />
 </div>
