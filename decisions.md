@@ -347,3 +347,10 @@ Vlastní rozhodnutí učiněná při stavbě aplikace, která nebyla explicitně
   takže není potřeba migrace v Supabase.
 - Do Codexu (Modular) přibyly Amp prismy (8) a sekundární Kitguny Sporelacer a Vermisplicer – WFItems je nemá
   označené jako masterable (`EXTRA_MASTERY`). Drobné rozdíly vůči wiki zůstávají (robotické zbraně, exkluzivní věci).
+
+## Úpravy 30. kolo – Crafted, ducaty, relikvie, obchodníci, sdílení
+- Prime parts: tlačítko „Vše“ je „Crafted“. Crafted item má zelený rámeček (zlatý, až když má přebytečné součástky) a řádky součástek se přepnou na počítání
+  navíc dropnutých kusů (klíč `<součástka>/extra`, 0–999); nahoře je řádek „Přebytečné součástky: N · X ducatů“.
+  Filtr Vše / Crafted / Necrafted / Ducaty (crafted s přebytky). Crafted se počítá jako kompletní.
+- Relikvie u součástek (z dropů WFItems, rarita podle Intact) jsou schované pod „▸ Relics“ (pojem Relic se nepřekládá), aby karty nebyly přecpané;
+  čip odkazuje na wiki, vaultované jsou zašedlé a řazené až za dostupné.

@@ -16,6 +16,16 @@ export interface PrimePart {
   required: number;
   /** Ducat value; null for whole prime weapons used in the recipe (Bronco Prime for Akbronco Prime). */
   ducats: number | null;
+  /** Relics the part drops from, unvaulted first. */
+  relics: PartRelic[];
+}
+
+export interface PartRelic {
+  /** "Axi A7" */
+  name: string;
+  /** Rarity of the part in that relic (Common / Uncommon / Rare). */
+  rarity: string | null;
+  vaulted: boolean;
 }
 
 export interface PrimeItem {

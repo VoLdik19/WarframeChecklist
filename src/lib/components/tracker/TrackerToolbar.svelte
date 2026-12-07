@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { t } from '#lib/i18n/index.svelte.ts';
   import SearchInput from '#lib/components/ui/SearchInput.svelte';
   import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
@@ -11,9 +12,11 @@
     /** Optional sort switch (e.g. Default / A–Z / Fewest missing). */
     sort?: string;
     sortOptions?: { value: string; label: string }[];
+    /** Extra controls next to the filters (e.g. the Crafted filter on Prime parts). */
+    controls?: Snippet;
   }
 
-  let { query = $bindable(), filter = $bindable(), placeholder, sort = $bindable(), sortOptions }: Props = $props();
+  let { query = $bindable(), filter = $bindable(), placeholder, sort = $bindable(), sortOptions, controls }: Props = $props();
   // Overview links open a list already filtered ("?filter=missing").
   $effect(() => {
     const fromUrl = filterFromUrl();
@@ -29,5 +32,6 @@
       <SegmentedControl options={sortOptions} bind:value={sort} label={t('common.sort')} />
     {/if}
     <SegmentedControl options={filters} bind:value={filter} label={t('common.statusFilter')} />
+    {@render controls?.()}
   </div>
 </div>

@@ -64,6 +64,31 @@ const blueprintFirst = (parts) => [...parts].sort((a, b) => partOrder(a) - partO
  * Parts of a prime item: tradeable prime parts (they have a ducat price) plus whole prime weapons the recipe
  * consumes – Akbronco Prime needs 2× Bronco Prime (WFItems lists the weapon twice, once per copy).
  */
+const RELIC_TIERS = ['Lith', 'Meso', 'Neo', 'Axi', 'Requiem'];
+/** Relic name → vaulted, from the "… Intact" relic items. */
+const relicVaulted = new Map(
+  new Items({ category: ['Relics'] })
+    .filter((r) => r.name.endsWith(' Intact'))
+    .map((r) => [r.name.replace(/ Intact$/, ''), Boolean(r.vaulted)])
+);
+
+/** Relics a part drops from (one entry per relic, not per refinement): unvaulted first, then Lith → Axi. */
+function partRelics(component) {
+  const relics = new Map();
+  for (const drop of component.drops ?? []) {
+    const match = /^((?:Lith|Meso|Neo|Axi|Requiem) \S+) Relic( \(|$)/.exec(drop.location ?? '');
+    if (!match) continue;
+    // The rarity of the part is the one in the Intact relic (no "(Radiant)" etc. suffix).
+    const intact = match[2] === '';
+    if (relics.has(match[1]) && !intact) continue;
+    relics.set(match[1], { name: match[1], rarity: drop.rarity ?? null, vaulted: relicVaulted.get(match[1]) ?? true });
+  }
+  const tier = (r) => RELIC_TIERS.indexOf(r.name.split(' ')[0]);
+  return [...relics.values()].sort(
+    (a, b) => Number(a.vaulted) - Number(b.vaulted) || tier(a) - tier(b) || a.name.localeCompare(b.name, 'en', { numeric: true })
+  );
+}
+
 function primeParts(item, itemId, primeNames) {
   const parts = [];
   for (const c of item.components) {
@@ -79,7 +104,8 @@ function primeParts(item, itemId, primeNames) {
       name: c.name,
       image: c.imageName ?? null,
       required: c.itemCount ?? 1,
-      ducats: isWeapon ? null : c.primeSellingPrice
+      ducats: isWeapon ? null : c.primeSellingPrice,
+      relics: isWeapon ? [] : partRelics(c)
     });
   }
   return blueprintFirst(parts);
@@ -267,6 +293,7 @@ function buildLandingCrafts(items) {
     };
   });
 }
+
 
 function write(name, data) {
   writeFileSync(resolve(outDir, `${name}.json`), JSON.stringify(data));
