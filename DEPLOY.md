@@ -16,6 +16,8 @@ Postup ve třech krocích. Supabase je volitelné – bez něj aplikace funguje,
    nepřidělují práva k nové tabulce automaticky.
    Pak spusť i [`supabase/migrations/0003_more_kinds.sql`](supabase/migrations/0003_more_kinds.sql) – povolí ukládání
    Landing Craft součástek a zápisků (bez ní se přihlášenému uživateli neuloží a aplikace hlásí chybu ukládání).
+   Pro sdílení postupu odkazem spusť [`supabase/migrations/0004_share_links.sql`](supabase/migrations/0004_share_links.sql)
+   (tabulka `share_links` a funkce `get_shared_progress`; bez ní karta Sdílení na stránce Účet hlásí, že není nastavené).
 3. Zjisti klíče: **Project Settings → API** (případně **API Keys**):
    - **Project URL** (`https://xxxx.supabase.co`) → `PUBLIC_SUPABASE_URL`
    - **anon / publishable key** → `PUBLIC_SUPABASE_ANON_KEY`
