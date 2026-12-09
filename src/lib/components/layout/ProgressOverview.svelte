@@ -82,32 +82,30 @@
   </a>
 {/if}
 
-<!-- 5 cards: 2 per row with the last one full width, all 5 in one row on wide screens. -->
-<div class="grid grid-cols-2 gap-3 lg:grid-cols-5">
+<!-- One progress panel split into 5 cells: 2 per row with the last one full width, all 5 in one row on wide screens. -->
+<section class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-void-700 bg-void-700 lg:grid-cols-5">
   {#each cards as card, i (card.label)}
     {@const finished = card.total > 0 && card.done === card.total}
     <a
       href={finished ? card.path : `${card.path}?filter=missing`}
-      class="group flex flex-col rounded-xl border p-3.5 transition {i === cards.length - 1 ? 'col-span-2 lg:col-span-1' : ''} {finished
-        ? 'border-emerald-500/40 bg-emerald-500/5 hover:border-emerald-500/70'
-        : 'border-void-700 bg-void-900/80 hover:border-gold-500/60'}"
+      class="group flex flex-col bg-void-900 p-4 transition-colors hover:bg-void-800 {i === cards.length - 1 ? 'col-span-2 lg:col-span-1' : ''}"
     >
       <span class="flex items-baseline justify-between gap-2">
-        <span class="text-sm font-medium text-slate-300">{card.label}</span>
-        <span class="shrink-0 text-xs whitespace-nowrap text-slate-500 tabular-nums">{card.percent} %</span>
+        <span class="text-sm text-slate-400">{card.label}</span>
+        <span class="shrink-0 font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">{card.percent} %</span>
       </span>
-      <span class="my-1 font-mono text-2xl text-slate-100 tabular-nums">
+      <span class="mt-2 mb-3 font-mono text-3xl text-slate-50 tabular-nums">
         {card.done}<span class="text-base text-slate-500">/{card.total}</span>
       </span>
       <ProgressBar percent={card.percent} size="sm" />
-      <span class="mt-2 flex items-baseline justify-between gap-2 text-xs">
+      <span class="mt-3 flex items-baseline justify-between gap-2 text-xs">
         {#if finished}
           <span class="text-emerald-300">✓ {t('overview.complete')}</span>
         {:else}
           <span class="text-slate-500">{t('overview.remaining', { count: card.total - card.done })}</span>
-          <span class="text-gold-400 group-hover:text-gold-300">{t('overview.showMissing')} →</span>
+          <span class="text-slate-500 transition-colors group-hover:text-slate-200">{t('overview.showMissing')} →</span>
         {/if}
       </span>
     </a>
   {/each}
-</div>
+</section>
