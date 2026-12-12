@@ -3,10 +3,11 @@ import type { VoidTrader } from '#lib/types/worldstate.ts';
 import { progress } from '#lib/stores/progress.svelte.ts';
 import { isCrafted, isPartComplete, isPrimeComplete } from './primes.ts';
 
-/** Build-time map (static/data/store-index.json): last segment of an item path → "p:<id>" | "m:<id>" | "x:<id>" | "r:<relic>". */
+/** Build-time map (static/data/store-index.json): last segment of an item path → "p:<id>" | "m:<id>" | "w:<id>" | "x:<id>" | "r:<relic>". */
 export type StoreIndex = Record<string, string>;
 
-export type StockKind = 'prime' | 'mod' | 'mastery' | 'relic';
+/** `weapon` is a mastery item that is a weapon; `mastery` covers the rest (frames, sentinels…). */
+export type StockKind = 'prime' | 'mod' | 'weapon' | 'mastery' | 'relic';
 
 /** A trader's stock entry matched to something the app tracks. */
 export interface StockMatch {
@@ -25,7 +26,7 @@ export interface TraderCatalog {
 
 type TraderEntry = VoidTrader['inventory'][number] & { uniqueName?: string };
 
-const KINDS: Record<string, StockKind> = { p: 'prime', m: 'mod', x: 'mastery', r: 'relic' };
+const KINDS: Record<string, StockKind> = { p: 'prime', m: 'mod', w: 'weapon', x: 'mastery', r: 'relic' };
 
 /** Returns a function that recognises trader stock; the "missing" state stays reactive to progress changes. */
 export function stockMatcher(index: StoreIndex, catalog: TraderCatalog) {
@@ -57,6 +58,7 @@ export function stockMatcher(index: StoreIndex, catalog: TraderCatalog) {
         const mod = mods.get(id);
         return mod ? { kind, name: mod.name, missing: !progress.has('mod', mod.id) } : null;
       }
+      case 'weapon':
       case 'mastery': {
         const item = mastery.get(id);
         return item ? { kind, name: item.name, missing: !progress.has('mastered', item.id) } : null;

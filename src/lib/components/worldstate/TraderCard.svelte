@@ -42,15 +42,21 @@
 
   const match = $derived(index && catalog ? stockMatcher(index, catalog) : null);
   const rows = $derived(trader.inventory.map((entry) => ({ entry, match: match?.(entry) ?? null })));
-  const missingCount = $derived(rows.filter((r) => r.match?.missing).length);
 
-  // Baro: everything, things you are missing first. Varzia: prime items and relics only.
-  const stock = $derived(vault ? [] : [...rows.filter((r) => r.match?.missing), ...rows.filter((r) => !r.match?.missing)]);
+  /** Baro's list: only what the checklist tracks – mods, weapons and relics (no cosmetics or decorations). */
+  const BARO_KINDS = new Set(['mod', 'weapon', 'relic']);
+  // Baro: things you are missing first. Varzia: prime items and relics only (columns below).
+  const tracked = $derived(rows.filter((r) => r.match && BARO_KINDS.has(r.match.kind)));
+  const stock = $derived(vault ? [] : [...tracked.filter((r) => r.match?.missing), ...tracked.filter((r) => !r.match?.missing)]);
+  const missingCount = $derived(
+    (vault ? rows.filter((r) => r.match?.kind === 'prime' || r.match?.kind === 'relic') : tracked).filter((r) => r.match?.missing).length
+  );
   const shown = $derived(expanded ? stock : stock.slice(0, previewCount));
   const vaultPrimes = $derived(rows.filter((r) => r.match?.kind === 'prime').map((r) => r.match!));
   const vaultRelics = $derived(rows.filter((r) => r.match?.kind === 'relic').map((r) => r.match!));
 
   const missingHint = (m: StockMatch) => (m.kind === 'relic' ? t('trader.relicMissingHint') : t('trader.missingHint'));
+  const doneHint = (m: StockMatch) => t(m.kind === 'relic' ? 'trader.relicDoneHint' : 'trader.ownedHint');
 </script>
 
 {#snippet dot(m: StockMatch | null)}
@@ -67,12 +73,15 @@
     {#if active && missingCount > 0}
       <Badge tone="gold"><span title={t('trader.missingTitle')}>{t('trader.missing', { count: missingCount })}</span></Badge>
     {/if}
-    <!-- Varzia is (almost) always there, so "Here now" would only take space. -->
-    {#if !vault || !active}
-      <Badge tone={active ? 'success' : 'neutral'}>{active ? t('trader.here') : t('trader.onTheWay')}</Badge>
+    <!-- No "Here now": the "Leaves in" countdown already says so. -->
+    {#if !active}
+      <Badge tone="neutral">{t('trader.onTheWay')}</Badge>
     {/if}
   {/snippet}
 
+  {#if !vault && catalog}
+    <p class="-mt-3 mb-3 text-xs text-slate-500">{t('trader.baroScope')}</p>
+  {/if}
   <p class="text-sm text-slate-400">
     {active ? t('trader.leavesIn') : t('trader.arrivesIn')}
     <span class="text-lg text-slate-100"><Countdown to={active ? trader.expiry : trader.activation} /></span>
@@ -90,7 +99,7 @@
               <ul class="space-y-1">
                 {#each column.list as m (m.name)}
                   <!-- Missing: gold dot. Already yours (or nothing left to get from a Relic): struck through. -->
-                  <li class="flex min-w-0 items-center gap-2" title={m.missing ? undefined : t(m.kind === 'relic' ? 'trader.relicDoneHint' : 'trader.ownedHint')}>
+                  <li class="flex min-w-0 items-center gap-2" title={m.missing ? undefined : doneHint(m)}>
                     {@render dot(m)}
                     <span class="truncate {m.missing ? 'text-gold-200' : 'text-slate-500 line-through decoration-slate-500'}">{m.name}</span>
                     <InfoLink name={m.name} />
@@ -105,12 +114,14 @@
         <p class="mt-3 text-xs text-slate-500">{t('dash.loading')}</p>
       {/if}
     {:else}
+      <!-- Missing: gold dot. Already mastered / owned (or nothing left to get from a Relic): struck through. -->
       <ul class="mt-3 divide-y divide-void-700 text-sm">
         {#each shown as { entry, match: m }, i (i)}
-          <li class="flex items-center justify-between gap-2 py-1.5">
+          <li class="flex items-center justify-between gap-2 py-1.5" title={m && !m.missing ? doneHint(m) : undefined}>
             <span class="flex min-w-0 items-center gap-2">
               {@render dot(m)}
-              <span class={m?.missing ? 'text-gold-200' : 'text-slate-200'}>{m?.name ?? prettyItemName(entry.item)}</span>
+              <span class="truncate {m?.missing ? 'text-gold-200' : 'text-slate-500 line-through decoration-slate-500'}">{m?.name ?? prettyItemName(entry.item)}</span>
+              {#if m}<InfoLink name={m.name} />{/if}
             </span>
             <span class="shrink-0 font-mono text-xs text-slate-400">
               {#if entry.ducats}<span class="text-gold-300">{entry.ducats} d</span>{/if}

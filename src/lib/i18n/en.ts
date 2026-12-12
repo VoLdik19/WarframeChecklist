@@ -65,7 +65,6 @@ export const en: Record<MessageKey, string> = {
   'cycle.nextIn': '{state} in',
   'cycle.changeIn': 'Changes in',
 
-  'trader.here': 'Here now',
   'trader.onTheWay': 'On the way',
   'trader.leavesIn': 'Leaves in',
   'trader.arrivesIn': 'Arrives in',
@@ -76,6 +75,7 @@ export const en: Record<MessageKey, string> = {
   'trader.ownedHint': 'You already have this',
   'trader.relicDoneHint': 'You already have everything it drops',
   'trader.relics': 'Relics',
+  'trader.baroScope': 'The checklist shows only Mods, Weapons and Relics',
   'trader.showLess': 'Show less',
   'trader.showAll': 'Show all ({count})',
 

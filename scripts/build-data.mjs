@@ -299,8 +299,10 @@ function buildLandingCrafts(items) {
  * Trader stock (Baro Ki'Teer, Varzia) → what the app tracks, keyed by the last segment of the item path
  * (the worldstate lists "/Lotus/StoreItems/Powersuits/Wraith/SevagothPrime" for "/Lotus/Powersuits/Wraith/SevagothPrime").
  * A segment shared by two tracked items is left out rather than guessed.
- * Values: "p:<prime id>", "m:<mod id>", "x:<mastery id>" or "r:<relic name>".
+ * Values: "p:<prime id>", "m:<mod id>", "w:<mastery id>" (a weapon), "x:<mastery id>" (anything else) or "r:<relic name>".
  */
+const WEAPON_CATEGORIES = new Set(['Primary', 'Secondary', 'Melee', 'Arch-Gun', 'Arch-Melee']);
+
 function buildStoreIndex(primes, mastery, mods) {
   const ids = (tabs) => new Set(tabs.flatMap((tab) => tab.items.map((i) => i.id)));
   const kinds = [
@@ -323,7 +325,10 @@ function buildStoreIndex(primes, mastery, mods) {
     }
     const id = slug(item.name);
     const kind = kinds.find(([, set]) => set.has(id));
-    if (kind) add(key, `${kind[0]}:${id}`);
+    if (!kind) continue;
+    // Weapons are told apart from other mastery items (frames, sentinels), so Baro's card can list just weapons.
+    const prefix = kind[0] === 'x' && WEAPON_CATEGORIES.has(item.category) ? 'w' : kind[0];
+    add(key, `${prefix}:${id}`);
   }
   for (const key of clashes) delete index[key];
   if (clashes.size) console.warn(`  ! store index: ${clashes.size} ambiguous paths left out (${[...clashes].slice(0, 5).join(', ')})`);

@@ -67,7 +67,6 @@ export const cs = {
   'cycle.nextIn': '{state} za',
   'cycle.changeIn': 'Změna za',
 
-  'trader.here': 'Právě tady',
   'trader.onTheWay': 'Na cestě',
   'trader.leavesIn': 'Odlétá za',
   'trader.arrivesIn': 'Přiletí za',
@@ -78,6 +77,7 @@ export const cs = {
   'trader.ownedHint': 'Už máš',
   'trader.relicDoneHint': 'Nic, co z ní padá, ti nechybí',
   'trader.relics': 'Relics',
+  'trader.baroScope': 'Checklist ukazuje pouze Mody, Zbraně a Relics',
   'trader.showLess': 'Zobrazit méně',
   'trader.showAll': 'Zobrazit vše ({count})',
 
