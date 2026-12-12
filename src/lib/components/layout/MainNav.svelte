@@ -29,7 +29,7 @@
           : 'text-slate-400 hover:text-slate-100'}"
       >
         <!-- Icons only from xl up: on tablets the labels alone keep the header on one line. -->
-        <Icon name={link.icon} class="hidden size-4 xl:block" />
+        <Icon name={link.icon} class="hidden size-[18px] shrink-0 xl:block" />
         {t(link.label)}
         <span
           class="absolute inset-x-2 -bottom-px h-0.5 rounded-full transition {active ? 'bg-gold-500' : 'bg-transparent'}"
@@ -50,7 +50,7 @@
         aria-current={active ? 'page' : undefined}
         class="flex min-w-0 flex-col items-center gap-1 px-0.5 py-2 text-center text-[10px] leading-tight font-medium {active ? 'text-gold-300' : 'text-slate-500'}"
       >
-        <Icon name={link.icon} class="size-5" />
+        <Icon name={link.icon} class="size-6" />
         {t(link.label)}
       </a>
     {/each}
