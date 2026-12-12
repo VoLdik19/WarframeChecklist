@@ -156,7 +156,7 @@ export const en: Record<MessageKey, string> = {
   'notes.new': 'New',
   'notes.delete': 'Delete note',
   'notes.rename': 'Rename',
-  'notes.renameHint': 'Double-click to rename',
+  'notes.renameHint': 'Double-click to rename, hold and drag to move',
   'notes.untitledNumber': 'Page {number}',
   'notes.confirmDelete': 'Delete the note "{title}"? This cannot be undone.',
   'helminth.description': "Helminth's own abilities (unlocked through Metamorphosis) and the Warframes you have subsumed. The total matches the in-game Helminth ability count.",

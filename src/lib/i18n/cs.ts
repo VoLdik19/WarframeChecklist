@@ -160,7 +160,7 @@ export const cs = {
   'notes.new': 'Nový',
   'notes.delete': 'Smazat zápisek',
   'notes.rename': 'Přejmenovat',
-  'notes.renameHint': 'Dvojklikem přejmenuješ',
+  'notes.renameHint': 'Dvojklikem přejmenuješ, podržením a tažením přesuneš',
   'notes.untitledNumber': 'Strana {number}',
   'notes.confirmDelete': 'Smazat zápisek „{title}“? Tohle nejde vrátit.',
   // helminth
