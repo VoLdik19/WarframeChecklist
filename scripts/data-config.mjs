@@ -153,6 +153,7 @@ const TYPE_SECTIONS = [
   { id: 'primary', label: 'Primary' },
   { id: 'secondary', label: 'Secondary' },
   { id: 'melee', label: 'Melee' },
+  { id: 'stance', label: 'Stance' },
   { id: 'companion', label: 'Companion' },
   { id: 'archwing', label: 'Archwing' }
 ];
@@ -163,6 +164,7 @@ const TYPE_TO_SECTION = {
   'Shotgun Mod': 'primary',
   'Secondary Mod': 'secondary',
   'Melee Mod': 'melee',
+  'Stance Mod': 'stance',
   'Companion Mod': 'companion',
   'Archwing Mod': 'archwing',
   'Arch-Gun Mod': 'archwing',
@@ -209,7 +211,8 @@ const flat = (names) => ({ match: named(names), expected: names.length });
 /**
  * Mod groups shown on the Mods page, in this order (Open/Closed: add a group here, nothing else changes).
  * Each group: id, label, description (texts as { cs, en }, or a plain string for game terms), collapsibleSections?, sectionLayout? ('columns' default | 'stacked'),
- * note? (shown on every mod without a chance/price), baro? (true = Baro Ki'Teer price + last visit from scripts/baro.mjs), dropsFrom? (RegExp – drop chances from WFItems drop locations)
+ * note? (shown on every mod without a chance/price), baro? (true = Baro Ki'Teer price + last visit from scripts/baro.mjs), dropsFrom? (RegExp – drop chances from WFItems drop locations),
+ * baroMatch? ((mod, baroInfo) => boolean – picks the mods from the Baro data instead of `match`, so new stock shows up on the next build)
  * + { match, sections?, sectionOf?, chanceOf?, noteOf?, dropsFromOf?, expected } from the helpers above.
  * `expected` lets the build warn when WFItems is missing a wiki mod.
  */
@@ -421,6 +424,20 @@ export const MOD_GROUPS = [
       'Primed Dual Rounds', 'Primed Polar Magazine', 'Primed Rubedo-Lined Barrel', 'Primed Venomous Clip',
       'Primed Regen', 'Primed Animal Instinct', 'Primed Pack Leader'
     ])
+  },
+  {
+    // Rare (gold) non-primed mods from Baro's stock: https://wiki.warframe.com/w/Baro_Ki%27Teer – Offerings
+    id: 'baro-rare',
+    label: { cs: "Rare Baro Ki'Teer mody", en: "Rare Baro Ki'Teer mods" },
+    description: {
+      cs: "Vzácné (zlaté) mody, které prodává jen Baro Ki'Teer – s cenou a datem, kdy je naposledy přivezl.",
+      en: "Rare (gold) mods sold only by Baro Ki'Teer – with the price and the date he last brought them."
+    },
+    sectionLayout: 'stacked',
+    baro: true,
+    baroMatch: (mod, info) => info !== null && mod.rarity === 'Rare' && !mod.name.startsWith('Primed '),
+    sections: TYPE_SECTIONS,
+    sectionOf: (mod) => TYPE_TO_SECTION[mod.type] ?? null
   }
 ];
 

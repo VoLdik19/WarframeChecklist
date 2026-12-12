@@ -235,7 +235,7 @@ const maxChance = (entry) => Math.max(0, ...entry.chances.map((c) => c.percent))
 
 function buildMods(baroData) {
   const mods = uniqueByName(new Items({ category: ['Mods'] }).filter((m) => m.name && !/Riven/.test(m.type ?? '')));
-  return MOD_GROUPS.map(({ match, sections = [], sectionOf, chanceOf, noteOf, dropsFromOf, note = null, dropsFrom = null, baro = false, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
+  return MOD_GROUPS.map(({ match, baroMatch, sections = [], sectionOf, chanceOf, noteOf, dropsFromOf, note = null, dropsFrom = null, baro = false, expected, collapsibleSections = false, sectionLayout = 'columns', ...group }) => {
     // WFItems and the wiki differ in capitalisation ("Bane Of" / "Bane of").
     const baroByName = new Map(baro ? Object.entries(baroData).map(([name, info]) => [name.toLowerCase(), info]) : []);
     const baroOf = (mod) => baroByName.get(mod.name.toLowerCase()) ?? null;
@@ -243,7 +243,8 @@ function buildMods(baroData) {
       const i = sections.findIndex((s) => s.id === id);
       return i === -1 ? sections.length : i;
     };
-    const entries = mods.filter(match).map((m) => ({
+    const matches = baroMatch ? (m) => baroMatch(m, baroOf(m)) : match;
+    const entries = mods.filter(matches).map((m) => ({
       id: slug(m.name),
       name: m.name,
       image: m.imageName ?? null,

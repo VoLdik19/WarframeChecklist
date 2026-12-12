@@ -1,317 +1,530 @@
 {
+ "Astral Twilight": {
+  "ducats": 385,
+  "credits": 175000,
+  "lastVisit": "2026-11-27",
+  "type": "Mod (Stance)"
+ },
+ "Buzz Kill": {
+  "ducats": 375,
+  "credits": 150000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Melee)"
+ },
+ "Collision Force": {
+  "ducats": 400,
+  "credits": 250000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Melee)"
+ },
+ "Combo Fury": {
+  "ducats": 300,
+  "credits": 115000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Melee)"
+ },
+ "Combo Killer": {
+  "ducats": 300,
+  "credits": 115000,
+  "lastVisit": "2026-11-06",
+  "type": "Mod (Melee)"
+ },
+ "Crash Course": {
+  "ducats": 330,
+  "credits": 200000,
+  "lastVisit": "2026-12-11",
+  "type": "Mod (Rifle)"
+ },
+ "Fanged Fusillade": {
+  "ducats": 375,
+  "credits": 150000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Rifle)"
+ },
+ "Full Contact": {
+  "ducats": 365,
+  "credits": 220000,
+  "lastVisit": "2026-11-13",
+  "type": "Mod (Shotgun)"
+ },
+ "High Voltage": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-10-16",
+  "type": "Mod (Rifle)"
+ },
+ "Jolt": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Pistol)"
+ },
+ "Maim": {
+  "ducats": 375,
+  "credits": 150000,
+  "lastVisit": "2026-10-16",
+  "type": "Mod (Pistol)"
+ },
+ "Mark of the Beast": {
+  "ducats": 300,
+  "credits": 115000,
+  "lastVisit": "2026-10-23",
+  "type": "Mod (Melee)"
+ },
+ "Peculiar Audience": {
+  "ducats": 250,
+  "credits": 200000,
+  "lastVisit": "2026-11-27",
+  "type": "Mod (Warframe)"
+ },
+ "Peculiar End": {
+  "ducats": 228,
+  "credits": 1000001,
+  "lastVisit": "2026-11-06",
+  "type": "Mod (Warframe)"
+ },
  "Primed Ammo Chain": {
   "ducats": 390,
   "credits": 210000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Archgun)"
  },
  "Primed Ammo Stock": {
   "ducats": 280,
   "credits": 200000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-09-18",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Animal Instinct": {
   "ducats": 300,
   "credits": 200000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Companion)"
  },
  "Primed Bane of Corpus": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Bane of Grineer": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Bane of Infested": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Bane of Orokin": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2025-11-28"
+  "lastVisit": "2025-11-28",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Bane of The Murmur": {
   "ducats": 375,
   "credits": 130000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Chamber": {
   "ducats": 2995,
   "credits": 1000000,
-  "lastVisit": "2022-06-17"
+  "lastVisit": "2022-06-17",
+  "type": "Mod (Sniper)"
  },
  "Primed Charged Shell": {
   "ducats": 350,
   "credits": 200000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Chilling Grasp": {
   "ducats": 350,
   "credits": 125000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-09-18",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Cleanse Corpus": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Cleanse Grineer": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Cleanse Infested": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Cleanse Orokin": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Cleanse The Murmur": {
   "ducats": 375,
   "credits": 130000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Combustion Rounds": {
   "ducats": 390,
   "credits": 210000,
-  "lastVisit": "2026-10-30"
+  "lastVisit": "2026-10-30",
+  "type": "Primed Mod (Archgun)"
  },
  "Primed Continuity": {
   "ducats": 350,
   "credits": 100000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Warframe)"
  },
  "Primed Convulsion": {
   "ducats": 350,
   "credits": 175000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-09-18",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Counterbalance": {
   "ducats": 300,
   "credits": 220000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Cryo Rounds": {
   "ducats": 350,
   "credits": 110000,
-  "lastVisit": "2026-10-02"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Deadly Efficiency": {
   "ducats": 375,
   "credits": 300000,
-  "lastVisit": "2026-10-02"
+  "lastVisit": "2026-10-02",
+  "type": "Primed Mod (Archgun)"
  },
  "Primed Dual Rounds": {
   "ducats": 400,
   "credits": 250000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Archgun)"
  },
  "Primed Expel Corpus": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-09-04"
+  "lastVisit": "2026-09-04",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Expel Grineer": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-09-18",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Expel Infested": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Expel Orokin": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Expel The Murmur": {
   "ducats": 375,
   "credits": 130000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Fast Hands": {
   "ducats": 375,
   "credits": 120000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Fever Strike": {
   "ducats": 350,
   "credits": 200000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Firestorm": {
   "ducats": 350,
   "credits": 175000,
-  "lastVisit": "2026-10-30"
+  "lastVisit": "2026-10-30",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Flow": {
   "ducats": 350,
   "credits": 110000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Warframe)"
  },
  "Primed Fulmination": {
   "ducats": 350,
   "credits": 175000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Heated Charge": {
   "ducats": 350,
   "credits": 175000,
-  "lastVisit": "2026-09-04"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Heavy Trauma": {
   "ducats": 350,
   "credits": 100000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Magazine Warp": {
   "ducats": 280,
   "credits": 200000,
-  "lastVisit": "2026-09-04"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Morphic Transformer": {
   "ducats": 350,
   "credits": 150000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Archwing)"
  },
  "Primed Pack Leader": {
   "ducats": 300,
   "credits": 200000,
-  "lastVisit": "2026-10-30"
+  "lastVisit": "2026-10-30",
+  "type": "Primed Mod (Companion)"
  },
  "Primed Pistol Ammo Mutation": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-09-18",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Pistol Gambit": {
   "ducats": 400,
   "credits": 220000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Point Blank": {
   "ducats": 300,
   "credits": 110000,
-  "lastVisit": "2026-10-23"
+  "lastVisit": "2026-10-23",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Polar Magazine": {
   "ducats": 390,
   "credits": 210000,
-  "lastVisit": "2026-08-21"
+  "lastVisit": "2026-08-21",
+  "type": "Primed Mod (Archgun)"
  },
  "Primed Pressure Point": {
   "ducats": 385,
   "credits": 300000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Quickdraw": {
   "ducats": 375,
   "credits": 120000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Ravage": {
   "ducats": 280,
   "credits": 100000,
-  "lastVisit": "2026-10-02"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Reach": {
   "ducats": 300,
   "credits": 220000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Redirection": {
   "ducats": 350,
   "credits": 225000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Warframe)"
  },
  "Primed Regen": {
   "ducats": 300,
   "credits": 220000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Companion)"
  },
  "Primed Rifle Ammo Mutation": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-10-16"
+  "lastVisit": "2026-10-16",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Rubedo-Lined Barrel": {
   "ducats": 350,
   "credits": 175000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Archgun)"
  },
  "Primed Shotgun Ammo Mutation": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Slip Magazine": {
   "ducats": 280,
   "credits": 200000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Smite Corpus": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-11-06"
+  "lastVisit": "2026-11-06",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Smite Grineer": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-09-18"
+  "lastVisit": "2026-09-18",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Smite Infested": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Smite Orokin": {
   "ducats": 350,
   "credits": 140000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Smite The Murmur": {
   "ducats": 375,
   "credits": 130000,
-  "lastVisit": "2026-10-02"
+  "lastVisit": "2026-10-02",
+  "type": "Primed Mod (Melee)"
  },
  "Primed Sniper Ammo Mutation": {
   "ducats": 400,
   "credits": 140000,
-  "lastVisit": "2026-11-27"
+  "lastVisit": "2026-11-27",
+  "type": "Primed Mod (Sniper)"
  },
  "Primed Stabilizer": {
   "ducats": 300,
   "credits": 220000,
-  "lastVisit": "2026-10-30"
+  "lastVisit": "2026-10-30",
+  "type": "Primed Mod (Rifle)"
  },
  "Primed Steady Hands": {
   "ducats": 300,
   "credits": 220000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Tactical Pump": {
   "ducats": 300,
   "credits": 140000,
-  "lastVisit": "2026-08-21"
+  "lastVisit": "2026-12-11",
+  "type": "Primed Mod (Shotgun)"
  },
  "Primed Target Cracker": {
   "ducats": 400,
   "credits": 150000,
-  "lastVisit": "2026-11-13"
+  "lastVisit": "2026-11-13",
+  "type": "Primed Mod (Pistol)"
  },
  "Primed Venomous Clip": {
   "ducats": 390,
   "credits": 210000,
-  "lastVisit": "2026-10-30"
+  "lastVisit": "2026-10-30",
+  "type": "Primed Mod (Archgun)"
+ },
+ "Pummel": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-11-13",
+  "type": "Mod (Pistol)"
+ },
+ "Scattering Inferno": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-12-11",
+  "type": "Mod (Shotgun)"
+ },
+ "Scorch": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-11-27",
+  "type": "Mod (Pistol)"
+ },
+ "Shell Shock": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-08-21",
+  "type": "Mod (Shotgun)"
+ },
+ "Split Flights": {
+  "ducats": 300,
+  "credits": 200000,
+  "lastVisit": "2026-11-06",
+  "type": "Mod (Bow)"
+ },
+ "Sweeping Serration": {
+  "ducats": 375,
+  "credits": 150000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Shotgun)"
+ },
+ "Tempo Royale": {
+  "ducats": 385,
+  "credits": 175000,
+  "lastVisit": "2026-12-11",
+  "type": "Mod (Stance)"
+ },
+ "Thermite Rounds": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-10-30",
+  "type": "Mod (Rifle)"
+ },
+ "Vermillion Storm": {
+  "ducats": 385,
+  "credits": 175000,
+  "lastVisit": "2026-11-06",
+  "type": "Mod (Stance)"
+ },
+ "Volcanic Edge": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-10-23",
+  "type": "Mod (Melee)"
+ },
+ "Voltaic Strike": {
+  "ducats": 300,
+  "credits": 150000,
+  "lastVisit": "2026-10-02",
+  "type": "Mod (Melee)"
  }
 }
