@@ -75,6 +75,7 @@ export const en: Record<MessageKey, string> = {
   'trader.ownedHint': 'You already have this',
   'trader.relicDoneHint': 'You already have everything it drops',
   'trader.relics': 'Relics',
+  'trader.openInList': 'Open in the list to tick it',
   'trader.baroScope': 'The checklist shows only Mods, Weapons and Relics',
   'trader.showLess': 'Show less',
   'trader.showAll': 'Show all ({count})',

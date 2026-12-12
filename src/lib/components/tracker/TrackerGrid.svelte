@@ -26,7 +26,8 @@
 {:else}
   <ul class="grid {dense ? 'gap-1.5' : 'gap-2'} {columns}">
     {#each items as entry (entry.id)}
-      <li>{@render item(entry)}</li>
+      <!-- data-focus-id: target of "?focus=<id>" links (lib/stores/focus.svelte.ts). -->
+      <li data-focus-id={entry.id} class="scroll-mt-24 rounded-xl">{@render item(entry)}</li>
     {/each}
   </ul>
 {/if}

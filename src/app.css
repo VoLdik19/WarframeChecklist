@@ -64,3 +64,17 @@
 html.read-only main .cursor-pointer {
   cursor: default;
 }
+
+/* Item opened from a "?focus=" link (lib/stores/focus.svelte.ts): a short gold ring so the eye finds it. */
+@keyframes focus-flash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px var(--color-gold-500);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+.focus-flash {
+  animation: focus-flash 2.4s ease-out;
+}

@@ -5,6 +5,7 @@
   import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
   import { untrack } from 'svelte';
   import { collapsed } from '#lib/stores/collapsed.svelte.ts';
+  import { focus } from '#lib/stores/focus.svelte.ts';
   import { progress } from '#lib/stores/progress.svelte.ts';
   import type { ModEntry, ModGroup } from '#lib/types/items.ts';
   import { completion } from '#lib/utils/progress.ts';
@@ -27,6 +28,17 @@
     if (location.hash !== `#${group.id}`) return;
     untrack(() => {
       if (collapsed.isCollapsed(`mods:${group.id}`)) collapsed.toggle(`mods:${group.id}`);
+    });
+  });
+
+  // Opened from a link to one of its mods (Baro's card): unfold the group and the mod's section.
+  $effect(() => {
+    const ids = group.mods.map((m) => m.id);
+    if (!focus.wants(group.id, ids)) return;
+    const section = group.mods.find((m) => m.id === focus.id)?.section;
+    untrack(() => {
+      for (const id of [`mods:${group.id}`, ...(section ? [`mods:${group.id}:${section}`] : [])])
+        if (collapsed.isCollapsed(id)) collapsed.toggle(id);
     });
   });
 

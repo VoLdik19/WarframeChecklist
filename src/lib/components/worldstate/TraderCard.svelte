@@ -7,6 +7,8 @@
   import { stockMatcher, type StockMatch, type StoreIndex, type TraderCatalog } from '#lib/domain/traders.ts';
   import { itemData } from '#lib/services/items/ItemDataRepository.ts';
   import { clock } from '#lib/stores/clock.svelte.ts';
+  import { focusHref } from '#lib/stores/focus.svelte.ts';
+  import { resolve } from '$app/paths';
   import type { VoidTrader } from '#lib/types/worldstate.ts';
   import { prettyItemName } from '#lib/utils/text.ts';
   import { formatDateTime, isActive } from '#lib/utils/time.ts';
@@ -56,8 +58,27 @@
   const vaultRelics = $derived(rows.filter((r) => r.match?.kind === 'relic').map((r) => r.match!));
 
   const missingHint = (m: StockMatch) => (m.kind === 'relic' ? t('trader.relicMissingHint') : t('trader.missingHint'));
+  /** Link to the list where the item is ticked: mods → Mods, weapons → Mastery, prime items → Prime parts. */
+  function targetHref(m: StockMatch): string | null {
+    if (!m.target) return null;
+    const { id, scope } = m.target;
+    if (m.kind === 'mod') return focusHref(resolve('/mods'), id, scope);
+    if (m.kind === 'prime') return focusHref(resolve('/primes/[category]', { category: scope }), id);
+    return focusHref(resolve('/mastery/[category]', { category: scope }), id);
+  }
   const doneHint = (m: StockMatch) => t(m.kind === 'relic' ? 'trader.relicDoneHint' : 'trader.ownedHint');
 </script>
+
+{#snippet itemName(m: StockMatch | null, fallback: string)}
+  {@const href = m ? targetHref(m) : null}
+  {@const color = m?.missing ? 'text-gold-200' : 'text-slate-500 line-through decoration-slate-500'}
+  <!-- The name opens the list where the item is ticked, scrolled to it and highlighted. -->
+  {#if href}
+    <a {href} title={t('trader.openInList')} class="truncate underline-offset-2 hover:underline {color}">{m?.name ?? fallback}</a>
+  {:else}
+    <span class="truncate {color}">{m?.name ?? fallback}</span>
+  {/if}
+{/snippet}
 
 {#snippet dot(m: StockMatch | null)}
   <!-- Always takes its place, so names line up whether or not they are marked. -->
@@ -101,7 +122,7 @@
                   <!-- Missing: gold dot. Already yours (or nothing left to get from a Relic): struck through. -->
                   <li class="flex min-w-0 items-center gap-2" title={m.missing ? undefined : doneHint(m)}>
                     {@render dot(m)}
-                    <span class="truncate {m.missing ? 'text-gold-200' : 'text-slate-500 line-through decoration-slate-500'}">{m.name}</span>
+                    {@render itemName(m, m.name)}
                     <InfoLink name={m.name} />
                   </li>
                 {/each}
@@ -120,7 +141,7 @@
           <li class="flex items-center justify-between gap-2 py-1.5" title={m && !m.missing ? doneHint(m) : undefined}>
             <span class="flex min-w-0 items-center gap-2">
               {@render dot(m)}
-              <span class="truncate {m?.missing ? 'text-gold-200' : 'text-slate-500 line-through decoration-slate-500'}">{m?.name ?? prettyItemName(entry.item)}</span>
+              {@render itemName(m, prettyItemName(entry.item))}
               {#if m}<InfoLink name={m.name} />{/if}
             </span>
             <span class="shrink-0 font-mono text-xs text-slate-400">

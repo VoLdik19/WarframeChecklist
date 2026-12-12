@@ -19,6 +19,8 @@ export interface StockMatch {
   name: string;
   /** You don't have it yet – for a relic: it drops a part you still need. */
   missing: boolean;
+  /** Where it can be ticked: the item id and its tab (primes, mastery) or mod group – null for relics. */
+  target: { id: string; scope: string } | null;
 }
 
 export interface TraderCatalog {
@@ -33,12 +35,15 @@ const KINDS: Record<string, StockKind> = { p: 'prime', m: 'mod', w: 'weapon', x:
 
 /** Returns a function that recognises trader stock; the "missing" state stays reactive to progress changes. */
 export function stockMatcher(index: StoreIndex, catalog: TraderCatalog) {
-  const primes = new Map(catalog.primes.flatMap((tab) => tab.items).map((i) => [i.id, i]));
-  const mods = new Map(catalog.mods.flatMap((g) => g.mods).map((m) => [m.id, m]));
-  const mastery = new Map(catalog.mastery.flatMap((tab) => tab.items).map((i) => [i.id, i]));
+  const primes = new Map(catalog.primes.flatMap((tab) => tab.items.map((i) => [i.id, { item: i, tab: tab.id }] as const)));
+  const mastery = new Map(catalog.mastery.flatMap((tab) => tab.items.map((i) => [i.id, { item: i, tab: tab.id }] as const)));
+  // A mod can be in two groups (Crash Course: Eidolon and Baro) – the one with Baro's price wins.
+  const mods = new Map<string, { mod: ModGroup['mods'][number]; group: string }>();
+  for (const group of catalog.mods)
+    for (const mod of group.mods) if (!mods.has(mod.id) || mod.baro) mods.set(mod.id, { mod, group: group.id });
   // Relic name → the prime parts it drops.
   const relicParts = new Map<string, { item: PrimeItem; part: PrimePart }[]>();
-  for (const item of primes.values())
+  for (const { item } of primes.values())
     for (const part of item.parts)
       for (const relic of part.relics ?? []) {
         const list = relicParts.get(relic.name) ?? [];
@@ -55,22 +60,25 @@ export function stockMatcher(index: StoreIndex, catalog: TraderCatalog) {
     const id = value.slice(2);
     switch (kind) {
       case 'prime': {
-        const item = primes.get(id);
-        return item ? { kind, name: item.name, missing: !isPrimeComplete(item) } : null;
+        const found = primes.get(id);
+        if (!found) return null;
+        return { kind, name: found.item.name, missing: !isPrimeComplete(found.item), target: { id, scope: found.tab } };
       }
       case 'mod': {
-        const mod = mods.get(id);
-        return mod ? { kind, name: mod.name, missing: !progress.has('mod', mod.id) } : null;
+        const found = mods.get(id);
+        if (!found) return null;
+        return { kind, name: found.mod.name, missing: !progress.has('mod', id), target: { id, scope: found.group } };
       }
       case 'weapon':
       case 'mastery': {
-        const item = mastery.get(id);
-        return item ? { kind, name: item.name, missing: !progress.has('mastered', item.id) } : null;
+        const found = mastery.get(id);
+        if (!found) return null;
+        return { kind, name: found.item.name, missing: !progress.has('mastered', id), target: { id, scope: found.tab } };
       }
       case 'relic': {
         const drops = relicParts.get(id) ?? [];
         const missing = drops.some(({ item, part }) => !isCrafted(item) && !isPartComplete(part));
-        return { kind, name: id, missing };
+        return { kind, name: id, missing, target: null };
       }
       default:
         return null;

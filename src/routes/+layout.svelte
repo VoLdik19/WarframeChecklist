@@ -9,6 +9,9 @@
   import { progress } from '#lib/stores/progress.svelte.ts';
   import { sharedView } from '#lib/stores/shared-view.svelte.ts';
   import { theme } from '#lib/stores/theme.svelte.ts';
+  import { focusFromUrl, withoutFocus } from '#lib/stores/focus.svelte.ts';
+  import { afterNavigate, replaceState } from '$app/navigation';
+  import { page } from '$app/state';
 
   let { children }: { children: Snippet } = $props();
 
@@ -20,6 +23,11 @@
   // `read-only` turns off the hover highlight of checkboxes etc. (the `edit-hover` variant in app.css).
   $effect(() => {
     document.documentElement.classList.toggle('read-only', progress.readOnly);
+  });
+
+  // Links like "/mods?focus=primed-ravage" jump to the item and flash it; the params are then dropped from the URL.
+  afterNavigate(({ to }) => {
+    if (to && focusFromUrl(to.url)) replaceState(withoutFocus(to.url), page.state);
   });
 
   // Re-bind the progress store whenever the signed-in user changes or a share link is opened / closed.

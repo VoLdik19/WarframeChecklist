@@ -77,6 +77,7 @@ export const cs = {
   'trader.ownedHint': 'Už máš',
   'trader.relicDoneHint': 'Nic, co z ní padá, ti nechybí',
   'trader.relics': 'Relics',
+  'trader.openInList': 'Otevřít v seznamu a zaškrtnout',
   'trader.baroScope': 'Checklist ukazuje pouze Mody, Zbraně a Relics',
   'trader.showLess': 'Zobrazit méně',
   'trader.showAll': 'Zobrazit vše ({count})',
