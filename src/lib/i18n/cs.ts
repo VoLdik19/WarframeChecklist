@@ -110,7 +110,7 @@ export const cs = {
   'primes.extraParts': '+{count} navíc',
   'primes.extraLabel': '{name} – navíc',
   'primes.surplus': 'Přebytečné součástky: {parts} · {ducats} ducatů',
-  'primes.surplusHint': 'U vycraftěných věcí si zapisuj další dropnuté součástky – sečtou se tu jako ducaty k prodeji Barovi.',
+  'primes.surplusHint': 'Další dropnuté součástky (klikáním na už získanou nebo vycraftěnou součástku) se tu sečtou jako ducaty k prodeji Barovi.',
   'primes.craftFilter': 'Crafted filtr',
   'craft.all': 'Vše',
   'craft.crafted': 'Crafted',

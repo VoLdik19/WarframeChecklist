@@ -22,11 +22,11 @@
 </script>
 
 <!--
-  Collecting: green when all parts are owned. Crafted: the parts become a ducat tracker – green like a finished item,
-  gold only once you have extra parts to sell.
+  Collecting: green when all parts are owned. Crafted: the parts become a ducat tracker – green like a finished item.
+  Either way gold once you have extra parts to sell.
 -->
 <article
-  class="h-full rounded-xl border p-3 transition {crafted && extra.parts > 0
+  class="h-full rounded-xl border p-3 transition {extra.parts > 0
     ? 'border-gold-500/70 bg-gold-500/5 ring-1 ring-gold-500/20'
     : complete
       ? 'border-emerald-500/50 bg-emerald-500/5'
@@ -44,6 +44,7 @@
           <Badge tone={extra.parts > 0 ? 'gold' : 'success'}>{t('primes.extraParts', { count: extra.parts })} · {formatNumber(extra.ducats)} d</Badge>
         {:else}
           <Badge tone={complete ? 'success' : 'neutral'}>{totals.done}/{totals.total}</Badge>
+          {#if extra.parts > 0}<Badge tone="gold">{t('primes.extraParts', { count: extra.parts })} · {formatNumber(extra.ducats)} d</Badge>{/if}
         {/if}
         {#if item.vaulted}<Badge tone="night">{t('common.vaulted')}</Badge>{/if}
       </div>

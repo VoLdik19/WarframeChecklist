@@ -107,7 +107,7 @@ export const en: Record<MessageKey, string> = {
   'primes.extraParts': '+{count} extra',
   'primes.extraLabel': '{name} – extra',
   'primes.surplus': 'Extra parts: {parts} · {ducats} ducats',
-  'primes.surplusHint': 'For crafted items, note extra dropped parts – they add up here as ducats to sell to Baro.',
+  'primes.surplusHint': 'Extra dropped parts (click a part you already own, or one of a crafted item) add up here as ducats to sell to Baro.',
   'primes.craftFilter': 'Crafted filter',
   'craft.all': 'All',
   'craft.crafted': 'Crafted',
