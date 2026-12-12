@@ -298,7 +298,8 @@ function buildLandingCrafts(items) {
 /**
  * Trader stock (Baro Ki'Teer, Varzia) → what the app tracks, keyed by the last segment of the item path
  * (the worldstate lists "/Lotus/StoreItems/Powersuits/Wraith/SevagothPrime" for "/Lotus/Powersuits/Wraith/SevagothPrime").
- * A segment shared by two tracked items is left out rather than guessed.
+ * A segment shared by two tracked items (Primed Magazine Warp and Primed Slip Magazine are both "WeaponClipMaxModExpert")
+ * is keyed by the full item path instead, which the stock path matches once "/StoreItems" is dropped.
  * Values: "p:<prime id>", "m:<mod id>", "w:<mastery id>" (a weapon), "x:<mastery id>" (anything else) or "r:<relic name>".
  */
 const WEAPON_CATEGORIES = new Set(['Primary', 'Secondary', 'Melee', 'Arch-Gun', 'Arch-Melee']);
@@ -312,15 +313,18 @@ function buildStoreIndex(primes, mastery, mods) {
   ];
   const index = {};
   const clashes = new Set();
-  const add = (key, value) => {
+  /** Full item paths per segment, so a clashing segment can be replaced by its full paths. */
+  const paths = new Map();
+  const add = (path, value) => {
+    const key = path.split('/').pop();
     if (index[key] !== undefined && index[key] !== value) clashes.add(key);
     index[key] = value;
+    paths.set(key, [...(paths.get(key) ?? []), [path, value]]);
   };
   for (const item of new Items()) {
     if (!item.uniqueName || !item.name) continue;
-    const key = item.uniqueName.split('/').pop();
     if (item.category === 'Relics') {
-      if (item.name.endsWith(' Intact')) add(key, `r:${item.name.replace(/ Intact$/, '')}`);
+      if (item.name.endsWith(' Intact')) add(item.uniqueName, `r:${item.name.replace(/ Intact$/, '')}`);
       continue;
     }
     const id = slug(item.name);
@@ -328,10 +332,13 @@ function buildStoreIndex(primes, mastery, mods) {
     if (!kind) continue;
     // Weapons are told apart from other mastery items (frames, sentinels), so Baro's card can list just weapons.
     const prefix = kind[0] === 'x' && WEAPON_CATEGORIES.has(item.category) ? 'w' : kind[0];
-    add(key, `${prefix}:${id}`);
+    add(item.uniqueName, `${prefix}:${id}`);
   }
-  for (const key of clashes) delete index[key];
-  if (clashes.size) console.warn(`  ! store index: ${clashes.size} ambiguous paths left out (${[...clashes].slice(0, 5).join(', ')})`);
+  for (const key of clashes) {
+    delete index[key];
+    for (const [path, value] of paths.get(key)) index[path] = value;
+  }
+  if (clashes.size) console.log(`  store index: ${clashes.size} shared path endings keyed by full path`);
   return index;
 }
 

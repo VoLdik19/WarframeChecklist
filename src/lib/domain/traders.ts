@@ -3,7 +3,10 @@ import type { VoidTrader } from '#lib/types/worldstate.ts';
 import { progress } from '#lib/stores/progress.svelte.ts';
 import { isCrafted, isPartComplete, isPrimeComplete } from './primes.ts';
 
-/** Build-time map (static/data/store-index.json): last segment of an item path → "p:<id>" | "m:<id>" | "w:<id>" | "x:<id>" | "r:<relic>". */
+/**
+ * Build-time map (static/data/store-index.json): last segment of an item path (or the full path, when two items share
+ * the segment) → "p:<id>" | "m:<id>" | "w:<id>" | "x:<id>" | "r:<relic>".
+ */
 export type StoreIndex = Record<string, string>;
 
 /** `weapon` is a mastery item that is a weapon; `mastery` covers the rest (frames, sentinels…). */
@@ -44,8 +47,9 @@ export function stockMatcher(index: StoreIndex, catalog: TraderCatalog) {
       }
 
   return (entry: TraderEntry): StockMatch | null => {
-    const key = entry.uniqueName?.split('/').pop();
-    const value = key ? index[key] : undefined;
+    // Stock paths carry "/StoreItems" ("/Lotus/StoreItems/Upgrades/…" for "/Lotus/Upgrades/…").
+    const path = entry.uniqueName?.replace('/StoreItems/', '/');
+    const value = path ? (index[path] ?? index[path.split('/').pop()!]) : undefined;
     if (!value) return null;
     const kind = KINDS[value[0]];
     const id = value.slice(2);
