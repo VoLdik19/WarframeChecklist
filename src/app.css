@@ -65,16 +65,25 @@ html.read-only main .cursor-pointer {
   cursor: default;
 }
 
-/* Item opened from a "?focus=" link (lib/stores/focus.svelte.ts): a short gold ring so the eye finds it. */
+/*
+ * Item opened from a "?focus=" link (lib/stores/focus.svelte.ts): the ring blinks slowly three times in cyan –
+ * gold already means "extra parts / ducats" and green means "owned", so the highlight must not look like either.
+ */
+:root {
+  --color-focus-flash: #22d3ee;
+}
+:root[data-theme='light'] {
+  --color-focus-flash: #0891b2;
+}
 @keyframes focus-flash {
   0%,
-  60% {
-    box-shadow: 0 0 0 3px var(--color-gold-500);
-  }
   100% {
     box-shadow: 0 0 0 3px transparent;
   }
+  50% {
+    box-shadow: 0 0 0 3px var(--color-focus-flash);
+  }
 }
 .focus-flash {
-  animation: focus-flash 2.4s ease-out;
+  animation: focus-flash 1s ease-in-out 3;
 }

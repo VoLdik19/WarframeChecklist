@@ -6,7 +6,7 @@
 const FOCUS_PARAM = 'focus';
 const SCOPE_PARAM = 'in';
 /** How long the highlight stays (matches the `focus-flash` animation in app.css). */
-const FLASH_MS = 2400;
+const FLASH_MS = 3000;
 
 class FocusStore {
   /** Item the page should open its collapsed blocks for; kept until the next navigation. */
