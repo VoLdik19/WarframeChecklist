@@ -4,15 +4,14 @@
   interface Props {
     title?: string;
     subtitle?: string;
-    class?: string;
     actions?: Snippet;
     children: Snippet;
   }
 
-  let { title, subtitle, class: className = '', actions, children }: Props = $props();
+  let { title, subtitle, actions, children }: Props = $props();
 </script>
 
-<section class="rounded-xl border border-void-700 bg-void-900/80 p-4 shadow-lg shadow-black/20 {className}">
+<section class="rounded-xl border border-void-700 bg-void-900/80 p-4 shadow-lg shadow-black/20">
   {#if title || actions}
     <header class="mb-3 flex items-start justify-between gap-3">
       <div class="min-w-0">

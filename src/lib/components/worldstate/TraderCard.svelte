@@ -16,8 +16,6 @@
   interface Props {
     title: string;
     trader: VoidTrader;
-    /** Max inventory rows shown before collapsing. */
-    previewCount?: number;
     /** Your tracked items – lets the card mark stock you are still missing. */
     catalog?: TraderCatalog;
     /**
@@ -27,7 +25,9 @@
     vault?: boolean;
   }
 
-  let { title, trader, previewCount = 8, catalog, vault = false }: Props = $props();
+  let { title, trader, catalog, vault = false }: Props = $props();
+  /** Inventory rows shown before "Show all". */
+  const PREVIEW_COUNT = 8;
   let expanded = $state(false);
   let index = $state<StoreIndex | null>(null);
 
@@ -53,7 +53,7 @@
   const missingCount = $derived(
     (vault ? rows.filter((r) => r.match?.kind === 'prime' || r.match?.kind === 'relic') : tracked).filter((r) => r.match?.missing).length
   );
-  const shown = $derived(expanded ? stock : stock.slice(0, previewCount));
+  const shown = $derived(expanded ? stock : stock.slice(0, PREVIEW_COUNT));
   const vaultPrimes = $derived(rows.filter((r) => r.match?.kind === 'prime').map((r) => r.match!));
   const vaultRelics = $derived(rows.filter((r) => r.match?.kind === 'relic').map((r) => r.match!));
 
@@ -151,7 +151,7 @@
           </li>
         {/each}
       </ul>
-      {#if stock.length > previewCount}
+      {#if stock.length > PREVIEW_COUNT}
         <button type="button" class="mt-2 text-xs text-gold-400 hover:underline" onclick={() => (expanded = !expanded)}>
           {expanded ? t('trader.showLess') : t('trader.showAll', { count: stock.length })}
         </button>

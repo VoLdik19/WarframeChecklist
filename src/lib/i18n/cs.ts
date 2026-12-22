@@ -19,7 +19,6 @@ export const cs = {
   'common.remove': 'Ubrat',
   'common.openWiki': 'Otevřít {name} na Warframe wiki',
   'common.owned': '{done}/{total} vlastním',
-  'common.subsumed': 'Subsumed',
   'common.vaulted': 'Vaulted',
   'common.everythingTab': 'Všechno',
 

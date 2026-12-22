@@ -25,10 +25,6 @@ export function filterFromUrl(): CompletionFilter | null {
   return COMPLETION_FILTERS.find((f) => f.value === value)?.value ?? null;
 }
 
-export function passesFilter(filter: CompletionFilter, done: boolean): boolean {
-  return filter === 'all' || (filter === 'done') === done;
-}
-
 export interface MissionRow {
   title: string;
   node: string;

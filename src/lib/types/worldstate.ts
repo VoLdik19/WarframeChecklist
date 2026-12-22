@@ -11,7 +11,6 @@ export interface CycleState extends Timed {
 }
 
 export interface VoidTrader extends Timed {
-  character: string;
   location: string;
   inventory: { item: string; uniqueName?: string; ducats: number | null; credits: number | null }[];
 }
@@ -69,13 +68,11 @@ export interface FlashSale extends Timed {
   item: string;
   discount?: number;
   premiumOverride?: number;
-  regularOverride?: number;
 }
 
 export interface WorldEvent extends Timed {
   description: string;
   node?: string;
-  tooltip?: string;
 }
 
 export interface SteelPath extends Timed {
@@ -83,7 +80,6 @@ export interface SteelPath extends Timed {
 }
 
 export interface WorldState {
-  timestamp: string;
   earthCycle?: CycleState;
   cetusCycle?: CycleState;
   vallisCycle?: CycleState;

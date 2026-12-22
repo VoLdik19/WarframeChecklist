@@ -20,7 +20,6 @@ export const en: Record<MessageKey, string> = {
   'common.remove': 'Remove',
   'common.openWiki': 'Open {name} on the Warframe wiki',
   'common.owned': '{done}/{total} owned',
-  'common.subsumed': 'Subsumed',
   'common.vaulted': 'Vaulted',
   'common.everythingTab': 'Everything',
 

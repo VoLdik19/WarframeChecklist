@@ -149,7 +149,7 @@ function buildMastery(items) {
       if (!tab) return null;
       return {
         tab,
-        item: { id: slug(item.name), name: item.name, image: item.imageName ?? null, isPrime: Boolean(item.isPrime), xp: masteryXp(item) }
+        item: { id: slug(item.name), name: item.name, image: item.imageName ?? null, xp: masteryXp(item) }
       };
     })
     .filter(Boolean);
@@ -164,7 +164,7 @@ function resolveAbility(frameName, name, abilities, fallbackDescription = '') {
   const match = abilities.find((a) => a.name.toLowerCase() === name.toLowerCase());
   if (!match && !fallbackDescription) console.warn(`[helminth] "${name}" not in WFItems abilities of ${frameName}, no description`);
   // The configured name is the wiki spelling (WFItems has e.g. "Well Of Life"); WFItems only supplies the description.
-  return { name, description: match?.description || fallbackDescription, source: null };
+  return { name, description: match?.description || fallbackDescription };
 }
 
 /**
@@ -244,12 +244,11 @@ function buildMods(baroData) {
       return i === -1 ? sections.length : i;
     };
     const matches = baroMatch ? (m) => baroMatch(m, baroOf(m)) : match;
+    const typeById = new Map(mods.map((m) => [slug(m.name), m.type ?? '']));
     const entries = mods.filter(matches).map((m) => ({
       id: slug(m.name),
       name: m.name,
-      image: m.imageName ?? null,
       rarity: m.rarity ?? 'Common',
-      type: m.type ?? '',
       section: sectionOf ? sectionOf(m) : null,
       chances: modChances(m, chanceOf?.(m) ?? null, dropsFromOf?.(m) ?? dropsFrom),
       baro: baroOf(m),
@@ -261,7 +260,7 @@ function buildMods(baroData) {
       (a, b) =>
         sectionIndex(a.section) - sectionIndex(b.section) ||
         maxChance(b) - maxChance(a) ||
-        typeRank(a.type) - typeRank(b.type) ||
+        typeRank(typeById.get(a.id)) - typeRank(typeById.get(b.id)) ||
         a.name.localeCompare(b.name)
     );
     if (expected !== undefined && entries.length !== expected)
@@ -367,4 +366,3 @@ write('helminth', buildHelminth(items));
 write('mods', mods);
 write('store-index', buildStoreIndex(primes, mastery, mods));
 write('landing-crafts', buildLandingCrafts(items));
-write('meta', { generatedAt: new Date().toISOString() });

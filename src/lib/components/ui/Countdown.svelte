@@ -5,14 +5,12 @@
 
   interface Props {
     to: string;
-    /** Text shown once the target time has passed. */
-    expiredText?: string;
   }
 
-  let { to, expiredText = t('common.updating') }: Props = $props();
+  let { to }: Props = $props();
   const remaining = $derived(msUntil(to, clock.now));
 </script>
 
 <time datetime={to} class="font-mono tabular-nums">
-  {remaining > 0 ? formatDuration(remaining) : expiredText}
+  {remaining > 0 ? formatDuration(remaining) : t('common.updating')}
 </time>

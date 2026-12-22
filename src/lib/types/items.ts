@@ -40,7 +40,6 @@ export interface MasteryItem {
   id: string;
   name: string;
   image: string | null;
-  isPrime: boolean;
   /** Mastery XP for maxing the item (3 000 weapon, 6 000 frame, 4 000 Kuva/Tenet/Coda, 8 000 Necramech). */
   xp: number;
 }
@@ -50,26 +49,19 @@ export interface Ability {
   description: string;
 }
 
-export interface GrantedAbility extends Ability {
-  /** Which part of the frame grants it, e.g. "Sirius" / "Orion"; `null` for ordinary frames. */
-  source: string | null;
-}
-
 export interface HelminthFrame {
   id: string;
   name: string;
   image: string | null;
   /** Abilities granted by subsuming (usually one); empty when not curated yet. */
-  grants: GrantedAbility[];
+  grants: Ability[];
   abilities: Ability[];
 }
 
 export interface ModEntry {
   id: string;
   name: string;
-  image: string | null;
   rarity: string;
-  type: string;
   /** Id of the ModSection it belongs to (null when the group has no sections). */
   section: string | null;
   /** Drop chances in percent; `label` is the rotation (Arbitrations), null for a single chance. Empty = none known. */

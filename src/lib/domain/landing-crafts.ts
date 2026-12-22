@@ -11,11 +11,6 @@ export const hasCraftKey = (key: string) => progress.has('landing_part', key);
 
 export const isCraftComplete = (craft: LandingCraft) => craftKeys(craft).every(hasCraftKey);
 
-export function craftTotals(crafts: LandingCraft[]) {
-  const keys = crafts.flatMap(craftKeys);
-  return { done: progress.countOf('landing_part', keys), total: keys.length };
-}
-
 export const toggleCraftKey = (key: string) => progress.toggle('landing_part', key);
 
 /** Marks every part as collected, or clears the craft if it is already complete. */
