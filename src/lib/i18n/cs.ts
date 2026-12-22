@@ -38,6 +38,7 @@ export const cs = {
   // sync state
   'sync.error': 'Chyba ukládání',
   'sync.loading': 'Načítám…',
+  'sync.loadFailed': 'Tvůj uložený postup se nepodařilo načíst, proto jsou seznamy prázdné a nejde je měnit. Nic se neztratilo, za chvíli to zkusím znovu.',
   'sync.saving': 'Ukládám…',
   'sync.synced': 'Synchronizováno',
   'sync.local': 'Lokální režim',

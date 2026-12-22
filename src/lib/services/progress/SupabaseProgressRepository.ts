@@ -27,6 +27,9 @@ export class SupabaseProgressRepository implements ProgressRepository {
       const { data, error } = await this.client
         .from(TABLE)
         .select('kind, item_key, value, meta')
+        // Without a fixed order, rows can be skipped or repeated between pages.
+        .order('kind')
+        .order('item_key')
         .range(from, from + PAGE_SIZE - 1);
       if (error) throw error;
       rows.push(...(data as ProgressRow[]));

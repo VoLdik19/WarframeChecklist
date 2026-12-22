@@ -14,5 +14,7 @@ export function getSupabase(): Promise<SupabaseClient> | null {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     })
   );
+  // A failed SDK download must not be remembered, the next call tries again.
+  client.catch(() => (client = null));
   return client;
 }

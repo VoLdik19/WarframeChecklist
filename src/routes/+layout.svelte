@@ -1,8 +1,9 @@
 <script lang="ts">
   import { i18n, t } from '#lib/i18n/index.svelte.ts';
   import '../app.css';
-  import type { Snippet } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
   import AppHeader from '#lib/components/layout/AppHeader.svelte';
+  import StatusMessage from '#lib/components/ui/StatusMessage.svelte';
   import SharedViewBanner from '#lib/components/layout/SharedViewBanner.svelte';
   import { resolveProgressRepository, sharedProgressRepository } from '#lib/services/progress/connectProgress.ts';
   import { auth } from '#lib/stores/auth.svelte.ts';
@@ -32,18 +33,35 @@
 
   // Re-bind the progress store whenever the signed-in user changes or a share link is opened / closed.
   $effect(() => {
-    if (!auth.ready) return;
+    const authError = auth.error;
+    if (!auth.ready) {
+      if (authError) void untrack(() => progress.connect(() => Promise.reject(authError)));
+      return;
+    }
     const user = auth.user;
     const shareId = sharedView.id;
-    (shareId ? sharedProgressRepository(shareId) : resolveProgressRepository(user))
-      .then((repository) => progress.use(repository))
-      .catch((e) => (progress.error = e?.message ?? String(e)));
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
+    const connect = async () => {
+      const ok = await progress.connect(() => (shareId ? sharedProgressRepository(shareId) : resolveProgressRepository(user)));
+      // A share link that fails is usually revoked, so only your own progress is tried again.
+      if (!ok && !stopped && !shareId) retry = setTimeout(connect, 15_000);
+    };
+    void untrack(connect);
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+    };
   });
 </script>
 
 <AppHeader />
 <SharedViewBanner />
 <main class="mx-auto max-w-7xl px-4 pt-6 pb-24 md:pb-8">
+  <!-- Without this an empty list would look like lost progress. -->
+  {#if progress.status === 'error' && !progress.loaded && !sharedView.id}
+    <div class="mb-4"><StatusMessage kind="error" message={t('sync.loadFailed')} /></div>
+  {/if}
   {@render children()}
 </main>
 <footer class="mx-auto max-w-7xl px-4 pb-24 text-xs text-slate-600 md:pb-8">

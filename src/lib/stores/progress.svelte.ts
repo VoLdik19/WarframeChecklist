@@ -5,6 +5,20 @@ import { progressId, type ProgressEntry, type ProgressKind } from '#lib/types/pr
 
 type Status = 'idle' | 'loading' | 'saving' | 'error';
 
+/** One entry to write; `entry` undefined = remove it. */
+interface Change {
+  id: string;
+  entry: ProgressEntry | undefined;
+}
+
+/** Writes of one entry that have not finished yet. */
+interface PendingWrite {
+  /** Settles after the newest write; the next write of the same entry waits for it. */
+  last: Promise<unknown>;
+  /** What the repository holds, i.e. what to go back to when the newest write fails. */
+  stored: ProgressEntry | undefined;
+}
+
 /**
  * Single source of truth for tracked progress.
  * Updates are optimistic; persistence is delegated to the injected ProgressRepository.
@@ -12,27 +26,42 @@ type Status = 'idle' | 'loading' | 'saving' | 'error';
 class ProgressStore {
   private readonly entries = new SvelteMap<string, ProgressEntry>();
   private repository: ProgressRepository = new LocalProgressRepository();
-  private pending = 0;
+  private readonly pending = new Map<string, PendingWrite>();
+  private saving = 0;
+  private connection = 0;
 
-  status = $state<Status>('idle');
+  status = $state<Status>('loading');
   error = $state<string | null>(null);
   storageLabel = $state(this.repository.label);
   /** Viewing a share link – checkmarks cannot be changed. */
   readOnly = $state(false);
+  /** False until the entries are read. Changes are ignored until then: made over an empty list they would overwrite real data. */
+  loaded = $state(false);
 
-  async use(repository: ProgressRepository) {
-    this.repository = repository;
-    this.storageLabel = repository.label;
-    this.readOnly = repository.readOnly ?? false;
+  /** Switches to another repository and loads it. Returns false when that failed (nothing is loaded then). */
+  async connect(open: () => Promise<ProgressRepository>): Promise<boolean> {
+    const connection = ++this.connection;
+    this.loaded = false;
     this.status = 'loading';
     try {
+      const repository = await open();
       const all = await repository.loadAll();
+      if (connection !== this.connection) return true; // a newer connect took over
+      this.repository = repository;
+      this.storageLabel = repository.label;
+      this.readOnly = repository.readOnly ?? false;
+      this.pending.clear();
       this.entries.clear();
       for (const entry of all) this.entries.set(progressId(entry.kind, entry.key), entry);
-      this.status = 'idle';
+      this.loaded = true;
       this.error = null;
+      this.status = this.saving > 0 ? 'saving' : 'idle';
+      return true;
     } catch (e) {
+      if (connection !== this.connection) return true;
+      this.entries.clear();
       this.fail(e);
+      return false;
     }
   }
 
@@ -60,12 +89,9 @@ class ProgressStore {
 
   /** Adds entries in one write (backup import); the caller decides what to add. */
   async addMany(added: ProgressEntry[]) {
-    if (this.readOnly) return;
-    const previous = added.map((e) => [progressId(e.kind, e.key), this.entries.get(progressId(e.kind, e.key))] as const);
-    for (const entry of added) this.entries.set(progressId(entry.kind, entry.key), entry);
-    await this.persist(
-      () => this.repository.saveMany(added),
-      () => previous.forEach(([id, old]) => (old ? this.entries.set(id, old) : this.entries.delete(id)))
+    await this.write(
+      added.map((entry) => ({ id: progressId(entry.kind, entry.key), entry })),
+      (repository) => repository.saveMany(added)
     );
   }
 
@@ -75,36 +101,55 @@ class ProgressStore {
   }
 
   async set(kind: ProgressKind, key: string, value: number, meta: Record<string, string> | null = null) {
-    if (this.readOnly) return;
-    const id = progressId(kind, key);
-    const previous = this.entries.get(id);
-    const entry: ProgressEntry = { kind, key, value, meta };
-    if (value > 0) this.entries.set(id, entry);
-    else this.entries.delete(id);
-
-    await this.persist(async () => {
-      if (value > 0) await this.repository.save(entry);
-      else await this.repository.remove(kind, key);
-    }, () => (previous ? this.entries.set(id, previous) : this.entries.delete(id)));
+    const entry = value > 0 ? { kind, key, value, meta } : undefined;
+    await this.write([{ id: progressId(kind, key), entry }], (repository) =>
+      entry ? repository.save(entry) : repository.remove(kind, key)
+    );
   }
 
   toggle(kind: ProgressKind, key: string) {
     return this.set(kind, key, this.has(kind, key) ? 0 : 1);
   }
 
-  private async persist(action: () => Promise<void>, rollback: () => void) {
-    this.pending++;
+  /**
+   * Shows the changes at once and stores them. Writes of the same entry run one after another, so with fast clicks
+   * the last value is also the one that ends up stored; different entries are written in parallel.
+   */
+  private async write(changes: Change[], action: (repository: ProgressRepository) => Promise<void>) {
+    if (this.readOnly || !this.loaded || changes.length === 0) return;
+    const repository = this.repository;
+    const earlier = changes.map(({ id }) => this.pending.get(id)?.last);
+    const run = Promise.all(earlier).then(() => action(repository));
+    const last = run.catch(() => {});
+    const writes = changes.map(({ id, entry }) => {
+      const pending = this.pending.get(id) ?? { last, stored: this.entries.get(id) };
+      pending.last = last;
+      this.pending.set(id, pending);
+      this.show(id, entry);
+      return { id, entry, pending };
+    });
+
+    if (this.saving++ === 0) this.error = null;
     this.status = 'saving';
     try {
-      await action();
-      this.error = null;
+      await run;
+      for (const { entry, pending } of writes) pending.stored = entry;
     } catch (e) {
-      rollback();
-      this.fail(e);
+      // Only the newest write of an entry decides what is shown; after switching repositories none of them does.
+      const newest = writes.filter(({ id, pending }) => this.pending.get(id) === pending && pending.last === last);
+      for (const { id, pending } of newest) this.show(id, pending.stored);
+      if (newest.length > 0) this.fail(e);
     } finally {
-      this.pending--;
-      if (this.pending === 0 && this.status === 'saving') this.status = 'idle';
+      for (const { id, pending } of writes)
+        if (this.pending.get(id) === pending && pending.last === last) this.pending.delete(id);
+      this.saving--;
+      if (this.saving === 0 && this.loaded) this.status = this.error ? 'error' : 'idle';
     }
+  }
+
+  private show(id: string, entry: ProgressEntry | undefined) {
+    if (entry) this.entries.set(id, entry);
+    else this.entries.delete(id);
   }
 
   private fail(e: unknown) {

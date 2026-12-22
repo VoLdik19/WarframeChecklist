@@ -19,6 +19,8 @@ export class SharedProgressRepository implements ProgressRepository {
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await this.client
         .rpc('get_shared_progress', { share: this.shareId })
+        .order('kind')
+        .order('item_key')
         .range(from, from + PAGE_SIZE - 1);
       if (error) throw error;
       const rows = data as { kind: ProgressKind; item_key: string; value: number }[];

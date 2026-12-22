@@ -37,6 +37,7 @@ export const en: Record<MessageKey, string> = {
 
   'sync.error': 'Save error',
   'sync.loading': 'Loading…',
+  'sync.loadFailed': 'Your saved progress could not be loaded, so the lists are empty and cannot be changed. Nothing is lost; trying again in a moment.',
   'sync.saving': 'Saving…',
   'sync.synced': 'Synced',
   'sync.local': 'Local mode',

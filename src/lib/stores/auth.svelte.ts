@@ -4,11 +4,16 @@ import { t } from '#lib/i18n/index.svelte.ts';
 import { AuthService } from '#lib/services/auth/AuthService.ts';
 import { getSupabase } from '#lib/services/supabase/client.ts';
 
+/** How soon a failed session restore is tried again. */
+const RETRY_MS = 15_000;
+
 /** Reactive auth state. In local-only mode `enabled` is false and nothing happens. */
 class AuthStore {
   readonly enabled = isSupabaseConfigured;
   session = $state<Session | null>(null);
   ready = $state(!isSupabaseConfigured);
+  /** The saved session could not be restored (e.g. offline); it is tried again every few seconds. */
+  error = $state<unknown>(null);
 
   private service: AuthService | null = null;
 
@@ -19,6 +24,7 @@ class AuthStore {
   private starting: Promise<AuthService> | null = null;
   private unsubscribe = () => {};
   private disposed = false;
+  private retry: ReturnType<typeof setTimeout> | undefined;
 
   /**
    * Restores the session and subscribes to changes; returns unsubscribe.
@@ -28,29 +34,43 @@ class AuthStore {
   init(): () => void {
     if (!this.enabled) return () => {};
     this.disposed = false;
-    if (mayHaveSession()) void this.start();
+    if (mayHaveSession()) void this.restore();
     else this.ready = true;
     return () => {
       this.disposed = true;
+      clearTimeout(this.retry);
       this.unsubscribe();
     };
+  }
+
+  private async restore() {
+    try {
+      await this.start();
+    } catch (e) {
+      this.error = e;
+      if (!this.disposed) this.retry = setTimeout(() => void this.restore(), RETRY_MS);
+    }
   }
 
   private start(): Promise<AuthService> {
     this.starting ??= (async () => {
       const client = await getSupabase()!;
       const service = new AuthService(client);
-      this.service = service;
       if (!this.disposed) {
+        this.unsubscribe();
         this.unsubscribe = service.onChange((s) => {
           // Ignore token refreshes for the same user so progress is not reloaded needlessly.
           if (s?.user.id !== this.session?.user.id) this.session = s;
         });
       }
       this.session = await service.currentSession();
+      this.service = service;
+      this.error = null;
       this.ready = true;
       return service;
     })();
+    // A failed start must not be remembered, the next call tries again.
+    this.starting.catch(() => (this.starting = null));
     return this.starting;
   }
 

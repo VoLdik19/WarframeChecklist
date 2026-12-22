@@ -5,7 +5,9 @@ export class AuthService {
   constructor(private readonly client: SupabaseClient) {}
 
   async currentSession(): Promise<Session | null> {
-    const { data } = await this.client.auth.getSession();
+    const { data, error } = await this.client.auth.getSession();
+    // The server could not be reached to renew the session: that is not the same as being signed out.
+    if (error?.name === 'AuthRetryableFetchError') throw error;
     return data.session;
   }
 
